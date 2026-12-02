@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقارات العراق</title>
+<meta name="description" content="منصة عقارات العراق: بيع وإيجار واستثمار في جميع المحافظات">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --navy:#0f2a43; --navy2:#17405f; --gold:#c9972b; --gold2:#e3b24a;
+  --bg:#f3f5f8; --card:#fff; --line:#e1e6ec; --text:#1c2733; --muted:#6a7787;
+  --green:#1d8a5a; --blue:#2467b3; --amber:#b9791a; --red:#c0392b;
+  --r:14px; --shadow:0 2px 10px rgba(15,42,67,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+body.lock{overflow:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.hwrap{max-width:1200px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--gold2)}
+nav{display:flex;gap:6px}
+nav button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;padding:8px 16px;border-radius:999px;font-weight:600;transition:.15s}
+nav button:hover{background:rgba(255,255,255,.2)}
+nav button.active{background:var(--gold);border-color:var(--gold);color:#1b1405}
+
+.wrap{max-width:1200px;margin:auto;padding:16px}
+
+/* Hero */
+.hero{background:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:21px;color:var(--navy)}
+.hero p{color:var(--muted);font-size:14px}
+
+/* Filters */
+.filters{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.ftop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ftop h2{font-size:16px;color:var(--navy)}
+.fbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;transition:.15s}
+.btn-gold{background:var(--gold);color:#1b1405}
+.btn-gold:hover{background:var(--gold2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-ghost{background:#eef1f5;color:var(--text)}
+.btn-ghost:hover{background:#e2e7ee}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+#toggleF{display:inline-block}
+.fgrid{display:none;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.filters.open .fgrid{display:grid}
+@media(min-width:768px){
+  #toggleF{display:none}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1050px){.fgrid{grid-template-columns:repeat(6,1fr)}}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld label{font-size:12.5px;color:var(--muted);font-weight:600}
+.fld label .req{color:var(--red)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,43,.18)}
+select:disabled{background:#f3f5f8;color:#9aa5b2}
+textarea{resize:vertical;min-height:90px}
+
+.resbar{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px;gap:10px;flex-wrap:wrap}
+.resbar b{color:var(--navy)}
+.resbar select{width:auto}
+
+/* Grid & cards */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s;border:2px solid transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,42,67,.14)}
+.card.hl{border-color:var(--gold);animation:pulse 1.4s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(201,151,43,.3)}}
+.ph{position:relative;aspect-ratio:4/3;background:#dfe5ec;cursor:pointer;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.card:hover .ph img{transform:scale(1.04)}
+.noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#9aa5b2}
+.badge{position:absolute;top:10px;right:10px;color:#fff;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.b-sale{background:var(--green)} .b-rent{background:var(--blue)} .b-inv{background:var(--amber)}
+.cnt{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;padding:2px 10px;border-radius:999px;font-size:12.5px}
+.cbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{font-size:20px;font-weight:800;color:var(--navy)}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.ppm{background:#fff7e3;border:1px solid #f0dca6;color:#7a5a10;border-radius:10px;padding:5px 10px;font-size:13px;font-weight:600}
+.ctitle{font-size:16px;font-weight:700}
+.loc{font-size:13.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#eef2f7;border-radius:8px;padding:3px 9px;font-size:12.5px;color:#34475a}
+.notes{font-size:13.5px;color:#44525f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:6px}
+.acts button,.acts a{border:0;border-radius:10px;padding:8px 6px;font-weight:700;font-size:13.5px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s;color:#fff}
+.a-call{background:var(--navy)} .a-wa{background:#25a244} .a-map{background:#d8483b} .a-share{background:#5b6b7c}
+.acts button:hover,.acts a:hover{filter:brightness(1.12)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--muted);background:#fff;border-radius:var(--r)}
+.more{display:block;margin:20px auto 6px}
+
+/* Add form */
+.formcard{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.formcard h2{font-size:17px;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block}
+.fr{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.fr{grid-template-columns:repeat(3,1fr)}.fr.two{grid-template-columns:repeat(2,1fr)}.fr.four{grid-template-columns:repeat(4,1fr)}}
+.fr + .fr{margin-top:12px}
+#map{height:380px;border-radius:12px;border:1.5px solid var(--line);z-index:1}
+.maprow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.drop{border:2px dashed #b8c3d0;border-radius:12px;padding:20px;text-align:center;background:#fafbfd;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--gold);background:#fffaf0}
+.drop b{color:var(--navy)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.pv{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#e5eaf0}
+.pv img{width:100%;height:100%;object-fit:cover;display:block}
+.pv .x,.pv .st{position:absolute;top:4px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:24px;text-align:center}
+.pv .x{right:4px} .pv .st{left:4px}
+.pv .cv{position:absolute;bottom:0;left:0;right:0;background:var(--gold);color:#1b1405;font-size:11px;font-weight:800;text-align:center}
+.bar{height:10px;background:#e5eaf0;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:.2s}
+.status{font-size:13.5px;margin-top:6px;color:var(--navy);font-weight:600}
+.err{color:var(--red);font-size:13.5px;margin-top:8px;font-weight:600;white-space:pre-line}
+.submit{width:100%;padding:14px;font-size:17px;margin-top:6px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,10,16,.94);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
+.lbmain{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+.lbmain img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s;cursor:zoom-in}
+.lbmain img.zoom{transform:scale(2.2);cursor:zoom-out}
+.lb-close,.lb-nav{position:absolute;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:24px;display:flex;align-items:center;justify-content:center;z-index:3}
+.lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.28)}
+.lb-close{top:12px;left:12px}
+.lb-prev{right:12px;top:50%;transform:translateY(-50%)}
+.lb-next{left:12px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;top:18px;right:50%;transform:translateX(50%);color:#fff;background:rgba(0,0,0,.5);padding:2px 14px;border-radius:999px;font-size:14px;z-index:3}
+.lb-thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;width:100%;justify-content:flex-start;background:rgba(0,0,0,.35)}
+.lb-thumbs img{height:56px;width:76px;object-fit:cover;border-radius:6px;opacity:.5;cursor:pointer;border:2px solid transparent;flex:none}
+.lb-thumbs img.on{opacity:1;border-color:var(--gold2)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#17212b;color:#fff;padding:11px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.leaflet-container{font-family:inherit}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo">🏠 <span>عقارات</span> العراق</div>
+    <nav>
+      <button id="tab-browse" class="active" type="button">تصفّح العقارات</button>
+      <button id="tab-add" type="button">＋ أضف عقارك</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ تصفح ============ -->
+<main id="view-browse" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>ابحث عن عقارك في كل أنحاء العراق</h1>
+      <p>بيع • إيجار • استثمار — فلترة فورية وتواصل مباشر مع صاحب العقار</p>
+    </div>
+  </section>
+
+  <section class="filters" id="filters">
+    <div class="ftop">
+      <h2>🔍 تصفية النتائج</h2>
+      <div class="fbtns">
+        <button class="btn btn-navy" id="toggleF" type="button">عرض / إخفاء الفلاتر</button>
+        <button class="btn btn-ghost" id="resetF" type="button">إعادة ضبط الفلتر</button>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="fld"><label>المحافظة</label><select id="q_gov"></select></div>
+      <div class="fld"><label>القضاء</label><select id="q_dist" disabled></select></div>
+      <div class="fld"><label>نوع العقار</label><select id="q_type"></select></div>
+      <div class="fld"><label>نوع العرض</label><select id="q_offer"></select></div>
+      <div class="fld"><label>نوع الطابو</label><select id="q_deed"></select></div>
+      <div class="fld"><label>أقل مساحة (م²)</label><input type="text" id="q_area" data-num="dec" inputmode="decimal" placeholder="مثال: 200"></div>
+      <div class="fld"><label>أقصى سعر (د.ع)</label><input type="text" id="q_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
+      <div class="fld"><label>أقل واجهة (م)</label><input type="text" id="q_front" data-num="dec" inputmode="decimal" placeholder="مثال: 10"></div>
+      <div class="fld"><label>أقل نزال (م)</label><input type="text" id="q_depth" data-num="dec" inputmode="decimal" placeholder="مثال: 20"></div>
+      <div class="fld"><label>عدد الطوابق (على الأقل)</label><select id="q_floors"></select></div>
+      <div class="fld"><label>عدد الغرف (على الأقل)</label><select id="q_rooms"></select></div>
+    </div>
+  </section>
+
+  <div class="resbar">
+    <div id="count">جاري التحميل...</div>
+    <div><select id="q_sort">
+      <option value="new">الأحدث أولاً</option>
+      <option value="pa">السعر: الأقل أولاً</option>
+      <option value="pd">السعر: الأعلى أولاً</option>
+      <option value="ma">سعر المتر: الأقل أولاً</option>
+      <option value="aa">المساحة: الأكبر أولاً</option>
+    </select></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <button class="btn btn-navy more" id="more" hidden type="button">عرض المزيد</button>
+</main>
+
+<!-- ============ إضافة ============ -->
+<main id="view-add" class="wrap" hidden>
+  <form id="addForm" novalidate autocomplete="off">
+    <div class="hp"><label>لا تملأ هذا الحقل</label><input type="text" id="f_hp" tabindex="-1" autocomplete="off"></div>
+
+    <section class="formcard">
+      <h2>1) بيانات العقار الأساسية</h2>
+      <div class="fr">
+        <div class="fld"><label>نوع العقار <span class="req">*</span></label><select id="f_type"></select></div>
+        <div class="fld"><label>نوع العرض <span class="req">*</span></label><select id="f_offer"></select></div>
+        <div class="fld"><label>نوع الطابو / السند <span class="req">*</span></label><select id="f_deed"></select></div>
+      </div>
+      <div class="fr">
+        <div class="fld"><label>المساحة (م²) <span class="req">*</span></label><input type="text" id="f_area" data-num="dec" inputmode="decimal" placeholder="مثال: 200"></div>
+        <div class="fld"><label>السعر (دينار عراقي) <span class="req">*</span></label><input type="text" id="f_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
+        <div class="fld"><label>السعر بالمليون <span style="font-weight:400">(تلقائي)</span></label><input type="text" id="f_price_hint" disabled placeholder="—"></div>
+      </div>
+    </section>
+
+    <section class="formcard">
+      <h2>2) الموقع</h2>
+      <div class="fr">
+        <div class="fld"><label>المحافظة <span class="req">*</span></label><select id="f_gov"></select></div>
+        <div class="fld"><label>القضاء <span class="req">*</span></label><select id="f_dist" disabled></select></div>
+        <div class="fld"><label>المنطقة / الحي <span class="req">*</span></label><input type="text" id="f_hood" maxlength="80" placeholder="اكتب اسم المنطقة أو الحي"></div>
+      </div>
+      <p class="hint" style="margin-top:14px">📍 انقر (أو المس) على الخريطة لوضع الدبوس على موقع العقار بدقة، ثم اسحب الدبوس لتعديله. لا يُستخدم GPS، فبإمكانك تحديد أي موقع.</p>
+      <div id="map"></div>
+      <div class="maprow">
+        <span id="coords">لم يتم تحديد موقع بعد</span>
+        <button type="button" class="btn btn-ghost" id="clearPin">إزالة الدبوس</button>
+      </div>
+    </section>
+
+    <section class="formcard">
+      <h2>3) تفاصيل إضافية (اختيارية)</h2>
+      <div class="fr four">
+        <div class="fld"><label>الواجهة (متر)</label><input type="text" id="f_front" data-num="dec" inputmode="decimal"></div>
+        <div class="fld"><label>النزال (متر)</label><input type="text" id="f_depth" data-num="dec" inputmode="decimal"></div>
+        <div class="fld"><label>عدد الطوابق</label><input type="text" id="f_floors" data-num="dec" inputmode="numeric"></div>
+        <div class="fld"><label>عدد الغرف</label><input type="text" id="f_rooms" data-num="dec" inputmode="numeric"></div>
+      </div>
+      <div class="fld" style="margin-top:12px"><label>ملاحظات</label><textarea id="f_notes" maxlength="1500" placeholder="أي معلومات تهم المشتري: قرب الخدمات، حالة البناء، نوع الشارع..."></textarea></div>
+    </section>
+
+    <section class="formcard">
+      <h2>4) أرقام التواصل</h2>
+      <div class="fr two">
+        <div class="fld"><label>رقم الهاتف الأول <span class="req">*</span></label><input type="tel" id="f_phone1" data-num="tel" inputmode="tel" placeholder="07701234567" dir="ltr" style="text-align:right"></div>
+        <div class="fld"><label>رقم الهاتف الثاني (اختياري)</label><input type="tel" id="f_phone2" data-num="tel" inputmode="tel" placeholder="07801234567" dir="ltr" style="text-align:right"></div>
+      </div>
+    </section>
+
+    <section class="formcard">
+      <h2>5) صور العقار</h2>
+      <p class="hint">اختر عدداً كبيراً من الصور دفعة واحدة (حتى <span id="maxImgs"></span> صورة). تُضغط الصور تلقائياً داخل متصفحك قبل الرفع. أول صورة تكون الغلاف، ويمكنك تغييرها بنجمة ★.</p>
+      <label class="drop" id="drop" for="f_files">
+        <div style="font-size:34px">📷</div>
+        <div><b>اضغط لاختيار الصور</b> أو اسحبها وأفلتها هنا</div>
+      </label>
+      <input type="file" id="f_files" accept="image/*" multiple hidden>
+      <div id="procStatus" class="status" hidden></div>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+
+    <div class="formcard">
+      <div class="err" id="formErr" hidden></div>
+      <div class="bar" id="bar" hidden><i id="barI"></i></div>
+      <div class="status" id="upStatus" hidden></div>
+      <button class="btn btn-gold submit" id="submitBtn" type="submit">نشر العقار</button>
+    </div>
+  </form>
+</main>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="معرض الصور">
+  <button class="lb-close" id="lbClose" type="button" aria-label="إغلاق">✕</button>
+  <div class="lb-count" id="lbCount"></div>
+  <div class="lbmain" id="lbMain">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="السابق">›</button>
+    <img id="lbImg" alt="صورة العقار">
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="التالي">‹</button>
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer>© منصة عقارات العراق — الإعلانات مسؤولية أصحابها، تأكد من المعاينة والمستندات قبل أي دفع.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ===================== الإعدادات ===================== */
+const SB_URL = 'https://ssdviganoeuywukidsvsm.supabase.co';
+const SB_KEY = 'sb_publishable_oQ28docHuoaPg3wV_WQ2Hw_-ecyz9IK';
+const TABLE  = 'properties';
+const BUCKET = 'property-images';
+const MAX_IMAGES = 40;
+const IMG_MAX_DIM = 1600;   // أكبر بُعد للصورة بعد الضغط
+const IMG_QUALITY = 0.8;
+const PAGE = 24;
+
+const PROP_TYPES = ['بيت سكني','قطعة أرض','مشتمل','بناية / عقار تجاري'];
+const OFFER_TYPES = ['للبيع','للإيجار','للاستثمار'];
+const DEED_TYPES = ['طابو صرف','طابو زراعي','إقرار محكمة','أخرى'];
+
+/* المحافظات: مركز الخريطة + الأقضية */
+const GOV = {
+ 'بغداد':{c:[33.3152,44.3661],d:['الرصافة','الكرخ','الكاظمية','الأعظمية','مدينة الصدر','المحمودية','أبو غريب','التاجي','المدائن','الطارمية']},
+ 'نينوى':{c:[36.3350,43.1189],d:['الموصل','تلعفر','سنجار','الحمدانية','تلكيف','البعاج','الحضر','مخمور']},
+ 'البصرة':{c:[30.5085,47.7835],d:['البصرة','الزبير','أبو الخصيب','شط العرب','القرنة','الفاو','المدينة','الهارثة']},
+ 'ذي قار':{c:[31.0420,46.2573],d:['الناصرية','سوق الشيوخ','الرفاعي','الشطرة','الجبايش','قلعة سكر','الغراف','الإصلاح','النصر','الفجر']},
+ 'الأنبار':{c:[33.4258,43.3000],d:['الرمادي','الفلوجة','هيت','حديثة','القائم','الرطبة','عنة','راوة','الخالدية']},
+ 'كركوك':{c:[35.4681,44.3922],d:['كركوك','الحويجة','داقوق','الدبس']},
+ 'صلاح الدين':{c:[34.6071,43.6782],d:['تكريت','سامراء','بلد','الدور','الشرقاط','بيجي','الطوز','الدجيل','العلم']},
+ 'ديالى':{c:[33.7466,44.6437],d:['بعقوبة','الخالص','خانقين','المقدادية','بلدروز','كفري']},
+ 'بابل':{c:[32.4637,44.4196],d:['الحلة','المحاويل','المسيب','الهاشمية','القاسم']},
+ 'كربلاء':{c:[32.6160,44.0249],d:['كربلاء','الهندية','عين التمر','الحر']},
+ 'النجف':{c:[31.9961,44.3148],d:['النجف','الكوفة','المناذرة','المشخاب']},
+ 'القادسية':{c:[31.9929,44.9250],d:['الديوانية','الشامية','عفك','الحمزة']},
+ 'المثنى':{c:[31.3092,45.2823],d:['السماوة','الرميثة','الخضر','السلمان']},
+ 'واسط':{c:[32.5122,45.8183],d:['الكوت','الحي','الصويرة','النعمانية','العزيزية','بدرة']},
+ 'ميسان':{c:[31.8369,47.1458],d:['العمارة','الميمونة','المجر الكبير','علي الغربي','علي الشرقي','قلعة صالح','الكحلاء']},
+ 'دهوك':{c:[36.8670,42.9885],d:['دهوك','زاخو','سميل','العمادية','عقرة','الشيخان']},
+ 'أربيل':{c:[36.1911,44.0092],d:['أربيل','كويسنجق','سوران','شقلاوة','ميركسور']},
+ 'السليمانية':{c:[35.5558,45.4351],d:['السليمانية','رانية','دوكان','دربندخان','جمجمال','كلار','بنجوين']}
+};
+
+/* ===================== أدوات ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normDigits = s => String(s ?? '')
+  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/٬/g, ',').replace(/٫/g, '.');
+const parseNum = s => { const n = parseFloat(normDigits(s).replace(/,/g,'')); return isNaN(n) ? null : n; };
+const toNumOrNull = v => { if (v === null || v === undefined || v === '') return null; const n = Number(v); return isNaN(n) ? null : n; };
+const trimNum = n => { let t = n.toFixed(2); t = t.replace(/\.?0+$/,''); return t; };
+const fmtFull = n => Math.round(n).toLocaleString('en-US');
+function fmtShort(n){
+  if (n >= 1e9) return trimNum(n/1e9) + ' مليار';
+  if (n >= 1e6) return trimNum(n/1e6) + ' مليون';
+  if (n >= 1e3) return trimNum(n/1e3) + ' ألف';
+  return fmtFull(n);
+}
+let toastT;
+function toast(msg, ms=3200){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), ms);
+}
+function fillSelect(sel, items, placeholder){
+  sel.innerHTML = '';
+  const o = document.createElement('option'); o.value = ''; o.textContent = placeholder; sel.appendChild(o);
+  items.forEach(i => { const op = document.createElement('option'); op.value = i; op.textContent = i; sel.appendChild(op); });
+}
+function normPhone(raw){
+  let d = normDigits(raw).replace(/\D/g,'');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('964')) d = d.slice(3);
+  if (d.startsWith('0')) d = d.slice(1);
+  return /^7\d{9}$/.test(d) ? d : null;   // 10 خانات بعد الصفر
+}
+const localPhone = d => '0' + d;
+const waPhone = d => '964' + d;
+
+/* ===================== تعبئة القوائم ===================== */
+const govNames = Object.keys(GOV);
+const floorOpts = ['1','2','3','4','5'];
+const roomOpts = ['1','2','3','4','5','6','7','8'];
+
+fillSelect($('q_gov'), govNames, 'كل المحافظات');
+fillSelect($('q_type'), PROP_TYPES, 'كل الأنواع');
+fillSelect($('q_offer'), OFFER_TYPES, 'الكل');
+fillSelect($('q_deed'), DEED_TYPES, 'كل الأنواع');
+fillSelect($('q_floors'), floorOpts, 'الكل');
+fillSelect($('q_rooms'), roomOpts, 'الكل');
+fillSelect($('q_dist'), [], 'كل الأقضية');
+
+fillSelect($('f_type'), PROP_TYPES, 'اختر نوع العقار');
+fillSelect($('f_offer'), OFFER_TYPES, 'اختر نوع العرض');
+fillSelect($('f_deed'), DEED_TYPES, 'اختر نوع الطابو');
+fillSelect($('f_gov'), govNames, 'اختر المحافظة');
+fillSelect($('f_dist'), [], 'اختر المحافظة أولاً');
+$('maxImgs').textContent = MAX_IMAGES;
+
+/* تحويل الأرقام العربية وتنسيق الحقول الرقمية */
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || t.dataset === undefined || t.dataset.num === undefined) return;
+  let v = normDigits(t.value);
+  const kind = t.dataset.num;
+  if (kind === 'money'){
+    v = v.replace(/\D/g,'');
+    v = v ? Number(v).toLocaleString('en-US') : '';
+  } else if (kind === 'tel'){
+    v = v.replace(/[^\d+]/g,'');
+  } else {
+    v = v.replace(/[^\d.]/g,'');
+    const p = v.split('.'); if (p.length > 2) v = p[0] + '.' + p.slice(1).join('');
+  }
+  if (v !== t.value) t.value = v;
+  if (t.id === 'f_price'){
+    const n = parseNum(v);
+    $('f_price_hint').value = n ? fmtShort(n) + ' دينار' : '';
+  }
+});
+
+/* ===================== التبديل بين الصفحات ===================== */
+function showView(v){
+  $('view-browse').hidden = v !== 'browse';
+  $('view-add').hidden = v !== 'add';
+  $('tab-browse').classList.toggle('active', v === 'browse');
+  $('tab-add').classList.toggle('active', v === 'add');
+  if (v === 'add'){ initMap(); setTimeout(()=>map && map.invalidateSize(), 80); }
+  window.scrollTo({top:0});
+}
+$('tab-browse').onclick = () => showView('browse');
+$('tab-add').onclick = () => showView('add');
+
+/* ===================== الخريطة ===================== */
+let map = null, marker = null;
+function initMap(){
+  if (map) return;
+  if (typeof L === 'undefined'){
+    $('map').innerHTML = '<div style="padding:30px;text-align:center;color:#c0392b">تعذّر تحميل الخريطة. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.</div>';
+    return;
+  }
+  map = L.map('map').setView([33.2, 43.7], 6);
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles © Esri'});
+  osm.addTo(map);
+  L.control.layers({'خريطة':osm, 'قمر صناعي':sat}).addTo(map);
+  map.on('click', e => setMarker(e.latlng));
+}
+function setMarker(ll){
+  if (!map) return;
+  if (marker){ marker.setLatLng(ll); }
+  else {
+    marker = L.marker(ll, {draggable:true}).addTo(map);
+    marker.on('dragend', updateCoords);
+  }
+  updateCoords();
+}
+function updateCoords(){
+  if (!marker){ $('coords').textContent = 'لم يتم تحديد موقع بعد'; return; }
+  const p = marker.getLatLng();
+  $('coords').textContent = '📍 ' + p.lat.toFixed(6) + ' ، ' + p.lng.toFixed(6);
+}
+$('clearPin').onclick = () => { if (marker){ map.removeLayer(marker); marker = null; } updateCoords(); };
+
+/* المحافظة ← الأقضية + تحريك الخريطة */
+$('f_gov').addEventListener('change', () => {
+  const g = $('f_gov').value;
+  if (g){
+    fillSelect($('f_dist'), GOV[g].d, 'اختر القضاء');
+    $('f_dist').disabled = false;
+    if (map) map.flyTo(GOV[g].c, 10, {duration:1.1});
+  } else {
+    fillSelect($('f_dist'), [], 'اختر المحافظة أولاً');
+    $('f_dist').disabled = true;
+  }
+});
+
+/* ===================== الصور: اختيار + ضغط + معاينة ===================== */
+let picked = [];  // {blob, url}
+let processing = false;
+
+async function loadBitmap(file){
+  try { return await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){
+    return await new Promise((res, rej) => {
+      const img = new Image(); const u = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(u); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('bad image')); };
+      img.src = u;
+    });
+  }
+}
+async function compress(file){
+  const bmp = await loadBitmap(file);
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  const s = Math.min(1, IMG_MAX_DIM / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w*s)), ch = Math.max(1, Math.round(h*s));
+  const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cw,ch);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, cw, ch);
+  if (bmp.close) bmp.close();
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', IMG_QUALITY));
+  cv.width = cv.height = 0;
+  if (!blob) throw new Error('compress failed');
+  return blob;
+}
+async function addFiles(fileList){
+  if (processing) { toast('انتظر انتهاء معالجة الصور الحالية'); return; }
+  const files = Array.from(fileList).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if (!files.length) return;
+  const room = MAX_IMAGES - picked.length;
+  if (room <= 0){ toast('وصلت للحد الأقصى من الصور (' + MAX_IMAGES + ')'); return; }
+  const take = files.slice(0, room);
+  if (files.length > room) toast('تم أخذ أول ' + room + ' صورة فقط (الحد الأقصى ' + MAX_IMAGES + ')');
+  processing = true; $('submitBtn').disabled = true;
+  const ps = $('procStatus'); ps.hidden = false;
+  let failed = 0;
+  for (let i = 0; i < take.length; i++){
+    ps.textContent = '⏳ جاري تجهيز الصور ' + (i+1) + ' / ' + take.length + ' ...';
+    try {
+      const blob = await compress(take[i]);
+      picked.push({blob, url: URL.createObjectURL(blob)});
+      renderPicked();
+    } catch(e){ failed++; }
+    await new Promise(r => setTimeout(r, 0));
+  }
+  ps.textContent = '✅ تم تجهيز ' + (take.length - failed) + ' صورة' + (failed ? ' — تعذّر قراءة ' + failed : '');
+  processing = false; $('submitBtn').disabled = false;
+  $('f_files').value = '';
+}
+function renderPicked(){
+  const g = $('pgrid'); g.innerHTML = '';
+  picked.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'pv';
+    d.innerHTML = '<img src="' + p.url + '" alt="">' +
+      '<button type="button" class="x" data-rm="' + i + '" aria-label="حذف">✕</button>' +
+      (i ? '<button type="button" class="st" data-cv="' + i + '" aria-label="جعلها الغلاف">★</button>' : '') +
+      (i === 0 ? '<div class="cv">الغلاف</div>' : '');
+    g.appendChild(d);
+  });
+}
+$('pgrid').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]'), cv = e.target.closest('[data-cv]');
+  if (rm){ const i = +rm.dataset.rm; URL.revokeObjectURL(picked[i].url); picked.splice(i,1); renderPicked(); }
+  else if (cv){ const i = +cv.dataset.cv; const [it] = picked.splice(i,1); picked.unshift(it); renderPicked(); }
+});
+$('f_files').addEventListener('change', e => addFiles(e.target.files));
+const drop = $('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+/* ===================== رفع الصور وحفظ العقار ===================== */
+async function uploadOne(blob, path){
+  for (let attempt = 0; attempt < 2; attempt++){
+    try {
+      const fd = new FormData();
+      fd.append('cacheControl', '31536000');
+      fd.append('', blob, 'img.jpg');
+      const r = await fetch(SB_URL + '/storage/v1/object/' + BUCKET + '/' + path, {
+        method:'POST', headers:{apikey: SB_KEY, 'x-upsert':'false'}, body: fd
+      });
+      if (r.ok) return SB_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+      let msg = ''; try { msg = (await r.json()).message || ''; } catch(e){}
+      if (attempt === 1) throw new Error('رفع الصورة فشل (' + r.status + ') ' + msg);
+    } catch(e){
+      if (attempt === 1) throw e;
+    }
+  }
+}
+async function uploadAll(blobs, onProgress){
+  const folder = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+  const urls = new Array(blobs.length);
+  let next = 0, done = 0;
+  async function worker(){
+    while (true){
+      const i = next++; if (i >= blobs.length) return;
+      urls[i] = await uploadOne(blobs[i], folder + '/' + String(i+1).padStart(2,'0') + '.jpg');
+      onProgress(++done, blobs.length);
+    }
+  }
+  await Promise.all(Array.from({length: Math.min(4, blobs.length)}, worker));
+  return urls;
+}
+function showErr(msg){ const e = $('formErr'); e.textContent = msg; e.hidden = !msg; if (msg) e.scrollIntoView({behavior:'smooth', block:'center'}); }
+
+$('addForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  showErr('');
+  if ($('f_hp').value) return; // روبوت
+
+  const type = $('f_type').value, offer = $('f_offer').value, deed = $('f_deed').value;
+  const gov = $('f_gov').value, dist = $('f_dist').value, hood = $('f_hood').value.trim();
+  const area = parseNum($('f_area').value), price = parseNum($('f_price').value);
+  const p1 = normPhone($('f_phone1').value);
+  const p2raw = $('f_phone2').value.trim(); const p2 = p2raw ? normPhone(p2raw) : null;
+
+  const errs = [];
+  if (!type) errs.push('• اختر نوع العقار');
+  if (!offer) errs.push('• اختر نوع العرض');
+  if (!gov) errs.push('• اختر المحافظة');
+  if (!dist) errs.push('• اختر القضاء');
+  if (!hood) errs.push('• اكتب اسم المنطقة أو الحي');
+  if (!area || area <= 0) errs.push('• أدخل المساحة بشكل صحيح');
+  if (!price || price <= 0) errs.push('• أدخل السعر بشكل صحيح');
+  if (!deed) errs.push('• اختر نوع الطابو / السند');
+  if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
+  if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
+  if (processing) errs.push('• انتظر انتهاء تجهيز الصور');
+  if (errs.length){ showErr('يرجى تصحيح التالي:\n' + errs.join('\n')); return; }
+
+  const front = parseNum($('f_front').value), depth = parseNum($('f_depth').value);
+  const floors = parseNum($('f_floors').value), rooms = parseNum($('f_rooms').value);
+  const dims = {};
+  if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
+
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'جاري النشر...';
+  const bar = $('bar'), barI = $('barI'), st = $('upStatus');
+  try {
+    let urls = [];
+    if (picked.length){
+      bar.hidden = false; st.hidden = false; barI.style.width = '0%';
+      st.textContent = 'جاري رفع الصور 0 / ' + picked.length;
+      urls = await uploadAll(picked.map(p => p.blob), (d, n) => {
+        barI.style.width = Math.round(d/n*100) + '%';
+        st.textContent = 'جاري رفع الصور ' + d + ' / ' + n;
+      });
+    }
+    st.hidden = false; st.textContent = 'جاري حفظ بيانات العقار...';
+    const ll = marker ? marker.getLatLng() : null;
+    const row = {
+      prop_type: type, offer_type: offer, governorate: gov, district: dist, neighborhood: hood,
+      area: area, price: price, deed_type: deed,
+      dimensions: JSON.stringify(dims),
+      rooms: rooms ? Math.round(rooms) : null,
+      notes: $('f_notes').value.trim() || null,
+      phone1: localPhone(p1), phone2: p2 ? localPhone(p2) : null,
+      lat: ll ? +ll.lat.toFixed(7) : null, lng: ll ? +ll.lng.toFixed(7) : null,
+      images: urls
+    };
+    const r = await fetch(SB_URL + '/rest/v1/' + TABLE, {
+      method:'POST',
+      headers:{apikey: SB_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'},
+      body: JSON.stringify(row)
+    });
+    if (!r.ok){
+      let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch(e){}
+      throw new Error('تعذّر حفظ العقار (' + r.status + ') ' + m);
+    }
+    toast('✅ تم نشر العقار بنجاح');
+    resetForm();
+    showView('browse');
+    loadProps();
+  } catch(e){
+    showErr((e && e.message) ? e.message : 'حدث خطأ غير متوقع');
+  } finally {
+    btn.disabled = false; btn.textContent = 'نشر العقار';
+    bar.hidden = true; st.hidden = true;
+  }
+});
+function resetForm(){
+  $('addForm').reset();
+  $('f_price_hint').value = '';
+  fillSelect($('f_dist'), [], 'اختر المحافظة أولاً'); $('f_dist').disabled = true;
+  picked.forEach(p => URL.revokeObjectURL(p.url)); picked = []; renderPicked();
+  $('procStatus').hidden = true;
+  if (marker && map){ map.removeLayer(marker); marker = null; } updateCoords();
+  if (map) map.setView([33.2, 43.7], 6);
+}
+
+/* ===================== جلب العقارات ===================== */
+let ALL = [], VIEW = [], shown = PAGE, pendingHash = null;
+
+function parseDims(d){
+  if (!d) return {};
+  if (typeof d === 'object') return d;
+  try { const o = JSON.parse(d); if (o && typeof o === 'object') return o; } catch(e){}
+  return {};
+}
+function parseImgs(v){
+  if (Array.isArray(v)) return v.filter(x => typeof x === 'string' && x);
+  if (typeof v === 'string' && v){
+    try { const a = JSON.parse(v); if (Array.isArray(a)) return a.filter(Boolean); } catch(e){}
+    return v.replace(/^\{|\}$/g,'').split(',').map(s => s.replace(/^"|"$/g,'').trim()).filter(Boolean);
+  }
+  return [];
+}
+function toProp(r, idx){
+  const dm = parseDims(r.dimensions);
+  const area = toNumOrNull(r.area), price = toNumOrNull(r.price);
+  return {
+    idx, id: r.id ?? null, type: r.prop_type || '', offer: r.offer_type || '', gov: r.governorate || '',
+    dist: r.district || '', hood: r.neighborhood || '', area, price, deed: r.deed_type || '',
+    front: toNumOrNull(dm.front), depth: toNumOrNull(dm.depth), floors: toNumOrNull(dm.floors),
+    rooms: toNumOrNull(r.rooms), notes: r.notes || '', p1: r.phone1 || '', p2: r.phone2 || '',
+    lat: toNumOrNull(r.lat), lng: toNumOrNull(r.lng), imgs: parseImgs(r.images),
+    ppm: (area && price && area > 0) ? price / area : null
+  };
+}
+async function loadProps(){
+  $('count').textContent = 'جاري تحميل العقارات...';
+  try {
+    let r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?select=*&order=id.desc&limit=1000', {headers:{apikey: SB_KEY}});
+    if (!r.ok) r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?select=*&limit=1000', {headers:{apikey: SB_KEY}});
+    if (!r.ok){
+      let m = ''; try { m = (await r.json()).message || ''; } catch(e){}
+      throw new Error('(' + r.status + ') ' + m);
+    }
+    const rows = await r.json();
+    ALL = rows.map(toProp);
+    applyFilters();
+    if (pendingHash){ focusProp(pendingHash); pendingHash = null; }
+  } catch(e){
+    $('count').textContent = '';
+    $('grid').innerHTML = '<div class="empty">تعذّر تحميل العقارات.<br><small>' + esc(e.message || '') + '</small><br><br><button class="btn btn-navy" type="button" id="retry">إعادة المحاولة</button></div>';
+    const b = $('retry'); if (b) b.onclick = loadProps;
+  }
+}
+
+/* ===================== الفلترة والترتيب ===================== */
+function applyFilters(keepShown){
+  const f = {
+    gov: $('q_gov').value, dist: $('q_dist').value, type: $('q_type').value, offer: $('q_offer').value, deed: $('q_deed').value,
+    area: parseNum($('q_area').value), price: parseNum($('q_price').value),
+    front: parseNum($('q_front').value), depth: parseNum($('q_depth').value),
+    floors: parseNum($('q_floors').value), rooms: parseNum($('q_rooms').value)
+  };
+  let list = ALL.filter(p => {
+    if (f.gov && p.gov !== f.gov) return false;
+    if (f.dist && p.dist !== f.dist) return false;
+    if (f.type && p.type !== f.type) return false;
+    if (f.offer && p.offer !== f.offer) return false;
+    if (f.deed && p.deed !== f.deed) return false;
+    if (f.area !== null && !(p.area !== null && p.area >= f.area)) return false;
+    if (f.price !== null && !(p.price !== null && p.price <= f.price)) return false;
+    if (f.front !== null && !(p.front !== null && p.front >= f.front)) return false;
+    if (f.depth !== null && !(p.depth !== null && p.depth >= f.depth)) return false;
+    if (f.floors !== null && !(p.floors !== null && p.floors >= f.floors)) return false;
+    if (f.rooms !== null && !(p.rooms !== null && p.rooms >= f.rooms)) return false;
+    return true;
+  });
+  const s = $('q_sort').value;
+  const num = (v, d) => v === null ? d : v;
+  if (s === 'pa') list.sort((a,b) => num(a.price,Infinity) - num(b.price,Infinity));
+  else if (s === 'pd') list.sort((a,b) => num(b.price,-1) - num(a.price,-1));
+  else if (s === 'ma') list.sort((a,b) => num(a.ppm,Infinity) - num(b.ppm,Infinity));
+  else if (s === 'aa') list.sort((a,b) => num(b.area,-1) - num(a.area,-1));
+  VIEW = list;
+  if (!keepShown) shown = PAGE;
+  $('count').innerHTML = 'عدد النتائج المطابقة: <b>' + list.length + '</b> من أصل ' + ALL.length;
+  render();
+}
+let ft;
+function debounced(){ clearTimeout(ft); ft = setTimeout(() => applyFilters(), 150); }
+['q_area','q_price','q_front','q_depth'].forEach(id => $(id).addEventListener('input', debounced));
+['q_type','q_offer','q_deed','q_floors','q_rooms','q_sort'].forEach(id => $(id).addEventListener('change', () => applyFilters()));
+$('q_gov').addEventListener('change', () => {
+  const g = $('q_gov').value;
+  fillSelect($('q_dist'), g ? GOV[g].d : [], 'كل الأقضية');
+  $('q_dist').disabled = !g;
+  applyFilters();
+});
+$('q_dist').addEventListener('change', () => applyFilters());
+function resetFilters(){
+  ['q_gov','q_dist','q_type','q_offer','q_deed','q_floors','q_rooms'].forEach(id => $(id).value = '');
+  ['q_area','q_price','q_front','q_depth'].forEach(id => $(id).value = '');
+  fillSelect($('q_dist'), [], 'كل الأقضية'); $('q_dist').disabled = true;
+  $('q_sort').value = 'new';
+  applyFilters();
+}
+$('resetF').onclick = resetFilters;
+$('toggleF').onclick = () => $('filters').classList.toggle('open');
+
+/* ===================== عرض البطاقات ===================== */
+function render(){
+  const g = $('grid');
+  if (!VIEW.length){
+    g.innerHTML = '<div class="empty">' + (ALL.length ? 'لا توجد عقارات مطابقة لهذه المعايير. جرّب تخفيف الفلاتر.' : 'لا توجد عقارات منشورة بعد. كن أول من يضيف عقاراً!') + '</div>';
+    $('more').hidden = true; return;
+  }
+  g.innerHTML = VIEW.slice(0, shown).map(cardHTML).join('');
+  $('more').hidden = shown >= VIEW.length;
+}
+$('more').onclick = () => { shown += PAGE; render(); };
+
+function cardHTML(p){
+  const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
+  const cover = p.imgs.length
+    ? '<img loading="lazy" src="' + esc(p.imgs[0]) + '" alt="' + esc(p.type) + '">'
+    : '<div class="noimg">🏠</div>';
+  const priceHTML = p.price !== null
+    ? '<div class="price">' + esc(fmtShort(p.price)) + ' دينار<small>' + esc(fmtFull(p.price)) + ' د.ع' + (p.offer === 'للإيجار' ? ' / للإيجار' : '') + '</small></div>'
+    : '<div class="price">السعر عند الاتصال</div>';
+  const ppm = p.ppm !== null
+    ? '<div class="ppm">' + (p.offer === 'للإيجار' ? 'الإيجار لكل م²: ' : 'سعر المتر المربع: ') + esc(fmtFull(p.ppm)) + ' د.ع</div>' : '';
+  const chips = [];
+  if (p.area !== null) chips.push('📐 ' + esc(trimNum(p.area)) + ' م²');
+  if (p.deed) chips.push('📜 ' + esc(p.deed));
+  if (p.front !== null) chips.push('↔ واجهة ' + esc(trimNum(p.front)) + ' م');
+  if (p.depth !== null) chips.push('↕ نزال ' + esc(trimNum(p.depth)) + ' م');
+  if (p.floors !== null) chips.push('🏢 ' + esc(p.floors) + ' طوابق');
+  if (p.rooms !== null) chips.push('🛏 ' + esc(p.rooms) + ' غرف');
+  const loc = [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ');
+  const tel = normPhone(p.p1);
+  const wa = tel ? '<button type="button" class="a-wa" data-act="wa" data-i="' + p.idx + '">💬 واتساب</button>' : '';
+  const call = tel ? '<a class="a-call" href="tel:+964' + tel + '">📞 اتصال</a>' : '';
+  const map = (p.lat !== null && p.lng !== null)
+    ? '<a class="a-map" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + p.lat + ',' + p.lng + '">🗺 خرائط Google</a>' : '';
+  return '<article class="card" id="card-' + p.idx + '">' +
+    '<div class="ph" data-act="gal" data-i="' + p.idx + '">' + cover +
+      '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
+      (p.imgs.length ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
+    '</div>' +
+    '<div class="cbody">' + priceHTML + ppm +
+      '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
+      '<div class="loc">📍 ' + loc + '</div>' +
+      '<div class="chips">' + chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+      (p.notes ? '<div class="notes">' + esc(p.notes) + '</div>' : '') +
+      '<div class="acts">' + call + wa + map +
+        '<button type="button" class="a-share" data-act="share" data-i="' + p.idx + '">🔗 مشاركة</button>' +
+      '</div></div></article>';
+}
+
+$('grid').addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const p = ALL[+el.dataset.i]; if (!p) return;
+  const act = el.dataset.act;
+  if (act === 'gal') openLB(p.imgs, 0);
+  else if (act === 'wa') openWA(p);
+  else if (act === 'share') shareProp(p);
+});
+
+function propLink(p){
+  return location.origin + location.pathname + (p.id !== null ? '#p=' + encodeURIComponent(p.id) : '');
+}
+function openWA(p){
+  const tel = normPhone(p.p1); if (!tel) return;
+  const lines = [
+    'السلام عليكم، أنا مهتم بالعقار المعروض على منصة عقارات العراق:',
+    p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / '),
+  ];
+  if (p.area !== null) lines.push('المساحة: ' + trimNum(p.area) + ' م²');
+  if (p.price !== null) lines.push('السعر: ' + fmtFull(p.price) + ' د.ع');
+  lines.push(propLink(p));
+  window.open('https://wa.me/' + waPhone(tel) + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+}
+async function shareProp(p){
+  const url = propLink(p);
+  const title = p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist].filter(Boolean).join(' / ');
+  try {
+    if (navigator.share){ await navigator.share({title, text: title, url}); return; }
+  } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('تم نسخ رابط العقار'); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('تم نسخ رابط العقار'); } catch(_){ prompt('انسخ الرابط:', url); }
+    ta.remove();
+  }
+}
+function focusProp(id){
+  const p = ALL.find(x => String(x.id) === String(id)); if (!p) return;
+  resetFilters();
+  const pos = VIEW.indexOf(p); if (pos >= shown){ shown = pos + 1; render(); }
+  const el = $('card-' + p.idx); if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 3500);
+}
+
+/* ===================== معرض الصور (Lightbox) ===================== */
+let lbImgs = [], lbI = 0;
+function openLB(imgs, i){
+  if (!imgs || !imgs.length){ toast('لا توجد صور لهذا العقار'); return; }
+  lbImgs = imgs; lbI = i;
+  $('lbThumbs').innerHTML = imgs.map((u, k) => '<img loading="lazy" src="' + esc(u) + '" data-k="' + k + '" alt="">').join('');
+  $('lb').hidden = false; document.body.classList.add('lock');
+  const multi = imgs.length > 1;
+  $('lbPrev').hidden = $('lbNext').hidden = !multi;
+  $('lbThumbs').hidden = !multi;
+  showLB();
+}
+function showLB(){
+  const img = $('lbImg'); img.classList.remove('zoom'); img.style.transformOrigin = 'center';
+  img.src = lbImgs[lbI];
+  $('lbCount').textContent = (lbI + 1) + ' / ' + lbImgs.length;
+  Array.from($('lbThumbs').children).forEach((t, k) => t.classList.toggle('on', k === lbI));
+  const on = $('lbThumbs').children[lbI]; if (on && on.scrollIntoView) on.scrollIntoView({inline:'center', block:'nearest'});
+  [lbI + 1, lbI - 1].forEach(k => { if (lbImgs[k]) { const pre = new Image(); pre.src = lbImgs[k]; } });
+}
+function lbGo(d){ if (lbImgs.length < 2) return; lbI = (lbI + d + lbImgs.length) % lbImgs.length; showLB(); }
+function closeLB(){ $('lb').hidden = true; document.body.classList.remove('lock'); $('lbImg').src = ''; }
+$('lbClose').onclick = closeLB;
+$('lbNext').onclick = () => lbGo(1);
+$('lbPrev').onclick = () => lbGo(-1);
+$('lbThumbs').addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t){ lbI = +t.dataset.k; showLB(); } });
+$('lbMain').addEventListener('click', e => { if (e.target === $('lbMain')) closeLB(); });
+$('lbImg').addEventListener('click', e => {
+  const img = e.currentTarget;
+  if (img.classList.contains('zoom')){ img.classList.remove('zoom'); return; }
+  const r = img.getBoundingClientRect();
+  img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+  img.classList.add('zoom');
+});
+document.addEventListener('keydown', e => {
+  if ($('lb').hidden) return;
+  if (e.key === 'Escape') closeLB();
+  else if (e.key === 'ArrowLeft') lbGo(1);
+  else if (e.key === 'ArrowRight') lbGo(-1);
+});
+let tx = null;
+$('lbMain').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+$('lbMain').addEventListener('touchend', e => {
+  if (tx === null || $('lbImg').classList.contains('zoom')) { tx = null; return; }
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1);   // السحب لليسار = التالي (اتجاه RTL)
+}, {passive:true});
+
+/* ===================== البدء ===================== */
+const m = location.hash.match(/^#p=(.+)$/);
+if (m) pendingHash = decodeURIComponent(m[1]);
+renderPicked();
+loadProps();
+
+})();
+</script>
+</body>
+</html>
