@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عقارات العراق</title>
+<title>اختر عقارك - منصة عقارات العراق</title>
 <meta name="description" content="منصة عقارات العراق: بيع وإيجار واستثمار في جميع المحافظات">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -127,6 +127,58 @@ textarea{resize:vertical;min-height:90px}
 .submit{width:100%;padding:14px;font-size:17px;margin-top:6px}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 
+/* Header extras */
+nav{flex-wrap:wrap}
+nav button.shareSite{background:transparent;border:1.5px solid var(--gold2);color:var(--gold2)}
+nav button.shareSite:hover{background:var(--gold2);color:#1b1405}
+@media(max-width:520px){nav button{padding:7px 12px;font-size:13.5px}}
+
+/* View toggle + browse map */
+.viewseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.viewseg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;font-weight:800;color:var(--navy);transition:.15s}
+.viewseg button:hover{border-color:var(--gold)}
+.viewseg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff;border-radius:12px;padding:9px 14px;margin-bottom:8px;font-size:13px;box-shadow:var(--shadow)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #aab4c0}
+.legend b{margin-inline-start:auto;color:var(--navy)}
+#bmap{height:min(72vh,580px);min-height:380px;border-radius:14px;border:1.5px solid var(--line);position:relative;z-index:1}
+.pin{background:none;border:0}
+.pin svg{width:30px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.leaflet-popup-content{direction:rtl;text-align:right;margin:10px 12px}
+.leaflet-container a.leaflet-popup-close-button{right:auto;left:0}
+.pp{width:220px;display:flex;flex-direction:column;gap:5px}
+.pp-img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;background:#dfe5ec}
+.pp-no{display:flex;align-items:center;justify-content:center;font-size:34px;color:#9aa5b2}
+.pp-t{font-weight:800;color:var(--navy);font-size:14.5px}
+.pp-p{font-weight:800;color:var(--green);font-size:15px}
+.pp-l{font-size:12.5px;color:var(--muted)}
+.pp-a{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+.pp-a button,.pp-a a{border:0;border-radius:8px;padding:7px 6px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;color:#fff!important;display:block}
+.pp-d{background:var(--navy)} .pp-w{background:#25a244} .pp-c{background:#2467b3}
+.pp-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+
+/* Lightbox info */
+.lb-info{width:100%;background:rgba(0,0,0,.45);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.lb-info .lbi-t{font-weight:800}
+.lb-info .lbi-s{font-size:12.5px;opacity:.85}
+.lb-info .lbi-a{display:flex;gap:6px}
+.lb-info .lbi-a button,.lb-info .lbi-a a{border:0;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;color:#fff;text-decoration:none}
+.lb-info .lbi-a button{background:#25a244} .lb-info .lbi-a a{background:#2467b3}
+
+/* Share modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.6);z-index:250;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:16px;padding:22px 18px 18px;width:100%;max-width:400px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.mbox h3{color:var(--navy);font-size:18px;margin-bottom:4px}
+.mbox p{color:var(--muted);font-size:13.5px}
+.mclose{position:absolute;top:10px;left:10px;border:0;background:#eef1f5;width:32px;height:32px;border-radius:50%}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 14px}
+.sgrid a{color:#fff;text-decoration:none;padding:11px 6px;border-radius:10px;font-weight:700;text-align:center;transition:.15s}
+.sgrid a:hover{filter:brightness(1.12)}
+.s-wa{background:#25a244} .s-fb{background:#1877f2} .s-tg{background:#229ed9} .s-x{background:#111}
+.copyrow{display:flex;gap:8px}
+.copyrow input{flex:1;min-width:0;direction:ltr;font-size:13px}
+
 /* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(5,10,16,.94);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
 .lbmain{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
@@ -152,10 +204,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
 
 <header>
   <div class="hwrap">
-    <div class="logo">🏠 <span>عقارات</span> العراق</div>
+    <div class="logo"><span>اختر</span> عقارك</div>
     <nav>
       <button id="tab-browse" class="active" type="button">تصفّح العقارات</button>
       <button id="tab-add" type="button">＋ أضف عقارك</button>
+      <button id="shareSite" class="shareSite" type="button">🔗 مشاركة الموقع</button>
     </nav>
   </div>
 </header>
@@ -192,6 +245,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
     </div>
   </section>
 
+  <div class="viewseg">
+    <button type="button" id="seg-list" class="on">📋 قائمة العقارات</button>
+    <button type="button" id="seg-map">🗺️ عرض العقارات على الخريطة</button>
+  </div>
+
   <div class="resbar">
     <div id="count">جاري التحميل...</div>
     <div><select id="q_sort">
@@ -205,6 +263,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
 
   <div class="grid" id="grid"></div>
   <button class="btn btn-navy more" id="more" hidden type="button">عرض المزيد</button>
+
+  <div id="mapWrap" hidden>
+    <div class="legend">
+      <span><i style="background:#2467b3"></i>بيت سكني</span>
+      <span><i style="background:#1d8a5a"></i>قطعة أرض</span>
+      <span><i style="background:#e67e22"></i>بناية / تجاري</span>
+      <span><i style="background:#8e44ad"></i>مشتمل</span>
+      <b id="mapInfo"></b>
+    </div>
+    <div id="bmap"></div>
+  </div>
 </main>
 
 <!-- ============ إضافة ============ -->
@@ -290,7 +359,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
     <img id="lbImg" alt="صورة العقار">
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="التالي">‹</button>
   </div>
+  <div class="lb-info" id="lbInfo" hidden></div>
   <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="مشاركة الموقع">
+    <button class="mclose" id="smClose" type="button" aria-label="إغلاق">✕</button>
+    <h3>🔗 شارك «اختر عقارك»</h3>
+    <p>أرسل الموقع لأصدقائك أو انشره على حساباتك.</p>
+    <div class="sgrid">
+      <a id="sm-wa" class="s-wa" target="_blank" rel="noopener">واتساب</a>
+      <a id="sm-fb" class="s-fb" target="_blank" rel="noopener">فيسبوك</a>
+      <a id="sm-tg" class="s-tg" target="_blank" rel="noopener">تيليجرام</a>
+      <a id="sm-x" class="s-x" target="_blank" rel="noopener">تويتر / X</a>
+    </div>
+    <div class="copyrow">
+      <input type="text" id="smUrl" readonly>
+      <button class="btn btn-gold" id="smCopy" type="button">نسخ رابط الموقع</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -748,6 +836,7 @@ function applyFilters(keepShown){
   if (!keepShown) shown = PAGE;
   $('count').innerHTML = 'عدد النتائج المطابقة: <b>' + list.length + '</b> من أصل ' + ALL.length;
   render();
+  refreshMap();
 }
 let ft;
 function debounced(){ clearTimeout(ft); ft = setTimeout(() => applyFilters(), 150); }
@@ -778,7 +867,7 @@ function render(){
     $('more').hidden = true; return;
   }
   g.innerHTML = VIEW.slice(0, shown).map(cardHTML).join('');
-  $('more').hidden = shown >= VIEW.length;
+  $('more').hidden = shown >= VIEW.length || browseMode !== 'list';
 }
 $('more').onclick = () => { shown += PAGE; render(); };
 
@@ -824,7 +913,7 @@ $('grid').addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const p = ALL[+el.dataset.i]; if (!p) return;
   const act = el.dataset.act;
-  if (act === 'gal') openLB(p.imgs, 0);
+  if (act === 'gal') openLB(p.imgs, 0, p);
   else if (act === 'wa') openWA(p);
   else if (act === 'share') shareProp(p);
 });
@@ -858,6 +947,7 @@ async function shareProp(p){
 }
 function focusProp(id){
   const p = ALL.find(x => String(x.id) === String(id)); if (!p) return;
+  setMode('list');
   resetFilters();
   const pos = VIEW.indexOf(p); if (pos >= shown){ shown = pos + 1; render(); }
   const el = $('card-' + p.idx); if (!el) return;
@@ -866,10 +956,22 @@ function focusProp(id){
 }
 
 /* ===================== معرض الصور (Lightbox) ===================== */
-let lbImgs = [], lbI = 0;
-function openLB(imgs, i){
+let lbImgs = [], lbI = 0, lbProp = null;
+function renderLbInfo(){
+  const el = $('lbInfo'), p = lbProp;
+  if (!p){ el.hidden = true; el.innerHTML = ''; return; }
+  const tel = normPhone(p.p1);
+  const loc = [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ');
+  el.hidden = false;
+  el.innerHTML = '<div><div class="lbi-t">' + esc(p.type) + ' ' + esc(p.offer) +
+    (p.price !== null ? ' • ' + esc(fmtShort(p.price)) + ' دينار' : '') + '</div>' +
+    '<div class="lbi-s">' + loc + (p.area !== null ? ' • ' + esc(trimNum(p.area)) + ' م²' : '') + '</div></div>' +
+    (tel ? '<div class="lbi-a"><button type="button" data-lba="wa">💬 واتساب</button><a href="tel:+964' + tel + '">📞 اتصال</a></div>' : '');
+}
+$('lbInfo').addEventListener('click', e => { if (e.target.closest('[data-lba="wa"]') && lbProp) openWA(lbProp); });
+function openLB(imgs, i, p){
   if (!imgs || !imgs.length){ toast('لا توجد صور لهذا العقار'); return; }
-  lbImgs = imgs; lbI = i;
+  lbImgs = imgs; lbI = i; lbProp = p || null; renderLbInfo();
   $('lbThumbs').innerHTML = imgs.map((u, k) => '<img loading="lazy" src="' + esc(u) + '" data-k="' + k + '" alt="">').join('');
   $('lb').hidden = false; document.body.classList.add('lock');
   const multi = imgs.length > 1;
@@ -912,6 +1014,137 @@ $('lbMain').addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tx; tx = null;
   if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1);   // السحب لليسار = التالي (اتجاه RTL)
 }, {passive:true});
+
+/* ===================== خريطة التصفح للمشترين ===================== */
+let browseMode = 'list', bmap = null, bLayer = null, mapKey = null;
+const PIN_COLORS = {'بيت سكني':'#2467b3','قطعة أرض':'#1d8a5a','بناية / عقار تجاري':'#e67e22','مشتمل':'#8e44ad'};
+const pinCache = {};
+function pinIcon(type){
+  const c = PIN_COLORS[type] || '#5b6b7c';
+  if (!pinCache[c]){
+    pinCache[c] = L.divIcon({
+      className: 'pin',
+      html: '<svg viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 1C7 1 1 7.2 1 15c0 10.5 14 24 14 24s14-13.5 14-24C29 7.2 23 1 15 1z" fill="' + c + '" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#fff"/></svg>',
+      iconSize: [30, 40], iconAnchor: [15, 40], popupAnchor: [0, -34]
+    });
+  }
+  return pinCache[c];
+}
+function popupHTML(p){
+  const tel = normPhone(p.p1);
+  const img = p.imgs.length
+    ? '<img class="pp-img" loading="lazy" src="' + esc(p.imgs[0]) + '" alt="">'
+    : '<div class="pp-img pp-no">🏠</div>';
+  return '<div class="pp">' + img +
+    '<div class="pp-t">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
+    '<div class="pp-p">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
+    '<div class="pp-l">📍 ' + [p.gov, p.dist].filter(Boolean).map(esc).join(' › ') + '</div>' +
+    '<div class="pp-a"><button type="button" class="pp-d" data-pa="gal" data-i="' + p.idx + '">🖼 عرض الصور والتفاصيل</button>' +
+    (tel ? '<div class="pp-row"><button type="button" class="pp-w" data-pa="wa" data-i="' + p.idx + '">💬 واتساب</button><a class="pp-c" href="tel:+964' + tel + '">📞 اتصال</a></div>' : '') +
+    '</div></div>';
+}
+function openDetails(p){
+  if (p.imgs.length){ openLB(p.imgs, 0, p); return; }
+  setMode('list');
+  const pos = VIEW.indexOf(p); if (pos >= shown){ shown = pos + 1; render(); }
+  const el = $('card-' + p.idx); if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 3500);
+}
+function initBMap(){
+  if (bmap) return;
+  if (typeof L === 'undefined'){
+    $('bmap').innerHTML = '<div style="padding:30px;text-align:center;color:#c0392b">تعذّر تحميل الخريطة. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.</div>';
+    return;
+  }
+  bmap = L.map('bmap').setView([33.2, 43.7], 6);
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles © Esri'});
+  osm.addTo(bmap);
+  L.control.layers({'خريطة':osm, 'قمر صناعي':sat}).addTo(bmap);
+  bLayer = L.layerGroup().addTo(bmap);
+  bmap.on('popupopen', e => {
+    const root = e.popup.getElement(); if (!root) return;
+    root.querySelectorAll('[data-pa]').forEach(b => {
+      b.onclick = () => {
+        const p = ALL[+b.dataset.i]; if (!p) return;
+        if (b.dataset.pa === 'gal') openDetails(p); else if (b.dataset.pa === 'wa') openWA(p);
+      };
+    });
+  });
+}
+function refreshMap(force){
+  if (!bmap || !bLayer) return;
+  bLayer.clearLayers();
+  const pts = []; let noLoc = 0;
+  VIEW.forEach(p => {
+    if (p.lat === null || p.lng === null){ noLoc++; return; }
+    const m = L.marker([p.lat, p.lng], {icon: pinIcon(p.type), title: p.type});
+    m.bindPopup(popupHTML(p), {maxWidth: 260, minWidth: 220});
+    bLayer.addLayer(m); pts.push([p.lat, p.lng]);
+  });
+  $('mapInfo').textContent = pts.length + ' عقار على الخريطة' + (noLoc ? ' • ' + noLoc + ' بدون موقع محدد' : '');
+  const g = $('q_gov').value, d = $('q_dist').value, key = g + '|' + d;
+  if (force || key !== mapKey){
+    if (pts.length || g) mapKey = key;
+    if (g && !d) bmap.flyTo(GOV[g].c, 9, {duration: 1});
+    else if (pts.length) bmap.fitBounds(pts, {padding:[40,40], maxZoom: d ? 13 : 12});
+    else if (g) bmap.flyTo(GOV[g].c, 9, {duration: 1});
+    else bmap.setView([33.2, 43.7], 6);
+  }
+}
+function setMode(m){
+  browseMode = m;
+  $('grid').hidden = m !== 'list';
+  $('mapWrap').hidden = m !== 'map';
+  $('seg-list').classList.toggle('on', m === 'list');
+  $('seg-map').classList.toggle('on', m === 'map');
+  $('more').hidden = m !== 'list' || shown >= VIEW.length;
+  if (m === 'map'){
+    initBMap();
+    if (bmap) setTimeout(() => { bmap.invalidateSize(); refreshMap(true); }, 60);
+  }
+}
+$('seg-list').onclick = () => setMode('list');
+$('seg-map').onclick = () => setMode('map');
+
+/* ===================== مشاركة الموقع ===================== */
+const SITE_TITLE = 'اختر عقارك - منصة عقارات العراق';
+const SITE_TEXT = 'اختر عقارك: تصفّح عقارات للبيع والإيجار والاستثمار في كل محافظات العراق';
+const siteUrl = () => location.origin + location.pathname;
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch(e){}
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+  ta.remove(); return ok;
+}
+function openShareModal(){
+  const u = siteUrl(), eu = encodeURIComponent(u), et = encodeURIComponent(SITE_TEXT);
+  $('sm-wa').href = 'https://wa.me/?text=' + encodeURIComponent(SITE_TEXT + '\n' + u);
+  $('sm-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + eu;
+  $('sm-tg').href = 'https://t.me/share/url?url=' + eu + '&text=' + et;
+  $('sm-x').href = 'https://twitter.com/intent/tweet?text=' + et + '&url=' + eu;
+  $('smUrl').value = u;
+  $('shareModal').hidden = false;
+}
+function closeShareModal(){ $('shareModal').hidden = true; }
+$('shareSite').onclick = async () => {
+  if (navigator.share){
+    try { await navigator.share({title: SITE_TITLE, text: SITE_TEXT, url: siteUrl()}); return; }
+    catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  openShareModal();
+};
+$('smClose').onclick = closeShareModal;
+$('shareModal').addEventListener('click', e => { if (e.target === $('shareModal')) closeShareModal(); });
+$('smCopy').onclick = async () => {
+  const ok = await copyText(siteUrl());
+  if (ok) toast('تم نسخ الرابط بنجاح!');
+  else { $('smUrl').select(); toast('انسخ الرابط يدوياً من الحقل'); }
+};
+$('smUrl').addEventListener('focus', e => e.target.select());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shareModal').hidden) closeShareModal(); });
 
 /* ===================== البدء ===================== */
 const m = location.hash.match(/^#p=(.+)$/);
