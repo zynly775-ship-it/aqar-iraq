@@ -198,6 +198,75 @@ nav button.shareSite:hover{background:var(--gold2);color:#1b1405}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .leaflet-container{font-family:inherit}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30px}
+/* Accounts, my ads, admin */
+input[type=password]{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:.15s}
+input[type=password]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,43,.18)}
+.adminbar{background:#c0392b;color:#fff;text-align:center;padding:7px 12px;font-size:13.5px;font-weight:700}
+.postnote{background:#eef6ff;border:1px solid #cfe2f8;color:#1f4f82;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.postnote.member{background:#effaf3;border-color:#c6ebd3;color:#1d6b43}
+.atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.atabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13.5px;color:var(--navy)}
+.atabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.oknote{background:#effaf3;color:#1d6b43;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px;font-weight:600}
+.lock{text-decoration:none;opacity:.45;margin-inline-start:6px}
+.a-del{background:#c0392b;grid-column:1/-1}
+.expd{position:absolute;top:10px;left:10px;background:#c0392b;color:#fff;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.mstat{font-size:13.5px;font-weight:700}
+.st-ok{color:var(--green)} .st-exp{color:var(--red)}
+.myacts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:auto;padding-top:6px}
+.myacts button{border:0;border-radius:10px;padding:10px 6px;font-weight:700;color:#fff}
+.m-edit{background:var(--navy)} .m-renew{background:var(--green)}
+.myacts button:disabled{opacity:.6}
+
+/* ===== Responsive: هواتف + آيباد ===== */
+html{-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+.card,.formcard,.fld,.grid>*{min-width:0}
+.mbox{max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mbox.wide{max-width:640px}
+@supports(height:1dvh){.mbox{max-height:92dvh} #bmap{height:min(72dvh,580px)}}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+.lb-thumbs{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.lb-close{top:calc(12px + env(safe-area-inset-top))}
+@media(hover:none){.card:hover{transform:none}.card:hover .ph img{transform:none}}
+@media(pointer:coarse){
+  .btn,nav button,.viewseg button,.acts button,.acts a,.pp-a button,.pp-a a,.myacts button,.atabs button{min-height:44px}
+  select,input[type=text],input[type=tel],input[type=password]{min-height:44px}
+  .lb-close,.lb-nav{width:48px;height:48px}
+}
+@media(max-width:900px){
+  input[type=text],input[type=tel],input[type=password],select,textarea,.copyrow input{font-size:16px}
+}
+@media(min-width:641px) and (max-width:1024px){
+  .wrap{padding:18px}
+  .fgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:699px){
+  .fr.four{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  header{position:static}
+  .hwrap{padding:10px 12px;justify-content:center}
+  .logo{font-size:19px}
+  nav{justify-content:center;gap:5px}
+  nav button{padding:8px 11px;font-size:13px}
+  .wrap{padding:12px}
+  .hero{padding:14px}
+  .hero h1{font-size:18px}
+  .resbar{flex-direction:column;align-items:stretch}
+  .resbar select{width:100%}
+  .viewseg button{font-size:13.5px;padding:10px 4px}
+  .legend b{margin-inline-start:0;flex-basis:100%}
+  .lb-prev{right:6px} .lb-next{left:6px}
+  .lb-thumbs img{height:46px;width:62px}
+  .lb-info{flex-direction:column;align-items:flex-start}
+  .mbox{padding:18px 14px 14px;border-radius:14px}
+  .copyrow{flex-direction:column}
+  .sgrid{gap:8px}
+  .pp{width:200px}
+  #bmap{min-height:340px}
+  .formcard{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -208,10 +277,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
     <nav>
       <button id="tab-browse" class="active" type="button">تصفّح العقارات</button>
       <button id="tab-add" type="button">＋ أضف عقارك</button>
+      <button id="tab-my" type="button" hidden>📋 إعلاناتي</button>
+      <button id="authBtn" type="button">👤 تسجيل الدخول / حسابي</button>
       <button id="shareSite" class="shareSite" type="button">🔗 مشاركة الموقع</button>
     </nav>
   </div>
 </header>
+<div class="adminbar" id="adminBar" hidden>🛡️ وضع المدير مفعّل — تظهر لك أزرار حذف الإعلانات، وترى الإعلانات المنتهية أيضاً.</div>
 
 <!-- ============ تصفح ============ -->
 <main id="view-browse" class="wrap">
@@ -276,10 +348,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
   </div>
 </main>
 
+<!-- ============ إعلاناتي ============ -->
+<main id="view-my" class="wrap" hidden>
+  <section class="hero">
+    <div>
+      <h1>📋 إعلاناتي</h1>
+      <p id="myInfo">إعلاناتك المنشورة بحسابك. يمكنك تعديلها وتجديدها.</p>
+    </div>
+    <button class="btn btn-gold" id="myNew" type="button">＋ إعلان جديد</button>
+  </section>
+  <div class="grid" id="myGrid"></div>
+</main>
+
 <!-- ============ إضافة ============ -->
 <main id="view-add" class="wrap" hidden>
   <form id="addForm" novalidate autocomplete="off">
     <div class="hp"><label>لا تملأ هذا الحقل</label><input type="text" id="f_hp" tabindex="-1" autocomplete="off"></div>
+    <div class="postnote" id="postNote"></div>
 
     <section class="formcard">
       <h2>1) بيانات العقار الأساسية</h2>
@@ -363,6 +448,70 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
   <div class="lb-thumbs" id="lbThumbs"></div>
 </div>
 
+<div class="modal" id="authModal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="الحساب">
+    <button class="mclose" id="amClose" type="button" aria-label="إغلاق">✕</button>
+    <div id="authOut">
+      <h3>👤 حسابي</h3>
+      <p>التسجيل اختياري: يتيح لك تعديل إعلاناتك وتجديدها لاحقاً. ويمكنك النشر كزائر بدون حساب.</p>
+      <div class="atabs">
+        <button type="button" data-am="login" class="on">دخول</button>
+        <button type="button" data-am="signup">حساب جديد</button>
+        <button type="button" data-am="magic">رابط سريع</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="fld"><label>البريد الإلكتروني</label><input type="text" id="a_email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr" style="text-align:right" placeholder="name@example.com"></div>
+        <div class="fld" id="a_passWrap" style="margin-top:10px"><label>كلمة المرور</label><input type="password" id="a_pass" autocomplete="current-password" dir="ltr" style="text-align:right" placeholder="6 أحرف على الأقل"></div>
+        <div class="err" id="authErr" hidden></div>
+        <div class="oknote" id="authOk" hidden></div>
+        <button class="btn btn-gold" id="authSubmit" type="submit" style="width:100%;margin-top:12px;padding:12px">دخول</button>
+      </form>
+    </div>
+    <div id="authIn" hidden>
+      <h3>👤 حسابي</h3>
+      <p id="accEmail" dir="ltr" style="text-align:right;font-weight:700;color:var(--navy);margin:8px 0 2px"></p>
+      <p id="accRole"></p>
+      <div class="sgrid" style="grid-template-columns:1fr">
+        <button class="btn btn-navy" id="accMy" type="button">📋 إعلاناتي</button>
+        <button class="btn btn-ghost" id="accOut" type="button">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="editModal" hidden>
+  <div class="mbox wide" role="dialog" aria-modal="true" aria-label="تعديل الإعلان">
+    <button class="mclose" id="emClose" type="button" aria-label="إغلاق">✕</button>
+    <h3>✏️ تعديل الإعلان</h3>
+    <p>عدّل البيانات الأساسية. الصور وموقع الدبوس على الخريطة لا تتغير من هنا.</p>
+    <form id="editForm" novalidate>
+      <div class="fr" style="margin-top:12px">
+        <div class="fld"><label>نوع العقار *</label><select id="e_type"></select></div>
+        <div class="fld"><label>نوع العرض *</label><select id="e_offer"></select></div>
+        <div class="fld"><label>نوع الطابو *</label><select id="e_deed"></select></div>
+      </div>
+      <div class="fr">
+        <div class="fld"><label>المساحة (م²) *</label><input type="text" id="e_area" data-num="dec" inputmode="decimal"></div>
+        <div class="fld"><label>السعر (د.ع) *</label><input type="text" id="e_price" data-num="money" inputmode="numeric"></div>
+        <div class="fld"><label>المنطقة / الحي *</label><input type="text" id="e_hood" maxlength="80"></div>
+      </div>
+      <div class="fr four">
+        <div class="fld"><label>الواجهة (م)</label><input type="text" id="e_front" data-num="dec" inputmode="decimal"></div>
+        <div class="fld"><label>النزال (م)</label><input type="text" id="e_depth" data-num="dec" inputmode="decimal"></div>
+        <div class="fld"><label>الطوابق</label><input type="text" id="e_floors" data-num="dec" inputmode="numeric"></div>
+        <div class="fld"><label>الغرف</label><input type="text" id="e_rooms" data-num="dec" inputmode="numeric"></div>
+      </div>
+      <div class="fld" style="margin-top:12px"><label>ملاحظات</label><textarea id="e_notes" maxlength="1500"></textarea></div>
+      <div class="fr two" style="margin-top:12px">
+        <div class="fld"><label>رقم الهاتف الأول *</label><input type="tel" id="e_phone1" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
+        <div class="fld"><label>رقم الهاتف الثاني</label><input type="tel" id="e_phone2" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
+      </div>
+      <div class="err" id="editErr" hidden></div>
+      <button class="btn btn-gold" id="editSave" type="submit" style="width:100%;margin-top:14px;padding:12px">حفظ التعديلات</button>
+    </form>
+  </div>
+</div>
+
 <div class="modal" id="shareModal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-label="مشاركة الموقع">
     <button class="mclose" id="smClose" type="button" aria-label="إغلاق">✕</button>
@@ -382,7 +531,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 30p
 </div>
 
 <div class="toast" id="toast"></div>
-<footer>© منصة عقارات العراق — الإعلانات مسؤولية أصحابها، تأكد من المعاينة والمستندات قبل أي دفع.</footer>
+<footer>© منصة عقارات العراق — الإعلانات مسؤولية أصحابها، تأكد من المعاينة والمستندات قبل أي دفع. <a href="#" id="adminLock" class="lock" title="دخول المدير" aria-label="دخول المدير">🔒</a></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -398,6 +547,12 @@ const MAX_IMAGES = 40;
 const IMG_MAX_DIM = 1600;   // أكبر بُعد للصورة بعد الضغط
 const IMG_QUALITY = 0.8;
 const PAGE = 24;
+
+/* الحسابات والمدة */
+const ADMIN_EMAIL = 'admin@example.com';  // ← ضع هنا بريد حساب المدير (أنشئه من Supabase ← Authentication ← Users)
+const DAYS_USER = 30;     // مدة الإعلان للمسجلين (وللتجديد)
+const DAYS_GUEST = 40;    // مدة الإعلان للزوار
+const DAY_MS = 86400000;
 
 const PROP_TYPES = ['بيت سكني','قطعة أرض','مشتمل','بناية / عقار تجاري'];
 const OFFER_TYPES = ['للبيع','للإيجار','للاستثمار'];
@@ -506,15 +661,17 @@ document.addEventListener('input', e => {
 
 /* ===================== التبديل بين الصفحات ===================== */
 function showView(v){
-  $('view-browse').hidden = v !== 'browse';
-  $('view-add').hidden = v !== 'add';
-  $('tab-browse').classList.toggle('active', v === 'browse');
-  $('tab-add').classList.toggle('active', v === 'add');
+  ['browse','add','my'].forEach(k => {
+    $('view-' + k).hidden = v !== k;
+    $('tab-' + k).classList.toggle('active', v === k);
+  });
   if (v === 'add'){ initMap(); setTimeout(()=>map && map.invalidateSize(), 80); }
+  if (v === 'my') loadMine();
   window.scrollTo({top:0});
 }
 $('tab-browse').onclick = () => showView('browse');
 $('tab-add').onclick = () => showView('add');
+$('tab-my').onclick = () => showView('my');
 
 /* ===================== الخريطة ===================== */
 let map = null, marker = null;
@@ -715,6 +872,7 @@ $('addForm').addEventListener('submit', async ev => {
     }
     st.hidden = false; st.textContent = 'جاري حفظ بيانات العقار...';
     const ll = marker ? marker.getLatLng() : null;
+    const hdr = await apiHeaders({'Content-Type':'application/json', Prefer:'return=minimal'});
     const row = {
       prop_type: type, offer_type: offer, governorate: gov, district: dist, neighborhood: hood,
       area: area, price: price, deed_type: deed,
@@ -723,18 +881,20 @@ $('addForm').addEventListener('submit', async ev => {
       notes: $('f_notes').value.trim() || null,
       phone1: localPhone(p1), phone2: p2 ? localPhone(p2) : null,
       lat: ll ? +ll.lat.toFixed(7) : null, lng: ll ? +ll.lng.toFixed(7) : null,
-      images: urls
+      images: urls,
+      user_email: session ? session.email : null,
+      expires_at: new Date(Date.now() + (session ? DAYS_USER : DAYS_GUEST) * DAY_MS).toISOString()
     };
     const r = await fetch(SB_URL + '/rest/v1/' + TABLE, {
       method:'POST',
-      headers:{apikey: SB_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'},
+      headers: hdr,
       body: JSON.stringify(row)
     });
     if (!r.ok){
       let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch(e){}
       throw new Error('تعذّر حفظ العقار (' + r.status + ') ' + m);
     }
-    toast('✅ تم نشر العقار بنجاح');
+    toast('✅ تم نشر العقار بنجاح — يبقى ظاهراً ' + (session ? DAYS_USER : DAYS_GUEST) + ' يوماً', 4500);
     resetForm();
     showView('browse');
     loadProps();
@@ -781,20 +941,37 @@ function toProp(r, idx){
     front: toNumOrNull(dm.front), depth: toNumOrNull(dm.depth), floors: toNumOrNull(dm.floors),
     rooms: toNumOrNull(r.rooms), notes: r.notes || '', p1: r.phone1 || '', p2: r.phone2 || '',
     lat: toNumOrNull(r.lat), lng: toNumOrNull(r.lng), imgs: parseImgs(r.images),
+    exp: (r.expires_at && !isNaN(Date.parse(r.expires_at))) ? Date.parse(r.expires_at) : null,
+    email: r.user_email || '',
     ppm: (area && price && area > 0) ? price / area : null
   };
 }
 async function loadProps(){
+  const seq = ++loadSeq;
   $('count').textContent = 'جاري تحميل العقارات...';
   try {
-    let r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?select=*&order=id.desc&limit=1000', {headers:{apikey: SB_KEY}});
-    if (!r.ok) r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?select=*&limit=1000', {headers:{apikey: SB_KEY}});
+    const h = await apiHeaders();
+    const admin = isAdmin();
+    const flt = admin ? '' : '&or=(expires_at.is.null,expires_at.gt.' + new Date().toISOString() + ')';
+    const tries = [
+      '?select=*' + flt + '&order=created_at.desc&limit=1000',
+      '?select=*&order=created_at.desc&limit=1000',
+      '?select=*&limit=1000'
+    ];
+    let r = null;
+    for (const q of tries){
+      r = await fetch(SB_URL + '/rest/v1/' + TABLE + q, {headers: h});
+      if (r.ok) break;
+    }
     if (!r.ok){
       let m = ''; try { m = (await r.json()).message || ''; } catch(e){}
       throw new Error('(' + r.status + ') ' + m);
     }
     const rows = await r.json();
+    if (seq !== loadSeq) return;
     ALL = rows.map(toProp);
+    if (!admin) ALL = ALL.filter(isActive);   // إخفاء الإعلانات المنتهية عن العامة
+    ALL.forEach((p, i) => { p.idx = i; });
     applyFilters();
     if (pendingHash){ focusProp(pendingHash); pendingHash = null; }
   } catch(e){
@@ -898,6 +1075,7 @@ function cardHTML(p){
     '<div class="ph" data-act="gal" data-i="' + p.idx + '">' + cover +
       '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
       (p.imgs.length ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
+      (!isActive(p) ? '<span class="expd">⏰ منتهي</span>' : '') +
     '</div>' +
     '<div class="cbody">' + priceHTML + ppm +
       '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
@@ -906,6 +1084,7 @@ function cardHTML(p){
       (p.notes ? '<div class="notes">' + esc(p.notes) + '</div>' : '') +
       '<div class="acts">' + call + wa + map +
         '<button type="button" class="a-share" data-act="share" data-i="' + p.idx + '">🔗 مشاركة</button>' +
+        (isAdmin() ? '<button type="button" class="a-del" data-act="del" data-i="' + p.idx + '">🗑️ حذف العقار</button>' : '') +
       '</div></div></article>';
 }
 
@@ -916,6 +1095,7 @@ $('grid').addEventListener('click', e => {
   if (act === 'gal') openLB(p.imgs, 0, p);
   else if (act === 'wa') openWA(p);
   else if (act === 'share') shareProp(p);
+  else if (act === 'del') adminDelete(p);
 });
 
 function propLink(p){
@@ -1146,11 +1326,361 @@ $('smCopy').onclick = async () => {
 $('smUrl').addEventListener('focus', e => e.target.select());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shareModal').hidden) closeShareModal(); });
 
+/* ===================== الحسابات (Supabase Auth) ===================== */
+const SESSION_KEY = 'ikhtar_session_v1';
+let session = null, loadSeq = 0, authMode = 'login', MY = [], lastAuthKey = null, refreshing = null, editing = null;
+
+function loadSession(){
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if (s && s.access_token && s.refresh_token && s.email) session = s;
+  } catch(e){}
+}
+function saveSession(){
+  try {
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch(e){}
+}
+const isAdmin = () => !!session && session.email === ADMIN_EMAIL.toLowerCase();
+const isActive = p => p.exp === null || p.exp > Date.now();
+
+function authMsg(j, status){
+  const raw = String((j && (j.msg || j.error_description || j.message || j.error)) || '');
+  const m = raw.toLowerCase();
+  if (m.indexOf('invalid login') >= 0) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+  if (m.indexOf('not confirmed') >= 0) return 'لم يتم تأكيد البريد بعد. افتح رسالة التأكيد المرسلة إلى بريدك';
+  if (m.indexOf('already registered') >= 0 || m.indexOf('already been registered') >= 0) return 'هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول';
+  if (m.indexOf('at least') >= 0 && m.indexOf('character') >= 0) return 'كلمة المرور قصيرة، يجب ألا تقل عن 6 أحرف';
+  if (m.indexOf('rate limit') >= 0 || status === 429) return 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة';
+  if (m.indexOf('signups not allowed') >= 0 || m.indexOf('signup is disabled') >= 0) return 'التسجيل غير مفعّل في إعدادات Supabase';
+  if (m.indexOf('invalid email') >= 0 || m.indexOf('unable to validate email') >= 0) return 'صيغة البريد الإلكتروني غير صحيحة';
+  return raw || ('تعذّر إكمال العملية (' + status + ')');
+}
+async function authCall(path, body){
+  const r = await fetch(SB_URL + '/auth/v1/' + path, {
+    method:'POST', headers:{apikey: SB_KEY, 'Content-Type':'application/json'}, body: JSON.stringify(body)
+  });
+  let j = null; try { j = await r.json(); } catch(e){}
+  if (!r.ok) throw new Error(authMsg(j, r.status));
+  return j || {};
+}
+function setSession(j){
+  const user = j.user || {};
+  const email = String(user.email || (session && session.email) || '').toLowerCase();
+  session = {
+    access_token: j.access_token, refresh_token: j.refresh_token,
+    expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email
+  };
+  saveSession();
+}
+async function getToken(){
+  if (!session) return null;
+  if (session.expires_at - Math.floor(Date.now() / 1000) > 60) return session.access_token;
+  if (!refreshing){
+    refreshing = (async () => {
+      try { setSession(await authCall('token?grant_type=refresh_token', {refresh_token: session.refresh_token})); }
+      catch(e){ session = null; saveSession(); onAuthChange(); }
+      finally { refreshing = null; }
+    })();
+  }
+  await refreshing;
+  return session ? session.access_token : null;
+}
+async function apiHeaders(extra){
+  const h = Object.assign({apikey: SB_KEY}, extra || {});
+  const t = await getToken();
+  if (t) h.Authorization = 'Bearer ' + t;
+  return h;
+}
+
+/* واجهة الحساب */
+function updateAuthUI(){
+  const logged = !!session;
+  $('authBtn').textContent = logged ? '👤 حسابي' : '👤 تسجيل الدخول / حسابي';
+  $('tab-my').hidden = !logged;
+  $('adminBar').hidden = !isAdmin();
+  $('authOut').hidden = logged;
+  $('authIn').hidden = !logged;
+  if (logged){
+    $('accEmail').textContent = session.email;
+    $('accRole').textContent = isAdmin() ? '🛡️ حساب المدير' : 'إعلاناتك تبقى ' + DAYS_USER + ' يوماً ويمكنك تعديلها وتجديدها';
+  }
+  const pn = $('postNote');
+  if (logged){
+    pn.className = 'postnote member';
+    pn.textContent = '✅ أنت مسجّل ببريد ' + session.email + ' — سيبقى إعلانك ظاهراً ' + DAYS_USER + ' يوماً، ويمكنك تعديله وتجديده من «إعلاناتي».';
+  } else {
+    pn.className = 'postnote';
+    pn.textContent = 'ℹ️ تنشر الآن كزائر — يبقى إعلانك ظاهراً ' + DAYS_GUEST + ' يوماً ولا يمكنك تعديله لاحقاً. سجّل دخولك (اختياري) لتتمكن من تعديل إعلاناتك وتجديدها.';
+  }
+}
+function onAuthChange(){
+  updateAuthUI();
+  const k = session ? session.email : '';
+  if (k === lastAuthKey) return;
+  lastAuthKey = k;
+  loadProps();
+  if (!$('view-my').hidden){ if (session) loadMine(); else showView('browse'); }
+}
+function openAuthModal(){
+  updateAuthUI();
+  $('authModal').hidden = false;
+  if (!session) setTimeout(() => $('a_email').focus(), 60);
+}
+function closeAuthModal(){ $('authModal').hidden = true; }
+function setAuthMode(m){
+  authMode = m;
+  document.querySelectorAll('[data-am]').forEach(b => b.classList.toggle('on', b.dataset.am === m));
+  $('a_passWrap').hidden = m === 'magic';
+  $('a_pass').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
+  $('authSubmit').textContent = m === 'login' ? 'دخول' : m === 'signup' ? 'إنشاء حساب' : 'أرسل لي رابط الدخول';
+  $('authErr').hidden = true; $('authOk').hidden = true;
+}
+async function doAuth(){
+  const email = $('a_email').value.trim().toLowerCase(), pass = $('a_pass').value;
+  const err = $('authErr'), ok = $('authOk');
+  err.hidden = true; ok.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'اكتب بريداً إلكترونياً صحيحاً'; err.hidden = false; return; }
+  if (authMode !== 'magic' && pass.length < 6){ err.textContent = 'كلمة المرور يجب ألا تقل عن 6 أحرف'; err.hidden = false; return; }
+  const btn = $('authSubmit'), old = btn.textContent;
+  btn.disabled = true; btn.textContent = 'لحظة...';
+  const redirect = '?redirect_to=' + encodeURIComponent(siteUrl());
+  try {
+    if (authMode === 'login'){
+      setSession(await authCall('token?grant_type=password', {email: email, password: pass}));
+      $('a_pass').value = ''; onAuthChange(); closeAuthModal(); toast('✅ تم تسجيل الدخول');
+    } else if (authMode === 'signup'){
+      const j = await authCall('signup' + redirect, {email: email, password: pass});
+      if (j.access_token){
+        setSession(j); $('a_pass').value = ''; onAuthChange(); closeAuthModal(); toast('✅ تم إنشاء الحساب');
+      } else {
+        ok.textContent = 'تم إنشاء الحساب. أرسلنا رسالة تأكيد إلى بريدك — افتحها ثم عد وسجّل دخولك.'; ok.hidden = false;
+      }
+    } else {
+      await authCall('otp' + redirect, {email: email, create_user: true});
+      ok.textContent = 'أرسلنا رابط الدخول إلى بريدك. افتحه من هذا الجهاز لتدخل مباشرة.'; ok.hidden = false;
+    }
+  } catch(e){
+    err.textContent = e.message || 'حدث خطأ'; err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = old;
+  }
+}
+function signOut(){
+  const t = session && session.access_token;
+  session = null; saveSession(); MY = [];
+  if (t){ fetch(SB_URL + '/auth/v1/logout', {method:'POST', headers:{apikey: SB_KEY, Authorization: 'Bearer ' + t}}).catch(() => {}); }
+  onAuthChange(); closeAuthModal(); toast('تم تسجيل الخروج');
+}
+/* الدخول عبر الرابط السريع / تأكيد البريد: الرموز تأتي في hash الرابط */
+async function consumeAuthHash(){
+  const h = location.hash.replace(/^#/, '');
+  if (!h || (h.indexOf('access_token=') < 0 && h.indexOf('error_description=') < 0)) return;
+  const q = new URLSearchParams(h);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (q.get('error_description')){ toast('⚠️ ' + q.get('error_description'), 6000); return; }
+  const at = q.get('access_token'), rt = q.get('refresh_token');
+  if (!at || !rt) return;
+  try {
+    const r = await fetch(SB_URL + '/auth/v1/user', {headers:{apikey: SB_KEY, Authorization: 'Bearer ' + at}});
+    if (!r.ok) throw new Error('bad');
+    const u = await r.json();
+    session = {
+      access_token: at, refresh_token: rt,
+      expires_at: +q.get('expires_at') || (Math.floor(Date.now() / 1000) + (+q.get('expires_in') || 3600)),
+      email: String(u.email || '').toLowerCase()
+    };
+    saveSession(); onAuthChange(); toast('✅ تم تسجيل الدخول');
+  } catch(e){ toast('تعذّر إكمال تسجيل الدخول من الرابط'); }
+}
+$('authBtn').onclick = openAuthModal;
+$('amClose').onclick = closeAuthModal;
+$('authModal').addEventListener('click', e => { if (e.target === $('authModal')) closeAuthModal(); });
+document.querySelectorAll('[data-am]').forEach(b => { b.onclick = () => setAuthMode(b.dataset.am); });
+$('authForm').addEventListener('submit', e => { e.preventDefault(); doAuth(); });
+$('accOut').onclick = signOut;
+$('accMy').onclick = () => { closeAuthModal(); showView('my'); };
+$('adminLock').onclick = e => {
+  e.preventDefault();
+  if (isAdmin()) toast('🛡️ وضع المدير مفعّل');
+  else { openAuthModal(); toast('سجّل الدخول بحساب المدير لتفعيل وضع الإدارة', 4000); }
+};
+
+/* ===================== كتابة/تعديل/حذف (تتطلب جلسة + سياسات RLS) ===================== */
+async function restWrite(method, id, body){
+  if (id === null || id === undefined) throw new Error('هذا الإعلان بلا معرّف');
+  const h = await apiHeaders({Prefer:'return=representation', 'Content-Type':'application/json'});
+  if (!h.Authorization) throw new Error('انتهت الجلسة، سجّل دخولك من جديد');
+  const r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id), {
+    method: method, headers: h, body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok){
+    let m = ''; try { const j = await r.json(); m = j.message || ''; } catch(e){}
+    throw new Error('فشلت العملية (' + r.status + ') ' + m);
+  }
+  let rows = []; try { rows = await r.json(); } catch(e){}
+  if (!rows.length) throw new Error('لم تتم العملية: لا تملك صلاحية على هذا الإعلان، أو أن سياسات RLS في Supabase غير مضبوطة.');
+  return rows[0];
+}
+const patchProp = (id, body) => restWrite('PATCH', id, body);
+const deleteRow = id => restWrite('DELETE', id, null);
+
+/* حذف المدير */
+async function adminDelete(p){
+  if (!isAdmin()) return;
+  const t = p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / ');
+  if (!confirm('⚠️ حذف نهائي!\n\n' + t + '\n\nهل أنت متأكد من حذف هذا الإعلان؟ لا يمكن التراجع عن ذلك.')) return;
+  try { await deleteRow(p.id); toast('🗑️ تم حذف العقار نهائياً'); loadProps(); }
+  catch(e){ toast(e.message || 'تعذّر الحذف', 6000); }
+}
+
+/* ===================== إعلاناتي ===================== */
+async function loadMine(){
+  const g = $('myGrid');
+  if (!session){ g.innerHTML = '<div class="empty">سجّل دخولك لعرض إعلاناتك.</div>'; return; }
+  g.innerHTML = '<div class="empty">جاري تحميل إعلاناتك...</div>';
+  try {
+    const h = await apiHeaders();
+    if (!session) throw new Error('انتهت الجلسة، سجّل دخولك من جديد');
+    const base = SB_URL + '/rest/v1/' + TABLE + '?select=*&user_email=eq.' + encodeURIComponent(session.email);
+    let r = await fetch(base + '&order=created_at.desc&limit=500', {headers: h});
+    if (!r.ok) r = await fetch(base + '&limit=500', {headers: h});
+    if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch(e){} throw new Error('(' + r.status + ') ' + m); }
+    MY = (await r.json()).map(toProp);
+    renderMine();
+  } catch(e){
+    g.innerHTML = '<div class="empty">تعذّر تحميل إعلاناتك.<br><small>' + esc(e.message || '') + '</small></div>';
+  }
+}
+function renderMine(){
+  const act = MY.filter(isActive).length;
+  $('myInfo').textContent = MY.length
+    ? MY.length + ' إعلان — ' + act + ' ساري و' + (MY.length - act) + ' منتهي'
+    : 'لم تنشر أي إعلان بحسابك بعد.';
+  $('myGrid').innerHTML = MY.length
+    ? MY.map(myCardHTML).join('')
+    : '<div class="empty">لا توجد إعلانات بعد. اضغط «＋ إعلان جديد» لنشر أول إعلان.</div>';
+}
+function myCardHTML(p){
+  const ok = isActive(p);
+  const left = (ok && p.exp !== null) ? Math.max(1, Math.ceil((p.exp - Date.now()) / DAY_MS)) : 0;
+  const date = p.exp !== null ? new Date(p.exp).toLocaleDateString('en-GB') : '';
+  const stat = ok
+    ? '<div class="mstat st-ok">✅ ساري' + (p.exp !== null ? ' — متبقي ' + left + ' يوم (حتى ' + esc(date) + ')' : '') + '</div>'
+    : '<div class="mstat st-exp">⏰ منتهي منذ ' + esc(date) + ' — غير ظاهر للعامة</div>';
+  const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
+  const cover = p.imgs.length ? '<img loading="lazy" src="' + esc(p.imgs[0]) + '" alt="">' : '<div class="noimg">🏠</div>';
+  return '<article class="card">' +
+    '<div class="ph" data-my="gal" data-i="' + p.idx + '">' + cover +
+      '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
+      (p.imgs.length ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
+    '</div>' +
+    '<div class="cbody">' +
+      '<div class="price">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
+      '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
+      '<div class="loc">📍 ' + [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ') + '</div>' +
+      stat +
+      '<div class="myacts">' +
+        '<button type="button" class="m-edit" data-my="edit" data-i="' + p.idx + '">✏️ تعديل الإعلان</button>' +
+        '<button type="button" class="m-renew" data-my="renew" data-i="' + p.idx + '">🔄 تجديد العرض لمدة ' + DAYS_USER + ' يوماً</button>' +
+      '</div></div></article>';
+}
+$('myGrid').addEventListener('click', e => {
+  const el = e.target.closest('[data-my]'); if (!el) return;
+  const p = MY[+el.dataset.i]; if (!p) return;
+  const a = el.dataset.my;
+  if (a === 'gal') openLB(p.imgs, 0, p);
+  else if (a === 'edit') openEdit(p);
+  else if (a === 'renew') renewProp(p, el);
+});
+$('myNew').onclick = () => showView('add');
+async function renewProp(p, btn){
+  btn.disabled = true;
+  try {
+    await patchProp(p.id, {expires_at: new Date(Date.now() + DAYS_USER * DAY_MS).toISOString()});
+    toast('🔄 تم تجديد الإعلان ' + DAYS_USER + ' يوماً وعاد ظاهراً للعامة', 4500);
+    await loadMine(); loadProps();
+  } catch(e){
+    toast(e.message || 'تعذّر التجديد', 6000); btn.disabled = false;
+  }
+}
+
+/* نموذج التعديل */
+fillSelect($('e_type'), PROP_TYPES, 'اختر نوع العقار');
+fillSelect($('e_offer'), OFFER_TYPES, 'اختر نوع العرض');
+fillSelect($('e_deed'), DEED_TYPES, 'اختر نوع الطابو');
+function openEdit(p){
+  editing = p;
+  $('e_type').value = p.type; $('e_offer').value = p.offer; $('e_deed').value = p.deed;
+  $('e_area').value = p.area !== null ? trimNum(p.area) : '';
+  $('e_price').value = p.price !== null ? fmtFull(p.price) : '';
+  $('e_hood').value = p.hood;
+  $('e_front').value = p.front !== null ? trimNum(p.front) : '';
+  $('e_depth').value = p.depth !== null ? trimNum(p.depth) : '';
+  $('e_floors').value = p.floors !== null ? p.floors : '';
+  $('e_rooms').value = p.rooms !== null ? p.rooms : '';
+  $('e_notes').value = p.notes;
+  $('e_phone1').value = p.p1; $('e_phone2').value = p.p2;
+  $('editErr').hidden = true; $('editModal').hidden = false;
+}
+function closeEdit(){ $('editModal').hidden = true; editing = null; }
+$('emClose').onclick = closeEdit;
+$('editModal').addEventListener('click', e => { if (e.target === $('editModal')) closeEdit(); });
+$('editForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('editErr'); err.hidden = true;
+  if (!editing) return;
+  const type = $('e_type').value, offer = $('e_offer').value, deed = $('e_deed').value, hood = $('e_hood').value.trim();
+  const area = parseNum($('e_area').value), price = parseNum($('e_price').value);
+  const p1 = normPhone($('e_phone1').value), p2raw = $('e_phone2').value.trim(), p2 = p2raw ? normPhone(p2raw) : null;
+  const errs = [];
+  if (!type) errs.push('• اختر نوع العقار');
+  if (!offer) errs.push('• اختر نوع العرض');
+  if (!deed) errs.push('• اختر نوع الطابو');
+  if (!hood) errs.push('• اكتب اسم المنطقة أو الحي');
+  if (!area || area <= 0) errs.push('• أدخل المساحة بشكل صحيح');
+  if (!price || price <= 0) errs.push('• أدخل السعر بشكل صحيح');
+  if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
+  if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
+  if (errs.length){ err.textContent = errs.join('\n'); err.hidden = false; return; }
+  const front = parseNum($('e_front').value), depth = parseNum($('e_depth').value);
+  const floors = parseNum($('e_floors').value), rooms = parseNum($('e_rooms').value);
+  const dims = {};
+  if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
+  const btn = $('editSave'); btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+  try {
+    await patchProp(editing.id, {
+      prop_type: type, offer_type: offer, deed_type: deed, neighborhood: hood,
+      area: area, price: price, dimensions: JSON.stringify(dims),
+      rooms: rooms ? Math.round(rooms) : null,
+      notes: $('e_notes').value.trim() || null,
+      phone1: localPhone(p1), phone2: p2 ? localPhone(p2) : null
+    });
+    closeEdit(); toast('✅ تم حفظ التعديلات');
+    await loadMine(); loadProps();
+  } catch(e){
+    err.textContent = e.message || 'تعذّر الحفظ'; err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = 'حفظ التعديلات';
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('authModal').hidden) closeAuthModal();
+  if (!$('editModal').hidden) closeEdit();
+});
+
 /* ===================== البدء ===================== */
+loadSession();
+lastAuthKey = session ? session.email : '';
 const m = location.hash.match(/^#p=(.+)$/);
 if (m) pendingHash = decodeURIComponent(m[1]);
 renderPicked();
+updateAuthUI();
 loadProps();
+consumeAuthHash();
+if (new URLSearchParams(location.search).get('admin') === '1') setTimeout(openAuthModal, 400);
 
 })();
 </script>
