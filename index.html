@@ -437,6 +437,15 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
 }
 @media(pointer:coarse){.gbtn,.dr-tabs button,.adm-tabs button{min-height:44px}input[type=email]{min-height:44px}}
 @media(max-width:900px){input[type=email]{font-size:16px}}
+.noimg{flex-direction:column;gap:6px;background:linear-gradient(135deg,#f6f8fb,#e8edf3)}
+.noimg img{width:auto;height:58%;max-height:150px;object-fit:contain;opacity:.85;filter:drop-shadow(0 2px 6px rgba(15,42,67,.15))}
+.noimg span{font-size:13px;font-weight:800;color:#8a97a6;letter-spacing:.5px}
+.pp-no .noimg img{height:70px}
+.adminfree .req{display:none}
+.offchk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:700;color:var(--navy);cursor:pointer;font-size:14px}
+.offchk input{width:20px;height:20px;accent-color:var(--gold)}
+.offchk small{font-weight:500;color:var(--muted)}
+.obadge{position:absolute;bottom:10px;right:10px;background:rgba(15,42,67,.88);color:#fff;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;z-index:2;border:1px solid rgba(227,178,74,.7)}
 </style>
 </head>
 <body>
@@ -574,6 +583,7 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
   <form id="addForm" novalidate autocomplete="off">
     <div class="hp"><label>لا تملأ هذا الحقل</label><input type="text" id="f_hp" tabindex="-1" autocomplete="off"></div>
     <div class="postnote" id="postNote"></div>
+    <label class="offchk" id="f_officialWrap" hidden><input type="checkbox" id="f_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان <small>(اتركه فارغاً ليظهر الإعلان كأي إعلان عادي)</small></label>
 
     <section class="formcard">
       <h2>1) بيانات العقار الأساسية</h2>
@@ -720,6 +730,7 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
         <div class="fld"><label>رقم الهاتف الأول *</label><input type="tel" id="e_phone1" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
         <div class="fld"><label>رقم الهاتف الثاني</label><input type="tel" id="e_phone2" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
       </div>
+      <label class="offchk" id="e_officialWrap" hidden style="margin-top:12px"><input type="checkbox" id="e_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان</label>
       <div class="err" id="editErr" hidden></div>
       <button class="btn btn-gold" id="editSave" type="submit" style="width:100%;margin-top:14px;padding:12px">حفظ التعديلات</button>
     </form>
@@ -1153,10 +1164,17 @@ $('addForm').addEventListener('submit', async ev => {
   const type = $('f_type').value, offer = $('f_offer').value, deed = $('f_deed').value;
   const gov = $('f_gov').value, dist = $('f_dist').value, hood = $('f_hood').value.trim();
   const area = parseNum($('f_area').value), price = parseNum($('f_price').value);
-  const p1 = normPhone($('f_phone1').value);
+  const p1raw = $('f_phone1').value.trim(), p1 = normPhone(p1raw);
   const p2raw = $('f_phone2').value.trim(); const p2 = p2raw ? normPhone(p2raw) : null;
+  const notesV = $('f_notes').value.trim();
+  const admin = isAdmin();   // 👑 المدير: حرية كاملة بدون حقول إجبارية
 
   const errs = [];
+  if (admin){
+    const anything = type || offer || deed || gov || dist || hood || area || price || p1raw || p2raw || notesV || picked.length || marker ||
+      $('f_front').value.trim() || $('f_depth').value.trim() || $('f_floors').value.trim() || $('f_rooms').value.trim();
+    if (!anything) errs.push('• املأ خانة واحدة على الأقل (صورة، رقم هاتف، ملاحظة...)');
+  } else {
   if (!type) errs.push('• اختر نوع العقار');
   if (!offer) errs.push('• اختر نوع العرض');
   if (!gov) errs.push('• اختر المحافظة');
@@ -1167,6 +1185,7 @@ $('addForm').addEventListener('submit', async ev => {
   if (!deed) errs.push('• اختر نوع الطابو / السند');
   if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
   if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
+  }
   if (processing) errs.push('• انتظر انتهاء تجهيز الصور');
   if (errs.length){ showErr('يرجى تصحيح التالي:\n' + errs.join('\n')); return; }
 
@@ -1174,6 +1193,7 @@ $('addForm').addEventListener('submit', async ev => {
   const floors = parseNum($('f_floors').value), rooms = parseNum($('f_rooms').value);
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
+  if (admin && $('f_official').checked) dims.official = true;   // الشارة تظهر فقط إذا اختارها المدير
 
   const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'جاري النشر...';
   const bar = $('bar'), barI = $('barI'), st = $('upStatus');
@@ -1190,23 +1210,35 @@ $('addForm').addEventListener('submit', async ev => {
     st.hidden = false; st.textContent = 'جاري حفظ بيانات العقار...';
     const ll = marker ? marker.getLatLng() : null;
     const hdr = await apiHeaders({'Content-Type':'application/json', Prefer:'return=minimal'});
+    // للمدير: الحقول الفارغة تُرسل null، والرقم غير القياسي يُحفظ كما كُتب
+    const phoneVal = (norm, raw) => norm ? localPhone(norm) : (admin && raw ? normDigits(raw).replace(/[^\d+]/g, '') || null : null);
     const row = {
-      prop_type: type, offer_type: offer, governorate: gov, district: dist, neighborhood: hood,
-      area: area, price: price, deed_type: deed,
+      prop_type: type || null, offer_type: offer || null, governorate: gov || null, district: dist || null, neighborhood: hood || null,
+      area: area && area > 0 ? area : null, price: price && price > 0 ? price : null, deed_type: deed || null,
       dimensions: JSON.stringify(dims),
       rooms: rooms ? Math.round(rooms) : null,
-      notes: $('f_notes').value.trim() || null,
-      phone1: localPhone(p1), phone2: p2 ? localPhone(p2) : null,
+      notes: notesV || null,
+      phone1: phoneVal(p1, p1raw), phone2: phoneVal(p2, p2raw),
       lat: ll ? +ll.lat.toFixed(7) : null, lng: ll ? +ll.lng.toFixed(7) : null,
       images: urls,
       user_email: session ? session.email : null,
       expires_at: new Date(Date.now() + (session ? DAYS_USER : DAYS_GUEST) * DAY_MS).toISOString()
     };
-    const r = await fetch(SB_URL + '/rest/v1/' + TABLE, {
+    let r = await fetch(SB_URL + '/rest/v1/' + TABLE, {
       method:'POST',
       headers: hdr,
       body: JSON.stringify(row)
     });
+    // إذا كانت بعض الأعمدة في قاعدة البيانات لا تقبل null: أعد المحاولة بقيم افتراضية نظيفة ('' للنص و 0 للأرقام)
+    if (!r.ok && admin){
+      let code = ''; try { code = (await r.clone().json()).code || ''; } catch(e){}
+      if (code === '23502'){
+        const fb = Object.assign({}, row);
+        ['prop_type','offer_type','governorate','district','neighborhood','deed_type','phone1'].forEach(k => { if (fb[k] === null) fb[k] = ''; });
+        ['area','price'].forEach(k => { if (fb[k] === null) fb[k] = 0; });
+        r = await fetch(SB_URL + '/rest/v1/' + TABLE, {method:'POST', headers: hdr, body: JSON.stringify(fb)});
+      }
+    }
     if (!r.ok){
       let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch(e){}
       throw new Error('تعذّر حفظ العقار (' + r.status + ') ' + m);
@@ -1251,15 +1283,17 @@ function parseImgs(v){
 }
 function toProp(r, idx){
   const dm = parseDims(r.dimensions);
-  const area = toNumOrNull(r.area), price = toNumOrNull(r.price);
+  const pos = v => { const n = toNumOrNull(v); return n !== null && n > 0 ? n : null; };   // 0 = فارغ
+  const area = pos(r.area), price = pos(r.price);
   return {
     idx, id: r.id ?? null, type: r.prop_type || '', offer: r.offer_type || '', gov: r.governorate || '',
     dist: r.district || '', hood: r.neighborhood || '', area, price, deed: r.deed_type || '',
-    front: toNumOrNull(dm.front), depth: toNumOrNull(dm.depth), floors: toNumOrNull(dm.floors),
-    rooms: toNumOrNull(r.rooms), notes: r.notes || '', p1: r.phone1 || '', p2: r.phone2 || '',
+    front: pos(dm.front), depth: pos(dm.depth), floors: pos(dm.floors),
+    rooms: pos(r.rooms), notes: r.notes || '', p1: r.phone1 || '', p2: r.phone2 || '',
     lat: toNumOrNull(r.lat), lng: toNumOrNull(r.lng), imgs: parseImgs(r.images),
     exp: (r.expires_at && !isNaN(Date.parse(r.expires_at))) ? Date.parse(r.expires_at) : null,
     email: r.user_email || '',
+    official: dm.official === true,
     featUntil: (r.featured_until && !isNaN(Date.parse(r.featured_until))) ? Date.parse(r.featured_until) : null,
     featFlag: r.is_featured === true,
     tier: r.featured_tier || '', promo: r.promo_status || '', receipt: r.promo_receipt || '',
@@ -1374,8 +1408,11 @@ function render(){
 }
 $('more').onclick = () => { shown += PAGE; render(); };
 
+const NOIMG = '<div class="noimg"><img src="logo.png" alt="عقارك يمنه" onerror="this.replaceWith(\'🏠\')"><span>عقارك يمنه</span></div>';
+const titleOf = p => [p.type, p.offer].filter(Boolean).join(' ') || 'عقار معروض';
+const locOf = p => [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ');
 function galHTML(p, attr){
-  if (!p.imgs.length) return '<div class="ph" ' + attr + '><div class="noimg">🏠</div>';
+  if (!p.imgs.length) return '<div class="ph" ' + attr + '>' + NOIMG;
   const imgs = p.imgs.slice(0, 10);
   let h = '<div class="ph" ' + attr + '><div class="gal">' +
     imgs.map((u, k) => '<img loading="lazy" draggable="false" src="' + esc(u) + '" alt="' + esc(p.type) + ' ' + (k + 1) + '">').join('') + '</div>';
@@ -1422,15 +1459,16 @@ function cardHTML(p, inSlider){
   const feat = isFeatured(p);
   return '<article class="card' + (feat ? ' feat' : '') + '"' + (inSlider ? '' : ' id="card-' + p.idx + '"') + '>' +
     galHTML(p, 'data-act="gal" data-i="' + p.idx + '"') +
-      '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
+      (p.offer ? '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' : '') +
       (feat ? '<span class="fbadge">⭐ ممول</span>' : '') +
+      (p.official ? '<span class="obadge">🛡️ من إدارة المنصة</span>' : '') +
       (p.imgs.length && !feat ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
       (!isActive(p) ? '<span class="expd">⏰ منتهي</span>' : '') +
     '</div>' +
     '<div class="cbody">' + priceHTML + ppm +
-      '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
-      '<div class="loc">📍 ' + loc + '</div>' +
-      '<div class="chips">' + chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' +
+      '<div class="ctitle">' + esc(titleOf(p)) + '</div>' +
+      (loc ? '<div class="loc">📍 ' + loc + '</div>' : '') +
+      (chips.length ? '<div class="chips">' + chips.map(c => '<span class="chip">' + c + '</span>').join('') + '</div>' : '') +
       (p.notes ? '<div class="notes">' + esc(p.notes) + '</div>' : '') +
       '<div class="acts">' + call + wa + map +
         '<button type="button" class="a-share" data-act="share" data-i="' + p.idx + '">🔗 مشاركة</button>' +
@@ -1513,7 +1551,7 @@ function openWA(p){
   const tel = normPhone(p.p1); if (!tel) return;
   const lines = [
     'السلام عليكم، أنا مهتم بالعقار المعروض على منصة «عقارك يمنه»:',
-    p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / '),
+    [titleOf(p), [p.gov, p.dist, p.hood].filter(Boolean).join(' / ')].filter(Boolean).join(' — '),
   ];
   if (p.area !== null) lines.push('المساحة: ' + trimNum(p.area) + ' م²');
   if (p.price !== null) lines.push('السعر: ' + fmtFull(p.price) + ' د.ع');
@@ -1522,7 +1560,7 @@ function openWA(p){
 }
 async function shareProp(p){
   const url = propLink(p);
-  const title = p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist].filter(Boolean).join(' / ');
+  const title = [titleOf(p), [p.gov, p.dist].filter(Boolean).join(' / ')].filter(Boolean).join(' — ');
   try {
     if (navigator.share){ await navigator.share({title, text: title, url}); return; }
   } catch(e){ if (e && e.name === 'AbortError') return; }
@@ -1551,7 +1589,7 @@ function renderLbInfo(){
   const tel = normPhone(p.p1);
   const loc = [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ');
   el.hidden = false;
-  el.innerHTML = '<div><div class="lbi-t">' + esc(p.type) + ' ' + esc(p.offer) +
+  el.innerHTML = '<div><div class="lbi-t">' + esc(titleOf(p)) +
     (p.price !== null ? ' • ' + esc(fmtShort(p.price)) + ' دينار' : '') + '</div>' +
     '<div class="lbi-s">' + loc + (p.area !== null ? ' • ' + esc(trimNum(p.area)) + ' م²' : '') + '</div></div>' +
     (tel ? '<div class="lbi-a"><button type="button" data-lba="wa">💬 واتساب</button><a href="tel:+964' + tel + '">📞 اتصال</a></div>' : '');
@@ -1629,12 +1667,12 @@ function popupHTML(p){
   const tel = normPhone(p.p1);
   const img = p.imgs.length
     ? '<img class="pp-img" loading="lazy" src="' + esc(p.imgs[0]) + '" alt="">'
-    : '<div class="pp-img pp-no">🏠</div>';
+    : '<div class="pp-img pp-no">' + NOIMG + '</div>';
   return '<div class="pp">' + img +
     (isFeatured(p) ? '<div style="color:#9c6f12;font-weight:900;font-size:13px">⭐ إعلان ممول</div>' : '') +
-    '<div class="pp-t">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
+    '<div class="pp-t">' + esc(titleOf(p)) + '</div>' +
     '<div class="pp-p">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
-    '<div class="pp-l">📍 ' + [p.gov, p.dist].filter(Boolean).map(esc).join(' › ') + '</div>' +
+    ([p.gov, p.dist].filter(Boolean).length ? '<div class="pp-l">📍 ' + [p.gov, p.dist].filter(Boolean).map(esc).join(' › ') + '</div>' : '') +
     '<div class="pp-a"><button type="button" class="pp-d" data-pa="gal" data-i="' + p.idx + '">🖼 عرض الصور والتفاصيل</button>' +
     (tel ? '<div class="pp-row"><button type="button" class="pp-w" data-pa="wa" data-i="' + p.idx + '">💬 واتساب</button><a class="pp-c" href="tel:+964' + tel + '">📞 اتصال</a></div>' : '') +
     '</div></div>';
@@ -1826,8 +1864,14 @@ function updateAuthUI(){
     $('accEmail').textContent = session.email;
     $('accRole').textContent = isAdmin() ? '🛡️ حساب المدير' : 'إعلاناتك تبقى ' + DAYS_USER + ' يوماً ويمكنك تعديلها وتجديدها';
   }
+  $('addForm').classList.toggle('adminfree', isAdmin());
+  $('f_officialWrap').hidden = !isAdmin(); $('e_officialWrap').hidden = !isAdmin();
+  if (!isAdmin()) $('f_official').checked = false;
   const pn = $('postNote');
-  if (logged){
+  if (isAdmin()){
+    pn.className = 'postnote member';
+    pn.textContent = '👑 وضع المدير: جميع الحقول اختيارية — يمكنك نشر الإعلان ولو بخانة واحدة فقط (صورة، رقم هاتف، أو ملاحظة).';
+  } else if (logged){
     pn.className = 'postnote member';
     pn.textContent = '✅ أنت مسجّل ببريد ' + session.email + ' — سيبقى إعلانك ظاهراً ' + DAYS_USER + ' يوماً، ويمكنك تعديله وتجديده من «إعلاناتي».';
   } else {
@@ -1957,7 +2001,7 @@ const deleteRow = id => restWrite('DELETE', id, null);
 /* حذف المدير */
 async function adminDelete(p){
   if (!isAdmin()) return;
-  const t = p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / ');
+  const t = [titleOf(p), [p.gov, p.dist, p.hood].filter(Boolean).join(' / ')].filter(Boolean).join(' — ');
   if (!confirm('⚠️ حذف نهائي!\n\n' + t + '\n\nهل أنت متأكد من حذف هذا الإعلان؟ لا يمكن التراجع عن ذلك.')) return;
   try { await deleteRow(p.id); toast('🗑️ تم حذف العقار نهائياً'); loadProps(); }
   catch(e){ toast(e.message || 'تعذّر الحذف', 6000); }
@@ -2005,13 +2049,14 @@ function myCardHTML(p){
   const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
   return '<article class="card' + (feat ? ' feat' : '') + '">' +
     galHTML(p, 'data-my="gal" data-i="' + p.idx + '"') +
-      '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
+      (p.offer ? '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' : '') +
       (feat ? '<span class="fbadge">⭐ ممول</span>' : '') +
+      (p.official ? '<span class="obadge">🛡️ من إدارة المنصة</span>' : '') +
     '</div>' +
     '<div class="cbody">' +
       '<div class="price">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
-      '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
-      '<div class="loc">📍 ' + [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ') + '</div>' +
+      '<div class="ctitle">' + esc(titleOf(p)) + '</div>' +
+      (locOf(p) ? '<div class="loc">📍 ' + locOf(p) + '</div>' : '') +
       stat + pst +
       '<div class="myacts">' +
         (!feat && p.promo !== 'pending' && ok ? '<button type="button" class="m-promo" data-my="promo" data-i="' + p.idx + '">🚀 ميّز إعلانك</button>' : '') +
@@ -2058,6 +2103,7 @@ function openEdit(p){
   $('e_rooms').value = p.rooms !== null ? p.rooms : '';
   $('e_notes').value = p.notes;
   $('e_phone1').value = p.p1; $('e_phone2').value = p.p2;
+  $('e_official').checked = !!p.official;
   $('editErr').hidden = true; $('editModal').hidden = false;
 }
 function closeEdit(){ $('editModal').hidden = true; editing = null; }
@@ -2084,6 +2130,7 @@ $('editForm').addEventListener('submit', async ev => {
   const floors = parseNum($('e_floors').value), rooms = parseNum($('e_rooms').value);
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
+  if (isAdmin() ? $('e_official').checked : editing.official) dims.official = true;
   const btn = $('editSave'); btn.disabled = true; btn.textContent = 'جاري الحفظ...';
   try {
     await patchProp(editing.id, {
@@ -2124,7 +2171,7 @@ function openPromo(p){
   if (!session){ openAuthModal(); toast('سجّل دخولك أولاً لتمييز إعلانك', 4000); return; }
   if (!isOwner(p) && !isAdmin()){ toast('يمكن لصاحب الإعلان فقط طلب التمويل'); return; }
   promoProp = p; promoTier = TIERS[p.tier] ? p.tier : '15d'; promoBlob = null;
-  $('pmProp').textContent = '🏠 ' + p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / ');
+  $('pmProp').textContent = '🏠 ' + [titleOf(p), [p.gov, p.dist, p.hood].filter(Boolean).join(' / ')].filter(Boolean).join(' — ');
   $('payZain').textContent = PAY_ZAINCASH; $('payMc').textContent = PAY_MASTERCARD;
   $('payName').textContent = PAY_NAME; $('payNameRow').hidden = !PAY_NAME;
   $('pmFile').value = ''; $('pmPrev').hidden = true; $('pmErr').hidden = true;
@@ -2208,7 +2255,7 @@ function admPropHTML(p, mode){
       '<button class="btn btn-no" data-adm-a="no" data-i="' + p.idx + '">❌ رفض</button>'
     : '<button class="btn btn-ok" data-adm-a="ext" data-i="' + p.idx + '">➕ تمديد ' + (t ? t.days : 7) + ' يوم</button>' +
       '<button class="btn btn-no" data-adm-a="stop" data-i="' + p.idx + '">⛔ إيقاف التمويل</button>';
-  return '<div class="preq">' + rimg + '<div><h4>' + esc(p.type) + ' ' + esc(p.offer) + (p.price !== null ? ' • ' + esc(fmtShort(p.price)) + ' دينار' : '') + '</h4>' +
+  return '<div class="preq">' + rimg + '<div><h4>' + esc(titleOf(p)) + (p.price !== null ? ' • ' + esc(fmtShort(p.price)) + ' دينار' : '') + '</h4>' +
     '<div class="meta">📍 ' + [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ') + '<br>' + meta + '</div>' +
     (p.receipt && mode === 'promo' ? '<div class="meta" style="color:var(--blue)">🧾 اضغط على صورة الوصل لتكبيرها</div>' : '') +
     '<div class="ra">' + acts + (p.imgs.length ? '<button class="btn btn-ghost" data-adm-a="gal" data-i="' + p.idx + '">🖼 صور العقار</button>' : '') + '</div></div></div>';
