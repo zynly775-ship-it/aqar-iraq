@@ -104,7 +104,7 @@ textarea{resize:vertical;min-height:90px}
 .card:hover .ph img{transform:scale(1.04)}
 .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#9aa5b2}
 .badge{position:absolute;top:10px;right:10px;color:#fff;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.b-sale{background:var(--green)} .b-rent{background:var(--blue)} .b-inv{background:var(--amber)}
+.b-sale{background:var(--green)} .b-rent{background:var(--blue)} .b-inv{background:var(--amber)} .b-khl{background:#7d3c98}
 .cnt{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;padding:2px 10px;border-radius:999px;font-size:12.5px}
 .cbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .price{font-size:20px;font-weight:800;color:var(--navy)}
@@ -145,7 +145,8 @@ textarea{resize:vertical;min-height:90px}
 .status{font-size:13.5px;margin-top:6px;color:var(--navy);font-weight:600}
 .err{color:var(--red);font-size:13.5px;margin-top:8px;font-weight:600;white-space:pre-line}
 .submit{width:100%;padding:14px;font-size:17px;margin-top:6px}
-.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+html,body{overflow-x:clip}
 
 /* Header extras */
 nav{flex-wrap:wrap}
@@ -544,6 +545,75 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
   .dspecs th,.dspecs td{padding:9px 8px}
   #dmap{height:250px}
 }
+
+/* ===================== صفة المُعلن ===================== */
+.advb{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;line-height:1.6;max-width:100%}
+.adv-1{background:#e8f6ee;color:#17693f}.adv-2{background:#e9f1fb;color:#1f4f82}.adv-3{background:#f3ecfa;color:#5b2d82}.adv-4{background:#fff4e0;color:#8a5a0b}
+.advb.big{font-size:14.5px;padding:5px 14px}
+.advname{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0!important;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.advname:hover{color:var(--gold)}
+.cc-adv{margin-top:3px;min-width:0}
+.dadv{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dadv small{color:var(--muted);font-size:12px}
+.dlandmark{margin-top:6px;background:#eef6ff;border:1px solid #cfe2f8;color:#1f4f82;border-radius:10px;padding:6px 12px;font-size:14px;display:inline-block}
+.ofchip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(135deg,#fffaf0,#fff3d1);border:1.5px solid #f0dca6;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px;color:#6b4e0b}
+.ofchip[hidden]{display:none}
+.ofchip button{border:0;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;color:#a2281d;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.fcount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:999px;background:var(--gold);color:#2a1d02;font-size:12px;margin-inline-start:6px;padding:0 6px}
+.fchev{display:inline-block;margin-inline-start:6px;transition:.2s}
+.filters.open .fchev{transform:rotate(180deg)}
+nav .ts{display:none}
+
+/* ===================== واجهة الهاتف والآيباد الصغير ===================== */
+@media(max-width:768px){
+  .hwrap{flex-direction:column;align-items:stretch;gap:8px;padding:10px 10px 12px}
+  .logo{justify-content:center}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+  nav button{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font-size:13px;min-height:46px;border-radius:12px;white-space:nowrap;overflow:hidden}
+  nav .tf{display:none} nav .ts{display:inline}
+  nav button.shareSite{border-width:1.5px}
+  .adminbar{font-size:12px;padding:6px 10px}
+  .hero.big{min-height:0;padding:22px 16px}
+  .hero.big p{font-size:14px}
+  .hero-stats span{font-size:12px;padding:4px 10px}
+  /* شريط الفلترة قابل للطي */
+  .filters{padding:10px}
+  .ftop h2{display:none}
+  .fbtns{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px}
+  #toggleF{display:flex;align-items:center;justify-content:center;width:100%;padding:12px;font-size:15.5px;min-height:48px;border-radius:12px}
+  #resetF{min-height:48px;padding:0 14px;border-radius:12px}
+  .fgrid{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .filters.open .fgrid{display:grid}
+  .fld label{font-size:12.5px}
+  .viewseg{gap:6px}
+  .viewseg button{min-height:48px;font-size:13.5px;padding:8px 4px}
+  .resbar{flex-direction:row;align-items:center;gap:8px}
+  .resbar #count{font-size:13px;flex:1}
+  .resbar select{width:auto;min-height:44px;font-size:14px}
+  .legend{font-size:12px;gap:4px 10px}
+  .fr.two{grid-template-columns:1fr}
+  .formcard h2{font-size:16px}
+  .submit{min-height:54px}
+  .fab{top:auto;bottom:90px;transform:none;writing-mode:horizontal-tb;border-radius:0 999px 999px 0;padding:12px 14px 12px 10px;font-size:0;gap:0}
+  .fab .fi{font-size:22px}
+  /* البطاقة المدمجة على الهاتف: أفقية */
+  #grid .card.cc{display:grid;grid-template-columns:42% 1fr;grid-template-areas:"ph body" "ph bar";min-height:150px}
+  #grid .cc .ph{grid-area:ph;height:auto;min-height:150px}
+  #grid .cc-body{grid-area:body;padding:9px 10px 4px}
+  #grid .cc-bar{grid-area:bar;padding:5px 8px;background:#fff;border-top:1px dashed var(--line)}
+  #grid .cc-price{font-size:16.5px}
+  #grid .cc-t{font-size:13px}
+  #grid .cc-meta{font-size:12px;gap:2px 8px}
+  #grid .cc .obadge{display:none}
+  #grid .cc-more{font-size:12px}
+}
+@media(max-width:768px) and (min-width:560px){
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+  nav button{font-size:12px}
+  #grid .card.cc{grid-template-columns:38% 1fr}
+}
 </style>
 </head>
 <body>
@@ -555,12 +625,12 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
       <span class="ltxt"><span class="lname">عقارك <span>يمنه</span></span><span class="lsub">AQARAKYIMNA</span></span>
     </a>
     <nav>
-      <button id="tab-browse" class="active" type="button">تصفّح العقارات</button>
-      <button id="tab-add" type="button">＋ أضف عقارك</button>
-      <button id="tab-my" type="button" hidden>📋 إعلاناتي</button>
-      <button id="tab-admin" type="button" hidden>👑 طلبات التمويل والإدارة</button>
-      <button id="authBtn" type="button">👤 تسجيل الدخول / حسابي</button>
-      <button id="shareSite" class="shareSite" type="button">🔗 مشاركة الموقع</button>
+      <button id="tab-browse" class="active" type="button">🏠 <span class="tf">تصفّح العقارات</span><span class="ts">تصفّح</span></button>
+      <button id="tab-add" type="button">＋ <span class="tf">أضف عقارك</span><span class="ts">أضف عقار</span></button>
+      <button id="tab-my" type="button" hidden>📋 <span class="tf">إعلاناتي</span><span class="ts">إعلاناتي</span></button>
+      <button id="tab-admin" type="button" hidden>👑 <span class="tf">طلبات التمويل والإدارة</span><span class="ts">الإدارة</span></button>
+      <button id="authBtn" type="button">👤 <span class="tf" id="authTf">تسجيل الدخول / حسابي</span><span class="ts" id="authTs">دخول</span></button>
+      <button id="shareSite" class="shareSite" type="button">🔗 <span class="tf">مشاركة الموقع</span><span class="ts">مشاركة</span></button>
     </nav>
   </div>
 </header>
@@ -596,15 +666,16 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
     <div class="ftop">
       <h2>🔍 تصفية النتائج</h2>
       <div class="fbtns">
-        <button class="btn btn-navy" id="toggleF" type="button">عرض / إخفاء الفلاتر</button>
-        <button class="btn btn-ghost" id="resetF" type="button">إعادة ضبط الفلتر</button>
+        <button class="btn btn-navy" id="toggleF" type="button" aria-expanded="false" aria-controls="fgrid">🔍 تصفية النتائج <span class="fcount" id="fCount" hidden></span><span class="fchev">▾</span></button>
+        <button class="btn btn-ghost" id="resetF" type="button">↺ إعادة ضبط</button>
       </div>
     </div>
-    <div class="fgrid">
+    <div class="fgrid" id="fgrid">
       <div class="fld"><label>المحافظة</label><select id="q_gov"></select></div>
       <div class="fld"><label>القضاء</label><select id="q_dist" disabled></select></div>
       <div class="fld"><label>نوع العقار</label><select id="q_type"></select></div>
       <div class="fld"><label>نوع العرض</label><select id="q_offer"></select></div>
+      <div class="fld"><label>صفة المُعلن</label><select id="q_adv"></select></div>
       <div class="fld"><label>نوع الطابو</label><select id="q_deed"></select></div>
       <div class="fld"><label>أقل مساحة (م²)</label><input type="text" id="q_area" data-num="dec" inputmode="decimal" placeholder="مثال: 200"></div>
       <div class="fld"><label>أقصى سعر (د.ع)</label><input type="text" id="q_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
@@ -617,9 +688,10 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
 
   <div class="viewseg">
     <button type="button" id="seg-list" class="on">📋 قائمة العقارات</button>
-    <button type="button" id="seg-map">🗺️ عرض العقارات على الخريطة</button>
+    <button type="button" id="seg-map">🗺️ عرض على الخريطة</button>
   </div>
 
+  <div class="ofchip" id="ofChip" hidden></div>
   <div class="resbar">
     <div id="count">جاري التحميل...</div>
     <div><select id="q_sort">
@@ -637,9 +709,11 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
   <div id="mapWrap" hidden>
     <div class="legend">
       <span><i style="background:#2467b3"></i>بيت سكني</span>
+      <span><i style="background:#0e9aa7"></i>شقة</span>
       <span><i style="background:#1d8a5a"></i>قطعة أرض</span>
-      <span><i style="background:#e67e22"></i>بناية / تجاري</span>
       <span><i style="background:#8e44ad"></i>مشتمل</span>
+      <span><i style="background:#c0392b"></i>محل تجاري</span>
+      <span><i style="background:#e67e22"></i>بناية / مجمع تجاري</span>
       <span class="lg-gold"><i></i>⭐ إعلان ممول</span>
       <b id="mapInfo"></b>
     </div>
@@ -693,6 +767,15 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
     <label class="offchk" id="f_officialWrap" hidden><input type="checkbox" id="f_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان <small>(اتركه فارغاً ليظهر الإعلان كأي إعلان عادي)</small></label>
 
     <section class="formcard">
+      <h2>👤 صفة المُعلن</h2>
+      <div class="fr two">
+        <div class="fld"><label>صفة المُعلن <span class="req">*</span></label><select id="f_adv"></select></div>
+        <div class="fld" id="f_officeWrap" hidden><label id="f_officeLbl">اسم المكتب أو الشركة العقارية <span class="req">*</span></label><input type="text" id="f_office" maxlength="80" placeholder="مثال: مكتب الأمانة للعقارات"></div>
+      </div>
+      <p class="hint" id="f_officeHint" hidden style="margin-top:8px">⭐ سيظهر اسم مكتبك/شركتك على الإعلان، ويمكن للمشترين الضغط عليه لعرض كل عروضك.</p>
+    </section>
+
+    <section class="formcard">
       <h2>1) بيانات العقار الأساسية</h2>
       <div class="fr">
         <div class="fld"><label>نوع العقار <span class="req">*</span></label><select id="f_type"></select></div>
@@ -713,6 +796,7 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
         <div class="fld"><label>القضاء <span class="req">*</span></label><select id="f_dist" disabled></select></div>
         <div class="fld"><label>المنطقة / الحي <span class="req">*</span></label><input type="text" id="f_hood" maxlength="80" placeholder="اكتب اسم المنطقة أو الحي"></div>
       </div>
+      <div class="fld" style="margin-top:12px"><label>🧭 أقرب نقطة دالة</label><input type="text" id="f_landmark" maxlength="120" placeholder="مثال: قرب جامع الرحمن / خلف مدرسة النور / تقاطع ..."></div>
       <p class="hint" style="margin-top:14px">📍 انقر (أو المس) على الخريطة لوضع الدبوس على موقع العقار بدقة، ثم اسحب الدبوس لتعديله. لا يُستخدم GPS، فبإمكانك تحديد أي موقع.</p>
       <div id="map"></div>
       <div class="maprow">
@@ -825,6 +909,11 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
         <div class="fld"><label>المساحة (م²) *</label><input type="text" id="e_area" data-num="dec" inputmode="decimal"></div>
         <div class="fld"><label>السعر (د.ع) *</label><input type="text" id="e_price" data-num="money" inputmode="numeric"></div>
         <div class="fld"><label>المنطقة / الحي *</label><input type="text" id="e_hood" maxlength="80"></div>
+      </div>
+      <div class="fr">
+        <div class="fld"><label>صفة المُعلن *</label><select id="e_adv"></select></div>
+        <div class="fld" id="e_officeWrap" hidden><label>اسم المكتب / الشركة *</label><input type="text" id="e_office" maxlength="80"></div>
+        <div class="fld"><label>🧭 أقرب نقطة دالة</label><input type="text" id="e_landmark" maxlength="120"></div>
       </div>
       <div class="fr four">
         <div class="fld"><label>الواجهة (م)</label><input type="text" id="e_front" data-num="dec" inputmode="decimal"></div>
@@ -983,8 +1072,14 @@ const TIERS = {
 const FEEDBACK_TABLE = 'feedback';
 const SITE_NAME = 'عقارك يمنه';
 
-const PROP_TYPES = ['بيت سكني','قطعة أرض','مشتمل','بناية / عقار تجاري'];
-const OFFER_TYPES = ['للبيع','للإيجار','للاستثمار'];
+const PROP_TYPES = ['بيت سكني','شقة','قطعة أرض','مشتمل','محل تجاري','بناية / مجمع تجاري'];
+const OFFER_TYPES = ['للبيع','للإيجار','للاستثمار','للخلو / التقبيل'];
+const OLD_TYPES = {'بناية / عقار تجاري':'بناية / مجمع تجاري'};   // توافق مع الإعلانات القديمة
+/* صفة المُعلن */
+const ADV_TYPES = ['مالك مباشر','مكتب عقار','شركة عقارات','مكلف بالاعلان'];
+const ADV_ICON = {'مالك مباشر':'👤','مكتب عقار':'🏢','شركة عقارات':'🏛️','مكلف بالاعلان':'🤝'};
+const ADV_NEEDS_NAME = t => t === 'مكتب عقار' || t === 'شركة عقارات';
+const offerCls = o => o === 'للبيع' ? 'b-sale' : o === 'للإيجار' ? 'b-rent' : o === 'للخلو / التقبيل' ? 'b-khl' : 'b-inv';
 const DEED_TYPES = ['طابو صرف','طابو زراعي','إقرار محكمة','أخرى'];
 
 /* المحافظات: مركز الخريطة + الأقضية */
@@ -1055,6 +1150,7 @@ fillSelect($('q_gov'), govNames, 'كل المحافظات');
 fillSelect($('q_type'), PROP_TYPES, 'كل الأنواع');
 fillSelect($('q_offer'), OFFER_TYPES, 'الكل');
 fillSelect($('q_deed'), DEED_TYPES, 'كل الأنواع');
+fillSelect($('q_adv'), ADV_TYPES, 'الكل');
 fillSelect($('q_floors'), floorOpts, 'الكل');
 fillSelect($('q_rooms'), roomOpts, 'الكل');
 fillSelect($('q_dist'), [], 'كل الأقضية');
@@ -1062,6 +1158,7 @@ fillSelect($('q_dist'), [], 'كل الأقضية');
 fillSelect($('f_type'), PROP_TYPES, 'اختر نوع العقار');
 fillSelect($('f_offer'), OFFER_TYPES, 'اختر نوع العرض');
 fillSelect($('f_deed'), DEED_TYPES, 'اختر نوع الطابو');
+fillSelect($('f_adv'), ADV_TYPES, 'اختر صفة المُعلن');
 fillSelect($('f_gov'), govNames, 'اختر المحافظة');
 fillSelect($('f_dist'), [], 'اختر المحافظة أولاً');
 $('maxImgs').textContent = MAX_IMAGES;
@@ -1262,6 +1359,14 @@ async function uploadAll(blobs, onProgress){
   await Promise.all(Array.from({length: Math.min(4, blobs.length)}, worker));
   return urls;
 }
+/* أعمدة جديدة: تُحفظ أيضاً داخل dimensions لتعمل المنصة حتى قبل إضافتها في قاعدة البيانات */
+const NEW_COLS = ['advertiser_type','office_name','landmark'];
+function putAdvDims(dims, adv, office, landmark){ if (adv) dims.adv = adv; if (office) dims.office = office; if (landmark) dims.landmark = landmark; }
+async function isMissingColErr(r){
+  if (r.status !== 400 && r.status !== 404) return false;
+  try { const j = await r.clone().json(); return (j.code === 'PGRST204' || j.code === '42703') && NEW_COLS.some(c => String(j.message || '').indexOf(c) >= 0); }
+  catch(e){ return false; }
+}
 function showErr(msg){ const e = $('formErr'); e.textContent = msg; e.hidden = !msg; if (msg) e.scrollIntoView({behavior:'smooth', block:'center'}); }
 
 $('addForm').addEventListener('submit', async ev => {
@@ -1275,14 +1380,17 @@ $('addForm').addEventListener('submit', async ev => {
   const p1raw = $('f_phone1').value.trim(), p1 = normPhone(p1raw);
   const p2raw = $('f_phone2').value.trim(); const p2 = p2raw ? normPhone(p2raw) : null;
   const notesV = $('f_notes').value.trim();
+  const adv = $('f_adv').value, office = ADV_NEEDS_NAME(adv) ? $('f_office').value.trim() : '', landmark = $('f_landmark').value.trim();
   const admin = isAdmin();   // 👑 المدير: حرية كاملة بدون حقول إجبارية
 
   const errs = [];
   if (admin){
-    const anything = type || offer || deed || gov || dist || hood || area || price || p1raw || p2raw || notesV || picked.length || marker ||
+    const anything = type || offer || deed || gov || dist || hood || area || price || p1raw || p2raw || notesV || picked.length || marker || adv || landmark ||
       $('f_front').value.trim() || $('f_depth').value.trim() || $('f_floors').value.trim() || $('f_rooms').value.trim();
     if (!anything) errs.push('• املأ خانة واحدة على الأقل (صورة، رقم هاتف، ملاحظة...)');
   } else {
+  if (!adv) errs.push('• اختر صفة المُعلن');
+  if (ADV_NEEDS_NAME(adv) && !office) errs.push('• اكتب اسم ' + (adv === 'شركة عقارات' ? 'الشركة العقارية' : 'المكتب العقاري'));
   if (!type) errs.push('• اختر نوع العقار');
   if (!offer) errs.push('• اختر نوع العرض');
   if (!gov) errs.push('• اختر المحافظة');
@@ -1302,6 +1410,7 @@ $('addForm').addEventListener('submit', async ev => {
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
   if (admin && $('f_official').checked) dims.official = true;   // الشارة تظهر فقط إذا اختارها المدير
+  putAdvDims(dims, adv, office, landmark);
 
   const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'جاري النشر...';
   const bar = $('bar'), barI = $('barI'), st = $('upStatus');
@@ -1329,6 +1438,7 @@ $('addForm').addEventListener('submit', async ev => {
       phone1: phoneVal(p1, p1raw), phone2: phoneVal(p2, p2raw),
       lat: ll ? +ll.lat.toFixed(7) : null, lng: ll ? +ll.lng.toFixed(7) : null,
       images: urls,
+      advertiser_type: adv || null, office_name: office || null, landmark: landmark || null,
       user_email: session ? session.email : null,
       expires_at: new Date(Date.now() + (session ? DAYS_USER : DAYS_GUEST) * DAY_MS).toISOString()
     };
@@ -1337,6 +1447,11 @@ $('addForm').addEventListener('submit', async ev => {
       headers: hdr,
       body: JSON.stringify(row)
     });
+    // إن لم تُنشأ أعمدة صفة المُعلن بعد في Supabase: احفظها داخل dimensions فقط وأعد المحاولة
+    if (!r.ok && await isMissingColErr(r)){
+      NEW_COLS.forEach(k => delete row[k]);
+      r = await fetch(SB_URL + '/rest/v1/' + TABLE, {method:'POST', headers: hdr, body: JSON.stringify(row)});
+    }
     // إذا كانت بعض الأعمدة في قاعدة البيانات لا تقبل null: أعد المحاولة بقيم افتراضية نظيفة ('' للنص و 0 للأرقام)
     if (!r.ok && admin){
       let code = ''; try { code = (await r.clone().json()).code || ''; } catch(e){}
@@ -1366,6 +1481,7 @@ function resetForm(){
   $('addForm').reset();
   $('f_price_hint').value = '';
   fillSelect($('f_dist'), [], 'اختر المحافظة أولاً'); $('f_dist').disabled = true;
+  syncOffice('f');
   picked.forEach(p => URL.revokeObjectURL(p.url)); picked = []; renderPicked();
   $('procStatus').hidden = true;
   if (marker && map){ map.removeLayer(marker); marker = null; } updateCoords();
@@ -1394,7 +1510,7 @@ function toProp(r, idx){
   const pos = v => { const n = toNumOrNull(v); return n !== null && n > 0 ? n : null; };   // 0 = فارغ
   const area = pos(r.area), price = pos(r.price);
   return {
-    idx, id: r.id ?? null, type: r.prop_type || '', offer: r.offer_type || '', gov: r.governorate || '',
+    idx, id: r.id ?? null, type: OLD_TYPES[r.prop_type] || r.prop_type || '', offer: r.offer_type || '', gov: r.governorate || '',
     dist: r.district || '', hood: r.neighborhood || '', area, price, deed: r.deed_type || '',
     front: pos(dm.front), depth: pos(dm.depth), floors: pos(dm.floors),
     rooms: pos(r.rooms), notes: r.notes || '', p1: r.phone1 || '', p2: r.phone2 || '',
@@ -1402,6 +1518,7 @@ function toProp(r, idx){
     exp: (r.expires_at && !isNaN(Date.parse(r.expires_at))) ? Date.parse(r.expires_at) : null,
     email: r.user_email || '',
     official: dm.official === true,
+    adv: r.advertiser_type || dm.adv || '', office: (r.office_name || dm.office || '').trim(), landmark: r.landmark || dm.landmark || '',
     featUntil: (r.featured_until && !isNaN(Date.parse(r.featured_until))) ? Date.parse(r.featured_until) : null,
     featFlag: r.is_featured === true,
     tier: r.featured_tier || '', promo: r.promo_status || '', receipt: r.promo_receipt || '',
@@ -1448,7 +1565,7 @@ async function loadProps(){
 /* ===================== الفلترة والترتيب ===================== */
 function applyFilters(keepShown){
   const f = {
-    gov: $('q_gov').value, dist: $('q_dist').value, type: $('q_type').value, offer: $('q_offer').value, deed: $('q_deed').value,
+    gov: $('q_gov').value, dist: $('q_dist').value, type: $('q_type').value, offer: $('q_offer').value, deed: $('q_deed').value, adv: $('q_adv').value,
     area: parseNum($('q_area').value), price: parseNum($('q_price').value),
     front: parseNum($('q_front').value), depth: parseNum($('q_depth').value),
     floors: parseNum($('q_floors').value), rooms: parseNum($('q_rooms').value)
@@ -1459,6 +1576,8 @@ function applyFilters(keepShown){
     if (f.type && p.type !== f.type) return false;
     if (f.offer && p.offer !== f.offer) return false;
     if (f.deed && p.deed !== f.deed) return false;
+    if (f.adv && p.adv !== f.adv) return false;
+    if (officeFilter && p.office.toLowerCase() !== officeFilter.toLowerCase()) return false;
     if (f.area !== null && !(p.area !== null && p.area >= f.area)) return false;
     if (f.price !== null && !(p.price !== null && p.price <= f.price)) return false;
     if (f.front !== null && !(p.front !== null && p.front >= f.front)) return false;
@@ -1477,6 +1596,7 @@ function applyFilters(keepShown){
   VIEW = list;
   if (!keepShown) shown = PAGE;
   $('count').innerHTML = 'عدد النتائج المطابقة: <b>' + list.length + '</b> من أصل ' + ALL.length;
+  updateFilterUI();
   render();
   renderSlider();
   refreshMap();
@@ -1487,7 +1607,7 @@ function applyFilters(keepShown){
 let ft;
 function debounced(){ clearTimeout(ft); ft = setTimeout(() => applyFilters(), 150); }
 ['q_area','q_price','q_front','q_depth'].forEach(id => $(id).addEventListener('input', debounced));
-['q_type','q_offer','q_deed','q_floors','q_rooms','q_sort'].forEach(id => $(id).addEventListener('change', () => applyFilters()));
+['q_type','q_offer','q_deed','q_adv','q_floors','q_rooms','q_sort'].forEach(id => $(id).addEventListener('change', () => applyFilters()));
 $('q_gov').addEventListener('change', () => {
   const g = $('q_gov').value;
   fillSelect($('q_dist'), g ? GOV[g].d : [], 'كل الأقضية');
@@ -1496,14 +1616,36 @@ $('q_gov').addEventListener('change', () => {
 });
 $('q_dist').addEventListener('change', () => applyFilters());
 function resetFilters(){
-  ['q_gov','q_dist','q_type','q_offer','q_deed','q_floors','q_rooms'].forEach(id => $(id).value = '');
+  ['q_gov','q_dist','q_type','q_offer','q_deed','q_adv','q_floors','q_rooms'].forEach(id => $(id).value = '');
+  officeFilter = '';
   ['q_area','q_price','q_front','q_depth'].forEach(id => $(id).value = '');
   fillSelect($('q_dist'), [], 'كل الأقضية'); $('q_dist').disabled = true;
   $('q_sort').value = 'new';
   applyFilters();
 }
 $('resetF').onclick = resetFilters;
-$('toggleF').onclick = () => $('filters').classList.toggle('open');
+$('toggleF').onclick = () => { const o = $('filters').classList.toggle('open'); $('toggleF').setAttribute('aria-expanded', o); };
+/* فلترة عروض مكتب/شركة محددة */
+let officeFilter = '';
+function filterByOffice(name){
+  officeFilter = name;
+  if ($('view-browse').hidden) showView('browse');
+  setMode('list');
+  applyFilters();
+  $('ofChip').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('ofChip').addEventListener('click', e => { if (e.target.closest('[data-ofx]')){ officeFilter = ''; applyFilters(); } });
+function updateFilterUI(){
+  const n = ['q_gov','q_dist','q_type','q_offer','q_deed','q_adv','q_floors','q_rooms','q_area','q_price','q_front','q_depth'].filter(id => $(id).value).length + (officeFilter ? 1 : 0);
+  $('fCount').hidden = !n; $('fCount').textContent = n;
+  const c = $('ofChip');
+  if (officeFilter){
+    const sample = ALL.find(p => p.office.toLowerCase() === officeFilter.toLowerCase());
+    const ic = sample ? (ADV_ICON[sample.adv] || '🏢') : '🏢';
+    c.hidden = false;
+    c.innerHTML = '<span>' + ic + ' عروض: <b>' + esc(officeFilter) + '</b> فقط</span><button type="button" data-ofx="1">✕ إلغاء</button>';
+  } else c.hidden = true;
+}
 
 /* ===================== عرض البطاقات ===================== */
 function render(){
@@ -1518,6 +1660,13 @@ function render(){
 $('more').onclick = () => { shown += PAGE; render(); };
 
 const NOIMG = '<div class="noimg"><img src="logo.png" alt="عقارك يمنه" onerror="this.replaceWith(\'🏠\')"><span>عقارك يمنه</span></div>';
+function advBadge(p, big){
+  if (!p.adv) return '';
+  const ic = ADV_ICON[p.adv] || '👤';
+  const name = ADV_NEEDS_NAME(p.adv) && p.office
+    ? ': <button type="button" class="advname" data-office="' + esc(p.office) + '" title="عرض كل عروض ' + esc(p.office) + '">' + esc(p.office) + '</button>' : '';
+  return '<span class="advb adv-' + (ADV_TYPES.indexOf(p.adv) + 1) + (big ? ' big' : '') + '">' + ic + ' ' + esc(p.adv) + name + '</span>';
+}
 const titleOf = p => [p.type, p.offer].filter(Boolean).join(' ') || 'عقار معروض';
 const locOf = p => [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ');
 function galHTML(p, attr){
@@ -1546,7 +1695,7 @@ function promoBtn(p, cls, attr){
   return '<button type="button" class="' + cls + '" ' + attr + '="promo" data-i="' + p.idx + '">🚀 ' + (cls === 'cc-promo' ? 'ميّز' : 'ميّز إعلانك') + '</button>';
 }
 function cardHTML(p, inSlider){
-  const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
+  const bcls = offerCls(p.offer);
   const feat = isFeatured(p);
   const cover = p.imgs.length
     ? '<img loading="lazy" src="' + esc(p.imgs[0]) + '" alt="' + esc(titleOf(p)) + '">'
@@ -1571,12 +1720,15 @@ function cardHTML(p, inSlider){
       '<div class="cc-price">' + price + '</div>' +
       '<div class="cc-t">' + esc(titleOf(p)) + '</div>' +
       '<div class="cc-meta">' + (loc ? '<span>📍 ' + loc + '</span>' : '') + (p.area !== null ? '<span>📐 ' + esc(trimNum(p.area)) + ' م²</span>' : '') + '</div>' +
+      (p.adv ? '<div class="cc-adv">' + advBadge(p) + '</div>' : '') +
     '</div>' +
     '<div class="cc-bar"><span class="cc-more">عرض التفاصيل ‹</span><span class="cc-tools">' + tools + '</span></div>' +
   '</article>';
 }
 
 function cardClick(e){
+  const of = e.target.closest('[data-office]');
+  if (of){ e.stopPropagation(); filterByOffice(of.dataset.office); return; }
   const nav = e.target.closest('[data-gnav]');
   if (nav){ e.stopPropagation(); galGo(nav.parentElement.querySelector('.gal'), +nav.dataset.gnav); return; }
   const el = e.target.closest('[data-act]');
@@ -1715,7 +1867,7 @@ $('dShare').onclick = () => { if (detailProp) shareProp(detailProp); };
 function specRow(label, val){ return val === null || val === undefined || val === '' ? '' : '<tr><th>' + label + '</th><td>' + val + '</td></tr>'; }
 function renderDetail(p){
   detailProp = p;
-  const feat = isFeatured(p), bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
+  const feat = isFeatured(p), bcls = offerCls(p.offer);
   const tel = normPhone(p.p1), tel2 = normPhone(p.p2);
   const hasLoc = p.lat !== null && p.lng !== null;
   const gmaps = hasLoc ? 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng : '';
@@ -1735,12 +1887,14 @@ function renderDetail(p){
     specRow('🗺️ المحافظة', esc(p.gov)) +
     specRow('🏙️ القضاء', esc(p.dist)) +
     specRow('🏘️ المنطقة / الحي', esc(p.hood)) +
+    specRow('🧭 أقرب نقطة دالة', esc(p.landmark)) +
     specRow('📐 المساحة', p.area !== null ? esc(trimNum(p.area)) + ' م²' : null) +
     specRow('📜 نوع الطابو', esc(p.deed)) +
     specRow('↔️ الواجهة', p.front !== null ? esc(trimNum(p.front)) + ' م' : null) +
     specRow('↕️ النزال', p.depth !== null ? esc(trimNum(p.depth)) + ' م' : null) +
     specRow('🏢 عدد الطوابق', p.floors !== null ? esc(p.floors) : null) +
     specRow('🛏️ عدد الغرف', p.rooms !== null ? esc(p.rooms) : null) +
+    specRow((ADV_ICON[p.adv] || '👤') + ' صفة المُعلن', p.adv ? esc(p.adv) + (ADV_NEEDS_NAME(p.adv) && p.office ? ' — ' + esc(p.office) : '') : null) +
     specRow('📅 صالح حتى', p.exp !== null ? esc(new Date(p.exp).toLocaleDateString('en-GB')) + (isActive(p) ? '' : ' (منتهي)') : null);
   const contact =
     '<div class="dcontact">' +
@@ -1762,6 +1916,8 @@ function renderDetail(p){
           '<div class="dbadges">' + (feat ? '<span class="fbadge">⭐ إعلان ممول</span>' : '') + (p.official ? '<span class="obadge">🛡️ من إدارة المنصة</span>' : '') + (!isActive(p) ? '<span class="expd">⏰ منتهي</span>' : '') + '</div>' +
           '<h1>' + esc(titleOf(p)) + '</h1>' +
           ([p.gov, p.dist, p.hood].filter(Boolean).length ? '<div class="dloc">📍 ' + locOf(p) + '</div>' : '') +
+          (p.landmark ? '<div class="dlandmark">🧭 أقرب نقطة دالة: <b>' + esc(p.landmark) + '</b></div>' : '') +
+          (p.adv ? '<div class="dadv">' + advBadge(p, true) + (ADV_NEEDS_NAME(p.adv) && p.office ? '<small>اضغط على الاسم لعرض كل عروضه</small>' : '') + '</div>' : '') +
           '<div class="dprice">' + (p.price !== null ? esc(fmtFull(p.price)) + ' <small>د.ع' + (p.offer === 'للإيجار' ? ' / إيجار' : '') + '</small><span>(' + esc(fmtShort(p.price)) + ' دينار)</span>' : 'السعر عند الاتصال') + '</div>' +
           (p.ppm !== null ? '<div class="dppm">' + (p.offer === 'للإيجار' ? 'الإيجار لكل متر مربع' : 'سعر المتر المربع') + ': <b>' + esc(fmtFull(p.ppm)) + ' د.ع</b></div>' : '') +
         '</section>' +
@@ -1810,6 +1966,8 @@ function dGalSync(){
 }
 $('dBody').addEventListener('click', e => {
   const p = detailProp; if (!p) return;
+  const of = e.target.closest('[data-office]');
+  if (of){ const name = of.dataset.office; detailPushed = false; showView('browse'); filterByOffice(name); return; }
   const dg = e.target.closest('[data-dg]'); if (dg){ dGalGo(+dg.dataset.dg); return; }
   const dt = e.target.closest('[data-dt]'); if (dt){ dGalTo(+dt.dataset.dt); return; }
   const dz = e.target.closest('[data-dz]');
@@ -1898,7 +2056,7 @@ const GOLD_PIN = L_SAFE(() => L.divIcon({
   iconSize: [42, 54], iconAnchor: [21, 54], popupAnchor: [0, -46]
 }));
 function L_SAFE(f){ try { return typeof L !== 'undefined' ? f() : null; } catch(e){ return null; } }
-const PIN_COLORS = {'بيت سكني':'#2467b3','قطعة أرض':'#1d8a5a','بناية / عقار تجاري':'#e67e22','مشتمل':'#8e44ad'};
+const PIN_COLORS = {'بيت سكني':'#2467b3','شقة':'#0e9aa7','قطعة أرض':'#1d8a5a','مشتمل':'#8e44ad','محل تجاري':'#c0392b','بناية / مجمع تجاري':'#e67e22'};
 const pinCache = {};
 function pinIcon(type, feat){
   if (feat && GOLD_PIN) return GOLD_PIN;
@@ -2096,7 +2254,8 @@ async function apiHeaders(extra){
 /* واجهة الحساب */
 function updateAuthUI(){
   const logged = !!session;
-  $('authBtn').textContent = logged ? '👤 حسابي' : '👤 تسجيل الدخول / حسابي';
+  $('authTf').textContent = logged ? 'حسابي' : 'تسجيل الدخول / حسابي';
+  $('authTs').textContent = logged ? 'حسابي' : 'دخول';
   $('tab-my').hidden = !logged;
   $('tab-admin').hidden = !isAdmin();
   $('adminBar').hidden = !isAdmin();
@@ -2288,7 +2447,7 @@ function myCardHTML(p){
   const pst = feat ? '<div class="pstat ps-on">⭐ ممول حتى ' + esc(new Date(p.featUntil).toLocaleDateString('en-GB')) + '</div>'
     : p.promo === 'pending' ? '<div class="pstat ps-pend">⏳ طلب التمويل قيد مراجعة الإدارة</div>'
     : p.promo === 'rejected' ? '<div class="pstat ps-rej">❌ رُفض طلب التمويل — تواصل مع الإدارة أو أعد الطلب</div>' : '';
-  const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
+  const bcls = offerCls(p.offer);
   return '<article class="card' + (feat ? ' feat' : '') + '">' +
     galHTML(p, 'data-my="gal" data-i="' + p.idx + '"') +
       (p.offer ? '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' : '') +
@@ -2299,6 +2458,7 @@ function myCardHTML(p){
       '<div class="price">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
       '<div class="ctitle">' + esc(titleOf(p)) + '</div>' +
       (locOf(p) ? '<div class="loc">📍 ' + locOf(p) + '</div>' : '') +
+      (p.adv ? '<div>' + advBadge(p) + '</div>' : '') +
       stat + pst +
       '<div class="myacts">' +
         (!feat && p.promo !== 'pending' && ok ? '<button type="button" class="m-promo" data-my="promo" data-i="' + p.idx + '">🚀 ميّز إعلانك</button>' : '') +
@@ -2307,6 +2467,7 @@ function myCardHTML(p){
       '</div></div></article>';
 }
 $('myGrid').addEventListener('click', e => {
+  const of = e.target.closest('[data-office]'); if (of){ showView('browse'); filterByOffice(of.dataset.office); return; }
   const nav = e.target.closest('[data-gnav]');
   if (nav){ galGo(nav.parentElement.querySelector('.gal'), +nav.dataset.gnav); return; }
   const el = e.target.closest('[data-my]'); if (!el) return;
@@ -2333,6 +2494,15 @@ async function renewProp(p, btn){
 fillSelect($('e_type'), PROP_TYPES, 'اختر نوع العقار');
 fillSelect($('e_offer'), OFFER_TYPES, 'اختر نوع العرض');
 fillSelect($('e_deed'), DEED_TYPES, 'اختر نوع الطابو');
+fillSelect($('e_adv'), ADV_TYPES, 'اختر صفة المُعلن');
+function syncOffice(prefix){
+  const t = $(prefix + '_adv').value, need = ADV_NEEDS_NAME(t);
+  $(prefix + '_officeWrap').hidden = !need;
+  if (prefix === 'f'){ $('f_officeHint').hidden = !need; $('f_officeLbl').firstChild.textContent = (t === 'شركة عقارات' ? 'اسم الشركة العقارية ' : t === 'مكتب عقار' ? 'اسم المكتب العقاري ' : 'اسم المكتب أو الشركة العقارية '); }
+  if (need) setTimeout(() => $(prefix + '_office').focus(), 30);
+}
+$('f_adv').addEventListener('change', () => syncOffice('f'));
+$('e_adv').addEventListener('change', () => syncOffice('e'));
 function openEdit(p){
   editing = p;
   $('e_type').value = p.type; $('e_offer').value = p.offer; $('e_deed').value = p.deed;
@@ -2346,6 +2516,7 @@ function openEdit(p){
   $('e_notes').value = p.notes;
   $('e_phone1').value = p.p1; $('e_phone2').value = p.p2;
   $('e_official').checked = !!p.official;
+  $('e_adv').value = p.adv; $('e_office').value = p.office; $('e_landmark').value = p.landmark; syncOffice('e');
   $('editErr').hidden = true; $('editModal').hidden = false;
 }
 function closeEdit(){ $('editModal').hidden = true; editing = null; }
@@ -2358,7 +2529,11 @@ $('editForm').addEventListener('submit', async ev => {
   const type = $('e_type').value, offer = $('e_offer').value, deed = $('e_deed').value, hood = $('e_hood').value.trim();
   const area = parseNum($('e_area').value), price = parseNum($('e_price').value);
   const p1 = normPhone($('e_phone1').value), p2raw = $('e_phone2').value.trim(), p2 = p2raw ? normPhone(p2raw) : null;
+  const eadv = $('e_adv').value, eoffice = ADV_NEEDS_NAME(eadv) ? $('e_office').value.trim() : '', elandmark = $('e_landmark').value.trim();
   const errs = [];
+  if (!isAdmin()){
+  if (!eadv) errs.push('• اختر صفة المُعلن');
+  if (ADV_NEEDS_NAME(eadv) && !eoffice) errs.push('• اكتب اسم المكتب / الشركة');
   if (!type) errs.push('• اختر نوع العقار');
   if (!offer) errs.push('• اختر نوع العرض');
   if (!deed) errs.push('• اختر نوع الطابو');
@@ -2367,21 +2542,30 @@ $('editForm').addEventListener('submit', async ev => {
   if (!price || price <= 0) errs.push('• أدخل السعر بشكل صحيح');
   if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
   if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
+  }
   if (errs.length){ err.textContent = errs.join('\n'); err.hidden = false; return; }
   const front = parseNum($('e_front').value), depth = parseNum($('e_depth').value);
   const floors = parseNum($('e_floors').value), rooms = parseNum($('e_rooms').value);
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
   if (isAdmin() ? $('e_official').checked : editing.official) dims.official = true;
+  putAdvDims(dims, eadv, eoffice, elandmark);
   const btn = $('editSave'); btn.disabled = true; btn.textContent = 'جاري الحفظ...';
   try {
-    await patchProp(editing.id, {
-      prop_type: type, offer_type: offer, deed_type: deed, neighborhood: hood,
-      area: area, price: price, dimensions: JSON.stringify(dims),
+    const body = {
+      prop_type: type || null, offer_type: offer || null, deed_type: deed || null, neighborhood: hood || null,
+      area: area && area > 0 ? area : null, price: price && price > 0 ? price : null, dimensions: JSON.stringify(dims),
       rooms: rooms ? Math.round(rooms) : null,
       notes: $('e_notes').value.trim() || null,
-      phone1: localPhone(p1), phone2: p2 ? localPhone(p2) : null
-    });
+      phone1: p1 ? localPhone(p1) : ($('e_phone1').value.trim() || null), phone2: p2 ? localPhone(p2) : null,
+      advertiser_type: eadv || null, office_name: eoffice || null, landmark: elandmark || null
+    };
+    try { await patchProp(editing.id, body); }
+    catch(e1){
+      if (!/advertiser_type|office_name|landmark/.test(e1.message || '')) throw e1;
+      NEW_COLS.forEach(k => delete body[k]);   // الأعمدة غير موجودة بعد: محفوظة داخل dimensions
+      await patchProp(editing.id, body);
+    }
     closeEdit(); toast('✅ تم حفظ التعديلات');
     await loadMine(); loadProps();
   } catch(e){
