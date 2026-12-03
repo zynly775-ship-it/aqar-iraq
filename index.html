@@ -6,7 +6,8 @@
 <title>عقارك يمنه | AqarakYimna - منصة عقارات العراق</title>
 <meta name="description" content="عقارك يمنه (AqarakYimna): منصة عقارات العراق للبيع والإيجار والاستثمار في جميع المحافظات">
 <meta name="theme-color" content="#0f2a43">
-<link rel="icon" id="siteFavicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<link rel="icon" id="siteFavicon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <script>
 /* ============================================================
    🎨 إعدادات الهوية — ضع روابط صورك هنا بسهولة
@@ -14,12 +15,12 @@
    HERO_BG_URL      : رابط صورة خلفية واجهة الموقع (يفضّل 1920×800 أو أكبر)
    اتركها فارغة '' لاستخدام الشعار والخلفية الافتراضية.
    ============================================================ */
-var SITE_FAVICON_URL = '';
+var SITE_FAVICON_URL = 'logo.png';
 var HERO_BG_URL = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=75';
 (function(){
   if (SITE_FAVICON_URL){
     var l = document.getElementById('siteFavicon'); if (l) l.href = SITE_FAVICON_URL;
-    var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = SITE_FAVICON_URL; document.head.appendChild(a);
+    var a = document.querySelector('link[rel="apple-touch-icon"]'); if (a) a.href = SITE_FAVICON_URL;
   }
   if (HERO_BG_URL) document.documentElement.style.setProperty('--hero-bg', 'url("' + String(HERO_BG_URL).replace(/"/g, '%22') + '")');
 })();
@@ -290,7 +291,9 @@ img,svg{max-width:100%}
 /* ===================== الهوية: عقارك يمنه ===================== */
 :root{--hero-bg:none;--goldgrad:linear-gradient(135deg,#f6d77a,#c9972b 55%,#9c6f12)}
 .logo{gap:10px;text-decoration:none;color:#fff;line-height:1.1}
-.logo .lmark{width:46px;height:46px;border-radius:14px;background:var(--goldgrad);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 14px rgba(201,151,43,.45);flex:none}
+.logo .lmark{width:54px;height:54px;border-radius:50%;padding:3px;background:var(--goldgrad);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(201,151,43,.45),0 0 0 3px rgba(255,255,255,.08);flex:none;transition:transform .2s}
+.logo .lmark img{width:100%;height:100%;border-radius:50%;object-fit:contain;padding:5px 9px;background:#fff;border:2px solid var(--navy);display:block}
+.logo:hover .lmark{transform:scale(1.05) rotate(-3deg)}
 .logo .ltxt{display:flex;flex-direction:column}
 .logo .lname{font-size:30px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .logo .lname span{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -422,7 +425,7 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
 .tipbox{background:#fffaf0;border:1px solid #f0dca6;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b4e0b;margin-top:12px}
 @media(max-width:640px){
   .logo .lname{font-size:26px}
-  .logo .lmark{width:40px;height:40px;font-size:22px}
+  .logo .lmark{width:46px;height:46px;font-size:22px}
   .hero.big{padding:26px 16px;min-height:220px}
   .hero-cta .btn{flex:1;padding:11px 10px;font-size:14.5px}
   .tiers{grid-template-columns:1fr}
@@ -441,7 +444,7 @@ input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);bor
 <header>
   <div class="hwrap">
     <a class="logo" href="#" id="logoHome" aria-label="عقارك يمنه - الصفحة الرئيسية">
-      <span class="lmark">🏠</span>
+      <span class="lmark"><img src="logo.png" alt="شعار عقارك يمنه" width="48" height="48" onerror="this.replaceWith('🏠')"></span>
       <span class="ltxt"><span class="lname">عقارك <span>يمنه</span></span><span class="lsub">AQARAKYIMNA</span></span>
     </a>
     <nav>
@@ -852,7 +855,7 @@ const DAY_MS = 86400000;
 /* ===================== التمويل (زين كاش / ماستركارد) ===================== */
 // ← ضع هنا أرقام الدفع الحقيقية الخاصة بك
 const PAY_ZAINCASH   = '07XX XXX XXXX';          // رقم محفظة زين كاش
-const PAY_MASTERCARD = '5213 7204 0952 5560';    // رقم بطاقة ماستركارد
+const PAY_MASTERCARD = 'XXXX XXXX XXXX XXXX';    // رقم بطاقة ماستركارد
 const PAY_NAME       = '';                       // اسم صاحب الحساب (اختياري)
 const TIERS = {
   '7d':  {days: 7,  price: 5000,  label: 'باقة أسبوع'},
