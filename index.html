@@ -3,8 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختر عقارك - منصة عقارات العراق</title>
-<meta name="description" content="منصة عقارات العراق: بيع وإيجار واستثمار في جميع المحافظات">
+<title>عقارك يمنه | AqarakYimna - منصة عقارات العراق</title>
+<meta name="description" content="عقارك يمنه (AqarakYimna): منصة عقارات العراق للبيع والإيجار والاستثمار في جميع المحافظات">
+<meta name="theme-color" content="#0f2a43">
+<link rel="icon" id="siteFavicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<script>
+/* ============================================================
+   🎨 إعدادات الهوية — ضع روابط صورك هنا بسهولة
+   SITE_FAVICON_URL : رابط صورة شعار التبويب (PNG/SVG/ICO مربعة يفضّل 192×192)
+   HERO_BG_URL      : رابط صورة خلفية واجهة الموقع (يفضّل 1920×800 أو أكبر)
+   اتركها فارغة '' لاستخدام الشعار والخلفية الافتراضية.
+   ============================================================ */
+var SITE_FAVICON_URL = '';
+var HERO_BG_URL = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=75';
+(function(){
+  if (SITE_FAVICON_URL){
+    var l = document.getElementById('siteFavicon'); if (l) l.href = SITE_FAVICON_URL;
+    var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = SITE_FAVICON_URL; document.head.appendChild(a);
+  }
+  if (HERO_BG_URL) document.documentElement.style.setProperty('--hero-bg', 'url("' + String(HERO_BG_URL).replace(/"/g, '%22') + '")');
+})();
+</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
@@ -208,7 +227,7 @@ input[type=password]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(20
 .atabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13.5px;color:var(--navy)}
 .atabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .oknote{background:#effaf3;color:#1d6b43;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13.5px;font-weight:600}
-.lock{text-decoration:none;opacity:.45;margin-inline-start:6px}
+a.lock{text-decoration:none;opacity:.45;margin-inline-start:6px}
 .a-del{background:#c0392b;grid-column:1/-1}
 .expd{position:absolute;top:10px;left:10px;background:#c0392b;color:#fff;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
 .mstat{font-size:13.5px;font-weight:700}
@@ -267,31 +286,200 @@ img,svg{max-width:100%}
   #bmap{min-height:340px}
   .formcard{padding:14px}
 }
+
+/* ===================== الهوية: عقارك يمنه ===================== */
+:root{--hero-bg:none;--goldgrad:linear-gradient(135deg,#f6d77a,#c9972b 55%,#9c6f12)}
+.logo{gap:10px;text-decoration:none;color:#fff;line-height:1.1}
+.logo .lmark{width:46px;height:46px;border-radius:14px;background:var(--goldgrad);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 14px rgba(201,151,43,.45);flex:none}
+.logo .ltxt{display:flex;flex-direction:column}
+.logo .lname{font-size:30px;font-weight:900;letter-spacing:.3px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.logo .lname span{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .lsub{font-size:11.5px;font-weight:700;letter-spacing:2.5px;color:#e3c98a;direction:ltr;text-align:right;opacity:.9}
+.hero.big{position:relative;overflow:hidden;min-height:260px;padding:38px 26px;color:#fff;border-radius:18px;
+  background:linear-gradient(105deg,rgba(9,24,40,.90) 0%,rgba(15,42,67,.72) 45%,rgba(15,42,67,.30) 100%),var(--hero-bg),linear-gradient(135deg,#0f2a43,#1d4f75 60%,#c9972b);
+  background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(15,42,67,.25)}
+.hero.big::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--goldgrad)}
+.hero.big h1{color:#fff;font-size:clamp(24px,4.2vw,40px);font-weight:900;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero.big h1 span{color:var(--gold2)}
+.hero.big p{color:#e6edf5;font-size:clamp(14px,1.8vw,17px);margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.5);max-width:620px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-cta .btn{padding:12px 22px;font-size:15.5px;border-radius:12px}
+.hero-cta .btn-glass{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(4px)}
+.hero-cta .btn-glass:hover{background:rgba(255,255,255,.26)}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-stats span{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+
+/* ===================== السلايدر ===================== */
+.slider{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 10px;margin-bottom:16px;position:relative}
+.slider.gold{background:linear-gradient(180deg,#fffaf0,#fff);border:1.5px solid #f0dca6}
+.sl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.sl-head h2{font-size:18px;color:var(--navy);font-weight:900}
+.sl-head small{color:var(--muted);font-weight:600;font-size:12.5px;display:block}
+.sl-arrows{display:flex;gap:6px;flex:none}
+.sl-arrows button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:.15s}
+.sl-arrows button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sl-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track>.card{flex:0 0 86%;scroll-snap-align:start;max-width:360px}
+@media(min-width:620px){.sl-track>.card{flex-basis:calc(50% - 7px)}}
+@media(min-width:980px){.sl-track>.card{flex-basis:calc(33.333% - 10px)}}
+.sl-dots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.sl-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#cfd7e1;padding:0;transition:.2s;min-height:0!important}
+.sl-dots button.on{width:22px;background:var(--gold)}
+.sl-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:4px}
+
+/* صور داخل البطاقة قابلة للتقليب */
+.ph .gal{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ph .gal::-webkit-scrollbar{display:none}
+.ph .gal img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;object-fit:cover}
+.ph .gnav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--navy);font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2;opacity:.9;transition:.15s;min-height:0!important}
+.ph .gnav:hover{opacity:1;transform:translateY(-50%) scale(1.08)}
+.ph .g-prev{right:8px} .ph .g-next{left:8px}
+.ph .gdots{position:absolute;bottom:10px;right:50%;transform:translateX(50%);display:flex;gap:4px;z-index:2}
+.ph .gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);display:block;transition:.2s}
+.ph .gdots i.on{background:#fff;width:16px;border-radius:999px}
+@media(hover:hover){.ph .gnav{opacity:0}.card:hover .ph .gnav{opacity:.9}}
+
+/* ===================== الممول ===================== */
+.card.feat{border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--goldgrad) border-box;box-shadow:0 6px 22px rgba(201,151,43,.28)}
+.fbadge{position:absolute;top:10px;left:10px;background:var(--goldgrad);color:#2a1d02;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+.card .expd{z-index:2} .card .badge,.card .cnt{z-index:2}
+.a-promo{background:var(--goldgrad)!important;color:#2a1d02!important;grid-column:1/-1}
+.m-promo{background:var(--goldgrad)!important;color:#2a1d02!important}
+.pstat{font-size:13px;font-weight:700;border-radius:10px;padding:6px 10px}
+.ps-pend{background:#fff7e3;color:#8a6410}.ps-on{background:#fff3d1;color:#7a5408}.ps-rej{background:#fdecea;color:#a2281d}
+.pin.gold svg{width:42px;height:54px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.pin.gold .pulse{position:absolute;left:50%;top:18px;width:46px;height:46px;margin-left:-23px;margin-top:-23px;border-radius:50%;background:rgba(227,178,74,.45);animation:gp 1.8s infinite;z-index:-1}
+@keyframes gp{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.legend .lg-gold i{background:#e3b24a;box-shadow:0 0 0 1px #9c6f12}
+
+/* نافذة التمويل */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tier{border:2px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;background:#fff;transition:.15s;display:flex;flex-direction:column;gap:2px;align-items:center}
+.tier b{font-size:20px;color:var(--navy)} .tier span{font-size:12.5px;color:var(--muted)} .tier strong{color:#8a6410;font-size:14.5px}
+.tier.on{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px rgba(201,151,43,.2)}
+.tier .pop{font-size:10.5px;background:var(--gold);color:#2a1d02;border-radius:999px;padding:0 8px;font-weight:800}
+.paybox{background:#f6f8fb;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.payrow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.payrow .pl{font-weight:800;color:var(--navy);font-size:14px}
+.payrow code{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:15px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;letter-spacing:.5px}
+.payrow .btn{padding:6px 12px;font-size:13px}
+.steps{font-size:13px;color:#44525f;margin:10px 0 0;padding-inline-start:18px}
+.rcpt{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rcpt img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* ===================== لوحة المدير ===================== */
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.adm-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;color:var(--navy)}
+.adm-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.adm-tabs .n{background:var(--gold);color:#2a1d02;border-radius:999px;padding:0 8px;margin-inline-start:4px;font-size:12px}
+.preq{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.preq .rimg{width:110px;height:110px;border-radius:10px;object-fit:cover;background:#e5eaf0;cursor:zoom-in;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center}
+.preq h4{color:var(--navy);font-size:15px}
+.preq .meta{font-size:12.5px;color:var(--muted)}
+.preq .ra{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preq .ra .btn{padding:8px 14px;font-size:13.5px}
+.btn-ok{background:var(--green);color:#fff}.btn-no{background:#fdecea;color:#a2281d}
+.adm-list{display:grid;gap:12px}
+@media(min-width:900px){.adm-list{grid-template-columns:1fr 1fr}}
+.fb{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;border-inline-start:4px solid var(--blue)}
+.fb.contact{border-inline-start-color:var(--gold)}
+.fb .fh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.fb .fh b{color:var(--navy)}
+.fb p{white-space:pre-wrap;margin-top:6px;font-size:14px;color:var(--text);word-break:break-word}
+.fb .fa{display:flex;gap:8px;margin-top:8px}
+.fb .fa a,.fb .fa button{font-size:12.5px;padding:5px 12px;border-radius:8px;border:0;text-decoration:none;font-weight:700}
+
+/* ===================== تسجيل الدخول ===================== */
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #dadce0;border-radius:12px;padding:12px;font-weight:800;font-size:15.5px;color:#1f1f1f;margin:14px 0 4px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.15s}
+.gbtn:hover{background:#f7f8fa;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.gbtn svg{width:22px;height:22px;flex:none}
+.orsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:10px 0}
+.orsep::before,.orsep::after{content:"";flex:1;height:1px;background:var(--line)}
+input[type=email]{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.pwrap{position:relative}
+.pwrap button{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;padding:4px 6px;min-height:0!important}
+
+/* ===================== القائمة الجانبية العائمة ===================== */
+.fab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:150;border:0;background:var(--goldgrad);color:#2a1d02;border-radius:0 14px 14px 0;padding:14px 9px;font-weight:900;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.25);writing-mode:vertical-rl;display:flex;align-items:center;gap:6px;transition:.2s}
+.fab:hover{padding-left:13px}
+.fab .fi{writing-mode:horizontal-tb;font-size:20px}
+.drawer-bg{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:240;opacity:0;pointer-events:none;transition:.25s}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);background:#fff;z-index:245;transform:translateX(-102%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:6px 0 30px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.dr-head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+.dr-head h3{font-size:18px}
+.dr-head button{border:0;background:rgba(255,255,255,.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px}
+.dr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border-bottom:1px solid var(--line)}
+.dr-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:800;font-size:12.5px;color:var(--navy);line-height:1.3}
+.dr-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dr-body{flex:1;overflow-y:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.dr-body h4{color:var(--navy);margin:12px 0 6px;font-size:15.5px}
+.dr-body ol,.dr-body ul{padding-inline-start:20px;font-size:14px;color:#34475a;display:flex;flex-direction:column;gap:5px}
+.dr-body .fld{margin-top:10px}
+.dr-body .btn{width:100%;margin-top:12px;padding:12px}
+.tipbox{background:#fffaf0;border:1px solid #f0dca6;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b4e0b;margin-top:12px}
+@media(max-width:640px){
+  .logo .lname{font-size:26px}
+  .logo .lmark{width:40px;height:40px;font-size:22px}
+  .hero.big{padding:26px 16px;min-height:220px}
+  .hero-cta .btn{flex:1;padding:11px 10px;font-size:14.5px}
+  .tiers{grid-template-columns:1fr}
+  .tier{flex-direction:row;justify-content:space-between;padding:10px 14px}
+  .preq{grid-template-columns:80px 1fr}
+  .preq .rimg{width:80px;height:80px}
+  .sl-head h2{font-size:16px}
+  .fab{padding:12px 7px;font-size:12px}
+}
+@media(pointer:coarse){.gbtn,.dr-tabs button,.adm-tabs button{min-height:44px}input[type=email]{min-height:44px}}
+@media(max-width:900px){input[type=email]{font-size:16px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="hwrap">
-    <div class="logo"><span>اختر</span> عقارك</div>
+    <a class="logo" href="#" id="logoHome" aria-label="عقارك يمنه - الصفحة الرئيسية">
+      <span class="lmark">🏠</span>
+      <span class="ltxt"><span class="lname">عقارك <span>يمنه</span></span><span class="lsub">AQARAKYIMNA</span></span>
+    </a>
     <nav>
       <button id="tab-browse" class="active" type="button">تصفّح العقارات</button>
       <button id="tab-add" type="button">＋ أضف عقارك</button>
       <button id="tab-my" type="button" hidden>📋 إعلاناتي</button>
+      <button id="tab-admin" type="button" hidden>👑 طلبات التمويل والإدارة</button>
       <button id="authBtn" type="button">👤 تسجيل الدخول / حسابي</button>
       <button id="shareSite" class="shareSite" type="button">🔗 مشاركة الموقع</button>
     </nav>
   </div>
 </header>
-<div class="adminbar" id="adminBar" hidden>🛡️ وضع المدير مفعّل — تظهر لك أزرار حذف الإعلانات، وترى الإعلانات المنتهية أيضاً.</div>
+<div class="adminbar" id="adminBar" hidden>🛡️ وضع المدير مفعّل — تظهر لك أزرار حذف الإعلانات، وترى الإعلانات المنتهية، ولوحة «👑 طلبات التمويل والإدارة».</div>
 
 <!-- ============ تصفح ============ -->
 <main id="view-browse" class="wrap">
-  <section class="hero">
+  <section class="hero big">
     <div>
-      <h1>ابحث عن عقارك في كل أنحاء العراق</h1>
-      <p>بيع • إيجار • استثمار — فلترة فورية وتواصل مباشر مع صاحب العقار</p>
+      <h1>عقارك يمنه… <span>ابحث، قارن، وتواصل</span><br>في كل أنحاء العراق</h1>
+      <p>بيع • إيجار • استثمار — آلاف الخيارات مع فلترة فورية، خريطة تفاعلية، وتواصل مباشر مع صاحب العقار بدون وسيط.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" type="button" id="heroBrowse">🔍 تصفّح العقارات</button>
+        <button class="btn btn-glass" type="button" id="heroAdd">＋ أضف عقارك مجاناً</button>
+      </div>
+      <div class="hero-stats"><span id="hsCount">🏠 — عقار متاح</span><span id="hsFeat" hidden></span><span>📍 18 محافظة</span></div>
     </div>
+  </section>
+
+  <section class="slider" id="slider" hidden>
+    <div class="sl-head">
+      <div><h2 id="slTitle">⭐ عقارات مميزة</h2><small id="slSub">مرّر يميناً ويساراً، واضغط الأسهم على الصورة لتقليب صور كل عقار</small></div>
+      <div class="sl-arrows">
+        <button type="button" id="slPrev" aria-label="السابق">›</button>
+        <button type="button" id="slNext" aria-label="التالي">‹</button>
+      </div>
+    </div>
+    <div class="sl-track" id="slTrack"></div>
+    <div class="sl-dots" id="slDots"></div>
   </section>
 
   <section class="filters" id="filters">
@@ -342,6 +530,7 @@ img,svg{max-width:100%}
       <span><i style="background:#1d8a5a"></i>قطعة أرض</span>
       <span><i style="background:#e67e22"></i>بناية / تجاري</span>
       <span><i style="background:#8e44ad"></i>مشتمل</span>
+      <span class="lg-gold"><i></i>⭐ إعلان ممول</span>
       <b id="mapInfo"></b>
     </div>
     <div id="bmap"></div>
@@ -358,6 +547,23 @@ img,svg{max-width:100%}
     <button class="btn btn-gold" id="myNew" type="button">＋ إعلان جديد</button>
   </section>
   <div class="grid" id="myGrid"></div>
+</main>
+
+<!-- ============ لوحة المدير ============ -->
+<main id="view-admin" class="wrap" hidden>
+  <section class="hero">
+    <div>
+      <h1>👑 طلبات التمويل والإدارة</h1>
+      <p>راجع وصولات الدفع وفعّل التمويل بضغطة واحدة، وتابع الآراء والرسائل الواردة.</p>
+    </div>
+    <button class="btn btn-navy" id="admReload" type="button">🔄 تحديث</button>
+  </section>
+  <div class="adm-tabs">
+    <button type="button" data-adm="promo" class="on">💳 طلبات التمويل <span class="n" id="nPromo">0</span></button>
+    <button type="button" data-adm="active">⭐ الممولة حالياً <span class="n" id="nActive">0</span></button>
+    <button type="button" data-adm="fb">💬 الآراء والرسائل <span class="n" id="nFb">0</span></button>
+  </div>
+  <div class="adm-list" id="admList"></div>
 </main>
 
 <!-- ============ إضافة ============ -->
@@ -452,16 +658,21 @@ img,svg{max-width:100%}
   <div class="mbox" role="dialog" aria-modal="true" aria-label="الحساب">
     <button class="mclose" id="amClose" type="button" aria-label="إغلاق">✕</button>
     <div id="authOut">
-      <h3>👤 حسابي</h3>
-      <p>التسجيل اختياري: يتيح لك تعديل إعلاناتك وتجديدها لاحقاً. ويمكنك النشر كزائر بدون حساب.</p>
+      <h3>👤 الدخول إلى عقارك يمنه</h3>
+      <p>التسجيل اختياري: يتيح لك تعديل إعلاناتك وتجديدها وتمييزها لاحقاً. ويمكنك النشر كزائر بدون حساب.</p>
+      <button type="button" class="gbtn" id="googleBtn">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        تسجيل الدخول السريع عبر Google
+      </button>
+      <div class="orsep">أو بالبريد الإلكتروني وكلمة المرور</div>
       <div class="atabs">
         <button type="button" data-am="login" class="on">دخول</button>
         <button type="button" data-am="signup">حساب جديد</button>
         <button type="button" data-am="magic">رابط سريع</button>
       </div>
       <form id="authForm" novalidate>
-        <div class="fld"><label>البريد الإلكتروني</label><input type="text" id="a_email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr" style="text-align:right" placeholder="name@example.com"></div>
-        <div class="fld" id="a_passWrap" style="margin-top:10px"><label>كلمة المرور</label><input type="password" id="a_pass" autocomplete="current-password" dir="ltr" style="text-align:right" placeholder="6 أحرف على الأقل"></div>
+        <div class="fld"><label>البريد الإلكتروني</label><input type="email" id="a_email" inputmode="email" autocomplete="email" autocapitalize="off" dir="ltr" style="text-align:right" placeholder="name@example.com"></div>
+        <div class="fld" id="a_passWrap" style="margin-top:10px"><label>كلمة المرور</label><div class="pwrap"><input type="password" id="a_pass" autocomplete="current-password" dir="ltr" style="text-align:right;padding-left:40px" placeholder="6 أحرف على الأقل"><button type="button" id="a_eye" aria-label="إظهار كلمة المرور">👁️</button></div></div>
         <div class="err" id="authErr" hidden></div>
         <div class="oknote" id="authOk" hidden></div>
         <button class="btn btn-gold" id="authSubmit" type="submit" style="width:100%;margin-top:12px;padding:12px">دخول</button>
@@ -515,7 +726,7 @@ img,svg{max-width:100%}
 <div class="modal" id="shareModal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-label="مشاركة الموقع">
     <button class="mclose" id="smClose" type="button" aria-label="إغلاق">✕</button>
-    <h3>🔗 شارك «اختر عقارك»</h3>
+    <h3>🔗 شارك «عقارك يمنه»</h3>
     <p>أرسل الموقع لأصدقائك أو انشره على حساباتك.</p>
     <div class="sgrid">
       <a id="sm-wa" class="s-wa" target="_blank" rel="noopener">واتساب</a>
@@ -530,8 +741,92 @@ img,svg{max-width:100%}
   </div>
 </div>
 
+<!-- نافذة تمويل الإعلان -->
+<div class="modal" id="promoModal" hidden>
+  <div class="mbox wide" role="dialog" aria-modal="true" aria-label="ميّز إعلانك">
+    <button class="mclose" id="pmClose" type="button" aria-label="إغلاق">✕</button>
+    <h3>🚀 ميّز إعلانك</h3>
+    <p id="pmProp"></p>
+    <p style="margin-top:6px">إعلانك الممول يظهر <b>في مقدمة السلايدات وقائمة التصفح</b> بإطار ذهبي وشارة «⭐ ممول»، وبدبوس ذهبي بارز على الخريطة.</p>
+    <div class="tiers" id="pmTiers"></div>
+    <div class="paybox">
+      <div class="payrow"><span class="pl">💳 زين كاش</span><code id="payZain"></code><button type="button" class="btn btn-ghost" data-copy="zain">📋 نسخ</button></div>
+      <div class="payrow"><span class="pl">💳 ماستركارد</span><code id="payMc"></code><button type="button" class="btn btn-ghost" data-copy="mc">📋 نسخ</button></div>
+      <div class="payrow" id="payNameRow"><span class="pl">👤 باسم</span><span id="payName" style="font-weight:700"></span></div>
+    </div>
+    <ol class="steps">
+      <li>اختر الباقة المناسبة وحوّل مبلغها إلى أحد الرقمين أعلاه.</li>
+      <li>صوّر وصل التحويل (لقطة شاشة) وارفعه هنا ثم اضغط «إرسال طلب التمويل».</li>
+      <li>تراجع الإدارة الوصل وتُفعّل التمويل خلال ساعات قليلة.</li>
+    </ol>
+    <div class="fld" style="margin-top:10px"><label>صورة وصل التحويل <span class="req">*</span></label>
+      <input type="file" id="pmFile" accept="image/*">
+    </div>
+    <div class="rcpt" id="pmPrev" hidden><img id="pmImg" alt="الوصل"><span id="pmFName" class="hint" style="margin:0"></span></div>
+    <div class="err" id="pmErr" hidden></div>
+    <button class="btn btn-gold" id="pmSend" type="button" style="width:100%;margin-top:12px;padding:13px;font-size:16px">📤 إرسال طلب التمويل</button>
+  </div>
+</div>
+
+<!-- القائمة الجانبية العائمة -->
+<button class="fab" id="fab" type="button" aria-label="الدليل والآراء والتواصل"><span class="fi">☰</span> الدليل • آراؤك • تواصل</button>
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="القائمة الجانبية">
+  <div class="dr-head"><h3>⚙️ عقارك يمنه</h3><button type="button" id="drClose" aria-label="إغلاق">✕</button></div>
+  <div class="dr-tabs">
+    <button type="button" data-dr="guide" class="on">📖 دليل الاستخدام</button>
+    <button type="button" data-dr="ideas">💡 آراء ومقترحات</button>
+    <button type="button" data-dr="contact">✉️ تواصل مع الإدارة</button>
+  </div>
+  <div class="dr-body">
+    <section data-drp="guide">
+      <h4>🔍 للمشتري / المستأجر</h4>
+      <ol>
+        <li>استخدم «تصفية النتائج» لاختيار المحافظة والقضاء والنوع والسعر والمساحة.</li>
+        <li>مرّر سلايدر «العقارات المميزة» يميناً ويساراً، واضغط الأسهم على الصورة لتقليب صور العقار.</li>
+        <li>اضغط على الصورة لفتح المعرض الكامل مع التكبير.</li>
+        <li>بدّل إلى «🗺️ الخريطة» لرؤية العقارات حسب موقعها، والدبوس الذهبي يعني إعلاناً ممولاً.</li>
+        <li>تواصل مع المالك مباشرة عبر «📞 اتصال» أو «💬 واتساب».</li>
+      </ol>
+      <h4>🏷️ للبائع / المؤجر</h4>
+      <ol>
+        <li>سجّل دخولك بضغطة عبر Google أو بالبريد (اختياري لكن يتيح التعديل والتجديد).</li>
+        <li>اضغط «＋ أضف عقارك» واملأ البيانات وحدد الموقع على الخريطة وارفع الصور.</li>
+        <li>من «📋 إعلاناتي» يمكنك تعديل الإعلان وتجديده.</li>
+        <li>اضغط «🚀 ميّز إعلانك» لاختيار باقة تمويل والدفع عبر زين كاش أو ماستركارد ورفع الوصل.</li>
+      </ol>
+      <div class="tipbox">🛡️ نصيحة أمان: عاين العقار وتحقق من السند قبل أي دفع، ولا ترسل عربوناً لأي شخص قبل المعاينة.</div>
+    </section>
+    <section data-drp="ideas" hidden>
+      <h4>💡 شاركنا رأيك لتطوير «عقارك يمنه»</h4>
+      <p class="hint">اقتراح ميزة جديدة؟ ملاحظة على التصميم؟ مشكلة واجهتك؟ رأيك يصل للإدارة مباشرة.</p>
+      <form id="ideaForm" novalidate>
+        <div class="fld"><label>اسمك (اختياري)</label><input type="text" id="i_name" maxlength="60"></div>
+        <div class="fld"><label>نوع الملاحظة</label><select id="i_cat"><option>اقتراح ميزة</option><option>ملاحظة على التصميم</option><option>مشكلة تقنية</option><option>رأي عام</option></select></div>
+        <div class="fld"><label>رأيك أو اقتراحك <span class="req">*</span></label><textarea id="i_msg" maxlength="2000" placeholder="اكتب هنا..."></textarea></div>
+        <div class="err" id="iErr" hidden></div>
+        <button class="btn btn-gold" id="iSend" type="submit">💡 إرسال الاقتراح</button>
+      </form>
+    </section>
+    <section data-drp="contact" hidden>
+      <h4>✉️ راسل إدارة المنصة</h4>
+      <p class="hint">تُحفظ رسالتك وتصل إلى لوحة المدير مباشرة، ويمكنك أيضاً فتح تطبيق البريد جاهزاً بالعنوان.</p>
+      <form id="ctForm" novalidate>
+        <div class="fld"><label>اسمك <span class="req">*</span></label><input type="text" id="c_name" maxlength="60"></div>
+        <div class="fld"><label>بريدك أو رقم هاتفك للرد <span class="req">*</span></label><input type="text" id="c_reply" maxlength="100" dir="ltr" style="text-align:right"></div>
+        <div class="fld"><label>الموضوع</label><input type="text" id="c_subj" maxlength="120"></div>
+        <div class="fld"><label>الرسالة <span class="req">*</span></label><textarea id="c_msg" maxlength="3000"></textarea></div>
+        <div class="err" id="cErr" hidden></div>
+        <button class="btn btn-navy" id="cSend" type="submit">📤 إرسال الرسالة للإدارة</button>
+        <button class="btn btn-ghost" id="cMail" type="button">📧 فتح تطبيق البريد</button>
+      </form>
+      <p class="hint" style="margin-top:10px;text-align:center">بريد الإدارة: <a id="adminMailLink" dir="ltr"></a></p>
+    </section>
+  </div>
+</aside>
+
 <div class="toast" id="toast"></div>
-<footer>© منصة عقارات العراق — الإعلانات مسؤولية أصحابها، تأكد من المعاينة والمستندات قبل أي دفع. <a href="#" id="adminLock" class="lock" title="دخول المدير" aria-label="دخول المدير">🔒</a></footer>
+<footer>© <b>عقارك يمنه</b> (AqarakYimna) — منصة عقارات العراق • الإعلانات مسؤولية أصحابها، تأكد من المعاينة والمستندات قبل أي دفع. <a href="#" id="adminLock" class="lock" title="دخول المدير" aria-label="دخول المدير">🔒</a></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -549,10 +844,23 @@ const IMG_QUALITY = 0.8;
 const PAGE = 24;
 
 /* الحسابات والمدة */
-const ADMIN_EMAIL = 'admin@example.com';  // ← ضع هنا بريد حساب المدير (أنشئه من Supabase ← Authentication ← Users)
+const ADMIN_EMAIL = 'zynly775@gmail.com';  // بريد حساب المدير
 const DAYS_USER = 30;     // مدة الإعلان للمسجلين (وللتجديد)
 const DAYS_GUEST = 40;    // مدة الإعلان للزوار
 const DAY_MS = 86400000;
+
+/* ===================== التمويل (زين كاش / ماستركارد) ===================== */
+// ← ضع هنا أرقام الدفع الحقيقية الخاصة بك
+const PAY_ZAINCASH   = '07XX XXX XXXX';          // رقم محفظة زين كاش
+const PAY_MASTERCARD = '5213 7204 0952 5560';    // رقم بطاقة ماستركارد
+const PAY_NAME       = '';                       // اسم صاحب الحساب (اختياري)
+const TIERS = {
+  '7d':  {days: 7,  price: 5000,  label: 'باقة أسبوع'},
+  '15d': {days: 15, price: 10000, label: 'باقة 15 يوماً', pop: true},
+  '30d': {days: 30, price: 20000, label: 'باقة شهر'}
+};
+const FEEDBACK_TABLE = 'feedback';
+const SITE_NAME = 'عقارك يمنه';
 
 const PROP_TYPES = ['بيت سكني','قطعة أرض','مشتمل','بناية / عقار تجاري'];
 const OFFER_TYPES = ['للبيع','للإيجار','للاستثمار'];
@@ -661,17 +969,23 @@ document.addEventListener('input', e => {
 
 /* ===================== التبديل بين الصفحات ===================== */
 function showView(v){
-  ['browse','add','my'].forEach(k => {
+  if (v === 'admin' && !isAdmin()) v = 'browse';
+  ['browse','add','my','admin'].forEach(k => {
     $('view-' + k).hidden = v !== k;
     $('tab-' + k).classList.toggle('active', v === k);
   });
   if (v === 'add'){ initMap(); setTimeout(()=>map && map.invalidateSize(), 80); }
   if (v === 'my') loadMine();
+  if (v === 'admin') loadAdmin();
   window.scrollTo({top:0});
 }
 $('tab-browse').onclick = () => showView('browse');
 $('tab-add').onclick = () => showView('add');
 $('tab-my').onclick = () => showView('my');
+$('tab-admin').onclick = () => showView('admin');
+$('logoHome').onclick = e => { e.preventDefault(); showView('browse'); };
+$('heroBrowse').onclick = () => { const f = $('slider').hidden ? $('filters') : $('slider'); f.scrollIntoView({behavior:'smooth', block:'start'}); };
+$('heroAdd').onclick = () => showView('add');
 
 /* ===================== الخريطة ===================== */
 let map = null, marker = null;
@@ -943,6 +1257,10 @@ function toProp(r, idx){
     lat: toNumOrNull(r.lat), lng: toNumOrNull(r.lng), imgs: parseImgs(r.images),
     exp: (r.expires_at && !isNaN(Date.parse(r.expires_at))) ? Date.parse(r.expires_at) : null,
     email: r.user_email || '',
+    featUntil: (r.featured_until && !isNaN(Date.parse(r.featured_until))) ? Date.parse(r.featured_until) : null,
+    featFlag: r.is_featured === true,
+    tier: r.featured_tier || '', promo: r.promo_status || '', receipt: r.promo_receipt || '',
+    created: r.created_at || '',
     ppm: (area && price && area > 0) ? price / area : null
   };
 }
@@ -1009,11 +1327,16 @@ function applyFilters(keepShown){
   else if (s === 'pd') list.sort((a,b) => num(b.price,-1) - num(a.price,-1));
   else if (s === 'ma') list.sort((a,b) => num(a.ppm,Infinity) - num(b.ppm,Infinity));
   else if (s === 'aa') list.sort((a,b) => num(b.area,-1) - num(a.area,-1));
+  list = list.filter(isFeatured).concat(list.filter(p => !isFeatured(p)));   // الممول أولاً
   VIEW = list;
   if (!keepShown) shown = PAGE;
   $('count').innerHTML = 'عدد النتائج المطابقة: <b>' + list.length + '</b> من أصل ' + ALL.length;
   render();
+  renderSlider();
   refreshMap();
+  const nf = ALL.filter(isFeatured).length;
+  $('hsCount').textContent = '🏠 ' + ALL.length + ' عقار متاح';
+  $('hsFeat').hidden = !nf; $('hsFeat').textContent = '⭐ ' + nf + ' إعلان مميز';
 }
 let ft;
 function debounced(){ clearTimeout(ft); ft = setTimeout(() => applyFilters(), 150); }
@@ -1048,11 +1371,33 @@ function render(){
 }
 $('more').onclick = () => { shown += PAGE; render(); };
 
-function cardHTML(p){
+function galHTML(p, attr){
+  if (!p.imgs.length) return '<div class="ph" ' + attr + '><div class="noimg">🏠</div>';
+  const imgs = p.imgs.slice(0, 10);
+  let h = '<div class="ph" ' + attr + '><div class="gal">' +
+    imgs.map((u, k) => '<img loading="lazy" draggable="false" src="' + esc(u) + '" alt="' + esc(p.type) + ' ' + (k + 1) + '">').join('') + '</div>';
+  if (imgs.length > 1){
+    h += '<button type="button" class="gnav g-prev" data-gnav="-1" aria-label="الصورة السابقة">›</button>' +
+         '<button type="button" class="gnav g-next" data-gnav="1" aria-label="الصورة التالية">‹</button>' +
+         '<div class="gdots">' + imgs.map((_, k) => '<i' + (k ? '' : ' class="on"') + '></i>').join('') + '</div>';
+  }
+  return h;
+}
+function galIndex(g){ return g ? Math.round(Math.abs(g.scrollLeft) / Math.max(1, g.clientWidth)) : 0; }
+function galGo(g, d){
+  const n = g.children.length; if (n < 2) return;
+  const t = (galIndex(g) + d + n) % n;
+  const rtl = getComputedStyle(g).direction === 'rtl';
+  g.scrollTo({left: (rtl ? -1 : 1) * t * g.clientWidth, behavior: 'smooth'});
+}
+const isOwner = p => !!session && !!p.email && p.email.toLowerCase() === session.email;
+function promoBtn(p, cls, attr){
+  if (!isOwner(p) || isFeatured(p)) return '';
+  if (p.promo === 'pending') return '<div class="pstat ps-pend" style="grid-column:1/-1">⏳ طلب التمويل قيد مراجعة الإدارة</div>';
+  return '<button type="button" class="' + cls + '" ' + attr + '="promo" data-i="' + p.idx + '">🚀 ميّز إعلانك</button>';
+}
+function cardHTML(p, inSlider){
   const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
-  const cover = p.imgs.length
-    ? '<img loading="lazy" src="' + esc(p.imgs[0]) + '" alt="' + esc(p.type) + '">'
-    : '<div class="noimg">🏠</div>';
   const priceHTML = p.price !== null
     ? '<div class="price">' + esc(fmtShort(p.price)) + ' دينار<small>' + esc(fmtFull(p.price)) + ' د.ع' + (p.offer === 'للإيجار' ? ' / للإيجار' : '') + '</small></div>'
     : '<div class="price">السعر عند الاتصال</div>';
@@ -1071,10 +1416,12 @@ function cardHTML(p){
   const call = tel ? '<a class="a-call" href="tel:+964' + tel + '">📞 اتصال</a>' : '';
   const map = (p.lat !== null && p.lng !== null)
     ? '<a class="a-map" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + p.lat + ',' + p.lng + '">🗺 خرائط Google</a>' : '';
-  return '<article class="card" id="card-' + p.idx + '">' +
-    '<div class="ph" data-act="gal" data-i="' + p.idx + '">' + cover +
+  const feat = isFeatured(p);
+  return '<article class="card' + (feat ? ' feat' : '') + '"' + (inSlider ? '' : ' id="card-' + p.idx + '"') + '>' +
+    galHTML(p, 'data-act="gal" data-i="' + p.idx + '"') +
       '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
-      (p.imgs.length ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
+      (feat ? '<span class="fbadge">⭐ ممول</span>' : '') +
+      (p.imgs.length && !feat ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
       (!isActive(p) ? '<span class="expd">⏰ منتهي</span>' : '') +
     '</div>' +
     '<div class="cbody">' + priceHTML + ppm +
@@ -1084,19 +1431,77 @@ function cardHTML(p){
       (p.notes ? '<div class="notes">' + esc(p.notes) + '</div>' : '') +
       '<div class="acts">' + call + wa + map +
         '<button type="button" class="a-share" data-act="share" data-i="' + p.idx + '">🔗 مشاركة</button>' +
+        promoBtn(p, 'a-promo', 'data-act') +
         (isAdmin() ? '<button type="button" class="a-del" data-act="del" data-i="' + p.idx + '">🗑️ حذف العقار</button>' : '') +
       '</div></div></article>';
 }
 
-$('grid').addEventListener('click', e => {
+function cardClick(e){
+  const nav = e.target.closest('[data-gnav]');
+  if (nav){ e.stopPropagation(); galGo(nav.parentElement.querySelector('.gal'), +nav.dataset.gnav); return; }
   const el = e.target.closest('[data-act]'); if (!el) return;
   const p = ALL[+el.dataset.i]; if (!p) return;
   const act = el.dataset.act;
-  if (act === 'gal') openLB(p.imgs, 0, p);
+  if (act === 'gal') openLB(p.imgs, galIndex(el.querySelector('.gal')), p);
   else if (act === 'wa') openWA(p);
   else if (act === 'share') shareProp(p);
   else if (act === 'del') adminDelete(p);
+  else if (act === 'promo') openPromo(p);
+}
+$('grid').addEventListener('click', cardClick);
+$('slTrack').addEventListener('click', cardClick);
+
+/* تحديث نقاط الصور والسلايدر أثناء السحب */
+document.addEventListener('scroll', e => {
+  const t = e.target;
+  if (!t || !t.classList) return;
+  if (t.classList.contains('gal')){
+    const i = galIndex(t), dots = t.parentElement.querySelector('.gdots');
+    if (dots) Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === i));
+  } else if (t.id === 'slTrack') slSync();
+}, true);
+
+/* ===================== سلايدر العقارات المميزة ===================== */
+let slTimer = null, slPause = 0;
+function slStep(){ const c = $('slTrack').firstElementChild; return c ? c.getBoundingClientRect().width + 14 : 300; }
+function slIndex(){ return Math.round(Math.abs($('slTrack').scrollLeft) / slStep()); }
+function slSync(){ const i = slIndex(); Array.from($('slDots').children).forEach((d, k) => d.classList.toggle('on', k === i)); }
+function slGo(d, user){
+  const tr = $('slTrack'), n = tr.children.length; if (n < 2) return;
+  if (user) slPause = Date.now() + 15000;
+  const rtl = getComputedStyle(tr).direction === 'rtl';
+  const max = tr.scrollWidth - tr.clientWidth;
+  const cur = Math.abs(tr.scrollLeft);
+  let t = cur + d * slStep();
+  if (t > max + 5) t = 0; else if (t < -5) t = max;
+  tr.scrollTo({left: (rtl ? -1 : 1) * t, behavior: 'smooth'});
+}
+function renderSlider(){
+  const feat = VIEW.filter(isFeatured);
+  const list = feat.length ? feat.slice(0, 20) : VIEW.slice(0, 10);
+  const box = $('slider');
+  if (!list.length || browseMode !== 'list'){ box.hidden = true; return; }
+  box.hidden = false;
+  box.classList.toggle('gold', !!feat.length);
+  $('slTitle').textContent = feat.length ? '⭐ عقارات مميزة وممولة' : '🆕 أحدث العقارات';
+  $('slTrack').innerHTML = list.map(p => cardHTML(p, true)).join('');
+  $('slTrack').scrollLeft = 0;
+  $('slDots').innerHTML = list.length > 1 ? list.map((_, k) => '<button type="button" aria-label="الشريحة ' + (k + 1) + '"' + (k ? '' : ' class="on"') + ' data-sl="' + k + '"></button>').join('') : '';
+  $('slPrev').parentElement.hidden = list.length < 2;
+}
+$('slNext').onclick = () => slGo(1, true);
+$('slPrev').onclick = () => slGo(-1, true);
+$('slDots').addEventListener('click', e => {
+  const b = e.target.closest('[data-sl]'); if (!b) return;
+  slPause = Date.now() + 15000;
+  const tr = $('slTrack'), rtl = getComputedStyle(tr).direction === 'rtl';
+  tr.scrollTo({left: (rtl ? -1 : 1) * (+b.dataset.sl) * slStep(), behavior: 'smooth'});
 });
+['touchstart','mouseenter','focusin'].forEach(ev => $('slider').addEventListener(ev, () => { slPause = Date.now() + 15000; }, {passive:true}));
+slTimer = setInterval(() => {
+  if (document.hidden || $('slider').hidden || Date.now() < slPause || !$('lb').hidden) return;
+  slGo(1, false);
+}, 5500);
 
 function propLink(p){
   return location.origin + location.pathname + (p.id !== null ? '#p=' + encodeURIComponent(p.id) : '');
@@ -1104,7 +1509,7 @@ function propLink(p){
 function openWA(p){
   const tel = normPhone(p.p1); if (!tel) return;
   const lines = [
-    'السلام عليكم، أنا مهتم بالعقار المعروض على منصة عقارات العراق:',
+    'السلام عليكم، أنا مهتم بالعقار المعروض على منصة «عقارك يمنه»:',
     p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / '),
   ];
   if (p.area !== null) lines.push('المساحة: ' + trimNum(p.area) + ' م²');
@@ -1197,9 +1602,16 @@ $('lbMain').addEventListener('touchend', e => {
 
 /* ===================== خريطة التصفح للمشترين ===================== */
 let browseMode = 'list', bmap = null, bLayer = null, mapKey = null;
+const GOLD_PIN = L_SAFE(() => L.divIcon({
+  className: 'pin gold',
+  html: '<span class="pulse"></span><svg viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset=".55" stop-color="#e3a82a"/><stop offset="1" stop-color="#9c6f12"/></linearGradient></defs><path d="M15 1C7 1 1 7.2 1 15c0 10.5 14 24 14 24s14-13.5 14-24C29 7.2 23 1 15 1z" fill="url(#gpg)" stroke="#fff" stroke-width="2"/><path d="M15 7.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#fff"/></svg>',
+  iconSize: [42, 54], iconAnchor: [21, 54], popupAnchor: [0, -46]
+}));
+function L_SAFE(f){ try { return typeof L !== 'undefined' ? f() : null; } catch(e){ return null; } }
 const PIN_COLORS = {'بيت سكني':'#2467b3','قطعة أرض':'#1d8a5a','بناية / عقار تجاري':'#e67e22','مشتمل':'#8e44ad'};
 const pinCache = {};
-function pinIcon(type){
+function pinIcon(type, feat){
+  if (feat && GOLD_PIN) return GOLD_PIN;
   const c = PIN_COLORS[type] || '#5b6b7c';
   if (!pinCache[c]){
     pinCache[c] = L.divIcon({
@@ -1216,6 +1628,7 @@ function popupHTML(p){
     ? '<img class="pp-img" loading="lazy" src="' + esc(p.imgs[0]) + '" alt="">'
     : '<div class="pp-img pp-no">🏠</div>';
   return '<div class="pp">' + img +
+    (isFeatured(p) ? '<div style="color:#9c6f12;font-weight:900;font-size:13px">⭐ إعلان ممول</div>' : '') +
     '<div class="pp-t">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
     '<div class="pp-p">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
     '<div class="pp-l">📍 ' + [p.gov, p.dist].filter(Boolean).map(esc).join(' › ') + '</div>' +
@@ -1259,7 +1672,8 @@ function refreshMap(force){
   const pts = []; let noLoc = 0;
   VIEW.forEach(p => {
     if (p.lat === null || p.lng === null){ noLoc++; return; }
-    const m = L.marker([p.lat, p.lng], {icon: pinIcon(p.type), title: p.type});
+    const f = isFeatured(p);
+    const m = L.marker([p.lat, p.lng], {icon: pinIcon(p.type, f), title: (f ? '⭐ ممول — ' : '') + p.type, zIndexOffset: f ? 1000 : 0, riseOnHover: true});
     m.bindPopup(popupHTML(p), {maxWidth: 260, minWidth: 220});
     bLayer.addLayer(m); pts.push([p.lat, p.lng]);
   });
@@ -1280,6 +1694,7 @@ function setMode(m){
   $('seg-list').classList.toggle('on', m === 'list');
   $('seg-map').classList.toggle('on', m === 'map');
   $('more').hidden = m !== 'list' || shown >= VIEW.length;
+  renderSlider();
   if (m === 'map'){
     initBMap();
     if (bmap) setTimeout(() => { bmap.invalidateSize(); refreshMap(true); }, 60);
@@ -1289,8 +1704,8 @@ $('seg-list').onclick = () => setMode('list');
 $('seg-map').onclick = () => setMode('map');
 
 /* ===================== مشاركة الموقع ===================== */
-const SITE_TITLE = 'اختر عقارك - منصة عقارات العراق';
-const SITE_TEXT = 'اختر عقارك: تصفّح عقارات للبيع والإيجار والاستثمار في كل محافظات العراق';
+const SITE_TITLE = 'عقارك يمنه | AqarakYimna - منصة عقارات العراق';
+const SITE_TEXT = 'عقارك يمنه 🏠 تصفّح عقارات للبيع والإيجار والاستثمار في كل محافظات العراق';
 const siteUrl = () => location.origin + location.pathname;
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch(e){}
@@ -1344,6 +1759,7 @@ function saveSession(){
 }
 const isAdmin = () => !!session && session.email === ADMIN_EMAIL.toLowerCase();
 const isActive = p => p.exp === null || p.exp > Date.now();
+const isFeatured = p => p.featFlag && (p.featUntil === null || p.featUntil > Date.now()) && isActive(p);
 
 function authMsg(j, status){
   const raw = String((j && (j.msg || j.error_description || j.message || j.error)) || '');
@@ -1399,6 +1815,7 @@ function updateAuthUI(){
   const logged = !!session;
   $('authBtn').textContent = logged ? '👤 حسابي' : '👤 تسجيل الدخول / حسابي';
   $('tab-my').hidden = !logged;
+  $('tab-admin').hidden = !isAdmin();
   $('adminBar').hidden = !isAdmin();
   $('authOut').hidden = logged;
   $('authIn').hidden = !logged;
@@ -1422,6 +1839,7 @@ function onAuthChange(){
   lastAuthKey = k;
   loadProps();
   if (!$('view-my').hidden){ if (session) loadMine(); else showView('browse'); }
+  if (!$('view-admin').hidden && !isAdmin()) showView('browse');
 }
 function openAuthModal(){
   updateAuthUI();
@@ -1499,6 +1917,13 @@ $('amClose').onclick = closeAuthModal;
 $('authModal').addEventListener('click', e => { if (e.target === $('authModal')) closeAuthModal(); });
 document.querySelectorAll('[data-am]').forEach(b => { b.onclick = () => setAuthMode(b.dataset.am); });
 $('authForm').addEventListener('submit', e => { e.preventDefault(); doAuth(); });
+/* الدخول السريع عبر Google — نفس ما يفعله supabase.auth.signInWithOAuth({ provider: 'google' }) */
+function signInWithGoogle(){
+  const b = $('googleBtn'); b.disabled = true; b.lastChild.textContent = ' جاري التحويل إلى Google...';
+  location.href = SB_URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(siteUrl());
+}
+$('googleBtn').onclick = signInWithGoogle;
+$('a_eye').onclick = () => { const i = $('a_pass'); i.type = i.type === 'password' ? 'text' : 'password'; };
 $('accOut').onclick = signOut;
 $('accMy').onclick = () => { closeAuthModal(); showView('my'); };
 $('adminLock').onclick = e => {
@@ -1548,6 +1973,7 @@ async function loadMine(){
     if (!r.ok) r = await fetch(base + '&limit=500', {headers: h});
     if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch(e){} throw new Error('(' + r.status + ') ' + m); }
     MY = (await r.json()).map(toProp);
+    MY.forEach((p, i) => { p.idx = i; });
     renderMine();
   } catch(e){
     g.innerHTML = '<div class="empty">تعذّر تحميل إعلاناتك.<br><small>' + esc(e.message || '') + '</small></div>';
@@ -1569,28 +1995,35 @@ function myCardHTML(p){
   const stat = ok
     ? '<div class="mstat st-ok">✅ ساري' + (p.exp !== null ? ' — متبقي ' + left + ' يوم (حتى ' + esc(date) + ')' : '') + '</div>'
     : '<div class="mstat st-exp">⏰ منتهي منذ ' + esc(date) + ' — غير ظاهر للعامة</div>';
+  const feat = isFeatured(p);
+  const pst = feat ? '<div class="pstat ps-on">⭐ ممول حتى ' + esc(new Date(p.featUntil).toLocaleDateString('en-GB')) + '</div>'
+    : p.promo === 'pending' ? '<div class="pstat ps-pend">⏳ طلب التمويل قيد مراجعة الإدارة</div>'
+    : p.promo === 'rejected' ? '<div class="pstat ps-rej">❌ رُفض طلب التمويل — تواصل مع الإدارة أو أعد الطلب</div>' : '';
   const bcls = p.offer === 'للبيع' ? 'b-sale' : p.offer === 'للإيجار' ? 'b-rent' : 'b-inv';
-  const cover = p.imgs.length ? '<img loading="lazy" src="' + esc(p.imgs[0]) + '" alt="">' : '<div class="noimg">🏠</div>';
-  return '<article class="card">' +
-    '<div class="ph" data-my="gal" data-i="' + p.idx + '">' + cover +
+  return '<article class="card' + (feat ? ' feat' : '') + '">' +
+    galHTML(p, 'data-my="gal" data-i="' + p.idx + '"') +
       '<span class="badge ' + bcls + '">' + esc(p.offer) + '</span>' +
-      (p.imgs.length ? '<span class="cnt">📷 ' + p.imgs.length + '</span>' : '') +
+      (feat ? '<span class="fbadge">⭐ ممول</span>' : '') +
     '</div>' +
     '<div class="cbody">' +
       '<div class="price">' + (p.price !== null ? esc(fmtShort(p.price)) + ' دينار' : 'السعر عند الاتصال') + '</div>' +
       '<div class="ctitle">' + esc(p.type) + ' ' + esc(p.offer) + '</div>' +
       '<div class="loc">📍 ' + [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ') + '</div>' +
-      stat +
+      stat + pst +
       '<div class="myacts">' +
+        (!feat && p.promo !== 'pending' && ok ? '<button type="button" class="m-promo" data-my="promo" data-i="' + p.idx + '">🚀 ميّز إعلانك</button>' : '') +
         '<button type="button" class="m-edit" data-my="edit" data-i="' + p.idx + '">✏️ تعديل الإعلان</button>' +
         '<button type="button" class="m-renew" data-my="renew" data-i="' + p.idx + '">🔄 تجديد العرض لمدة ' + DAYS_USER + ' يوماً</button>' +
       '</div></div></article>';
 }
 $('myGrid').addEventListener('click', e => {
+  const nav = e.target.closest('[data-gnav]');
+  if (nav){ galGo(nav.parentElement.querySelector('.gal'), +nav.dataset.gnav); return; }
   const el = e.target.closest('[data-my]'); if (!el) return;
   const p = MY[+el.dataset.i]; if (!p) return;
   const a = el.dataset.my;
-  if (a === 'gal') openLB(p.imgs, 0, p);
+  if (a === 'gal') openLB(p.imgs, galIndex(el.querySelector('.gal')), p);
+  else if (a === 'promo') openPromo(p);
   else if (a === 'edit') openEdit(p);
   else if (a === 'renew') renewProp(p, el);
 });
@@ -1669,7 +2102,241 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('authModal').hidden) closeAuthModal();
   if (!$('editModal').hidden) closeEdit();
+  if (!$('promoModal').hidden) closePromo();
+  if ($('drawer').classList.contains('open')) closeDrawer();
 });
+
+/* ===================== 🚀 تمويل الإعلان ===================== */
+let promoProp = null, promoTier = '15d', promoBlob = null;
+function renderTiers(){
+  $('pmTiers').innerHTML = Object.keys(TIERS).map(k => {
+    const t = TIERS[k];
+    return '<button type="button" class="tier' + (k === promoTier ? ' on' : '') + '" data-tier="' + k + '">' +
+      (t.pop ? '<span class="pop">الأكثر طلباً</span>' : '') +
+      '<b>' + t.days + ' ' + (t.days > 10 ? 'يوماً' : 'أيام') + '</b><span>' + esc(t.label) + '</span>' +
+      '<strong>' + fmtFull(t.price) + ' د.ع</strong></button>';
+  }).join('');
+}
+function openPromo(p){
+  if (!session){ openAuthModal(); toast('سجّل دخولك أولاً لتمييز إعلانك', 4000); return; }
+  if (!isOwner(p) && !isAdmin()){ toast('يمكن لصاحب الإعلان فقط طلب التمويل'); return; }
+  promoProp = p; promoTier = TIERS[p.tier] ? p.tier : '15d'; promoBlob = null;
+  $('pmProp').textContent = '🏠 ' + p.type + ' ' + p.offer + ' — ' + [p.gov, p.dist, p.hood].filter(Boolean).join(' / ');
+  $('payZain').textContent = PAY_ZAINCASH; $('payMc').textContent = PAY_MASTERCARD;
+  $('payName').textContent = PAY_NAME; $('payNameRow').hidden = !PAY_NAME;
+  $('pmFile').value = ''; $('pmPrev').hidden = true; $('pmErr').hidden = true;
+  renderTiers();
+  $('promoModal').hidden = false; document.body.classList.add('lock');
+}
+function closePromo(){
+  $('promoModal').hidden = true; document.body.classList.remove('lock');
+  promoProp = null; promoBlob = null;
+  if ($('pmImg').src.startsWith('blob:')) URL.revokeObjectURL($('pmImg').src);
+}
+$('pmClose').onclick = closePromo;
+$('promoModal').addEventListener('click', e => { if (e.target === $('promoModal')) closePromo(); });
+$('pmTiers').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (b){ promoTier = b.dataset.tier; renderTiers(); } });
+$('promoModal').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const v = (b.dataset.copy === 'zain' ? PAY_ZAINCASH : PAY_MASTERCARD).replace(/\s+/g, '');
+  toast(await copyText(v) ? '✅ تم نسخ الرقم: ' + v : 'انسخ الرقم يدوياً: ' + v);
+});
+$('pmFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  $('pmErr').hidden = true;
+  try {
+    promoBlob = await compress(f);
+    $('pmImg').src = URL.createObjectURL(promoBlob); $('pmFName').textContent = '✅ ' + f.name; $('pmPrev').hidden = false;
+  } catch(err){ promoBlob = null; $('pmErr').textContent = 'تعذّر قراءة الصورة، جرّب صورة أخرى'; $('pmErr').hidden = false; }
+});
+$('pmSend').onclick = async () => {
+  const err = $('pmErr'); err.hidden = true;
+  if (!promoProp) return;
+  if (!promoBlob){ err.textContent = 'ارفع صورة وصل التحويل أولاً'; err.hidden = false; return; }
+  const btn = $('pmSend'); btn.disabled = true; btn.textContent = 'جاري رفع الوصل...';
+  try {
+    const path = 'receipts/' + encodeURIComponent(String(promoProp.id)) + '-' + Date.now().toString(36) + '.jpg';
+    const url = await uploadOne(promoBlob, path);
+    btn.textContent = 'جاري إرسال الطلب...';
+    await patchProp(promoProp.id, {promo_status: 'pending', featured_tier: promoTier, promo_receipt: url});
+    closePromo();
+    toast('✅ تم إرسال طلب التمويل — سيتم تفعيله بعد مراجعة الإدارة للوصل', 5500);
+    loadProps(); if (!$('view-my').hidden) loadMine();
+  } catch(e2){
+    err.textContent = e2.message || 'تعذّر إرسال الطلب'; err.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = '📤 إرسال طلب التمويل'; }
+};
+
+/* ===================== 👑 لوحة المدير ===================== */
+let ADM = {promo: [], active: [], fb: []}, admTab = 'promo';
+async function restGet(path){
+  const h = await apiHeaders();
+  const r = await fetch(SB_URL + '/rest/v1/' + path, {headers: h});
+  if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch(e){} throw new Error('(' + r.status + ') ' + m); }
+  return r.json();
+}
+async function loadAdmin(){
+  if (!isAdmin()) return;
+  $('admList').innerHTML = '<div class="empty">جاري التحميل...</div>';
+  const errs = [];
+  const [pr, ac, fb] = await Promise.all([
+    restGet(TABLE + '?select=*&promo_status=eq.pending&order=created_at.desc&limit=500').catch(e => { errs.push('طلبات التمويل ' + e.message); return []; }),
+    restGet(TABLE + '?select=*&is_featured=eq.true&order=featured_until.asc&limit=500').catch(e => { errs.push('الممولة ' + e.message); return []; }),
+    restGet(FEEDBACK_TABLE + '?select=*&order=created_at.desc&limit=300').catch(e => { errs.push('الآراء ' + e.message); return []; })
+  ]);
+  ADM.promo = pr.map(toProp); ADM.active = ac.map(toProp); ADM.fb = fb;
+  $('nPromo').textContent = ADM.promo.length; $('nActive').textContent = ADM.active.filter(isFeatured).length; $('nFb').textContent = ADM.fb.length;
+  renderAdmin();
+  if (errs.length) toast('⚠️ ' + errs.join(' • ') + ' — تأكد من تنفيذ ملف supabase-setup.sql', 7000);
+}
+function admPropHTML(p, mode){
+  const t = TIERS[p.tier];
+  const rimg = p.receipt
+    ? '<img class="rimg" src="' + esc(p.receipt) + '" data-adm-a="rcpt" data-i="' + p.idx + '" alt="وصل الدفع" loading="lazy">'
+    : (p.imgs[0] ? '<img class="rimg" src="' + esc(p.imgs[0]) + '" alt="">' : '<div class="rimg">بدون صورة</div>');
+  const meta = [
+    t ? '📦 ' + t.label + ' — ' + fmtFull(t.price) + ' د.ع (' + t.days + ' يوم)' : (p.tier ? '📦 ' + esc(p.tier) : ''),
+    p.email ? '👤 ' + esc(p.email) : '',
+    p.p1 ? '📞 ' + esc(p.p1) : '',
+    mode === 'active' && p.featUntil ? (isFeatured(p) ? '⭐ ممول حتى ' : '⌛ انتهى التمويل ') + new Date(p.featUntil).toLocaleString('en-GB') : ''
+  ].filter(Boolean).join('<br>');
+  const acts = mode === 'promo'
+    ? '<button class="btn btn-ok" data-adm-a="ok" data-i="' + p.idx + '">✅ موافقة وتفعيل التمويل</button>' +
+      '<button class="btn btn-no" data-adm-a="no" data-i="' + p.idx + '">❌ رفض</button>'
+    : '<button class="btn btn-ok" data-adm-a="ext" data-i="' + p.idx + '">➕ تمديد ' + (t ? t.days : 7) + ' يوم</button>' +
+      '<button class="btn btn-no" data-adm-a="stop" data-i="' + p.idx + '">⛔ إيقاف التمويل</button>';
+  return '<div class="preq">' + rimg + '<div><h4>' + esc(p.type) + ' ' + esc(p.offer) + (p.price !== null ? ' • ' + esc(fmtShort(p.price)) + ' دينار' : '') + '</h4>' +
+    '<div class="meta">📍 ' + [p.gov, p.dist, p.hood].filter(Boolean).map(esc).join(' › ') + '<br>' + meta + '</div>' +
+    (p.receipt && mode === 'promo' ? '<div class="meta" style="color:var(--blue)">🧾 اضغط على صورة الوصل لتكبيرها</div>' : '') +
+    '<div class="ra">' + acts + (p.imgs.length ? '<button class="btn btn-ghost" data-adm-a="gal" data-i="' + p.idx + '">🖼 صور العقار</button>' : '') + '</div></div></div>';
+}
+function renderAdmin(){
+  document.querySelectorAll('[data-adm]').forEach(b => b.classList.toggle('on', b.dataset.adm === admTab));
+  const L2 = $('admList');
+  if (admTab === 'fb'){
+    L2.innerHTML = ADM.fb.length ? ADM.fb.map((f, i) => {
+      const c = f.kind === 'contact';
+      const reply = String(f.contact || f.user_email || '');
+      const mail = /@/.test(reply) ? '<a class="btn-navy" href="mailto:' + esc(reply) + '?subject=' + encodeURIComponent('رد من إدارة ' + SITE_NAME + (f.subject ? ': ' + f.subject : '')) + '">↩️ رد بالبريد</a>' : '';
+      const tel = normPhone(reply);
+      const wa = tel ? '<a class="a-wa" style="color:#fff" target="_blank" rel="noopener" href="https://wa.me/' + waPhone(tel) + '">💬 واتساب</a>' : '';
+      return '<div class="fb' + (c ? ' contact' : '') + '"><div class="fh"><b>' + (c ? '✉️ رسالة' : '💡 ' + esc(f.category || 'اقتراح')) + (f.subject ? ' — ' + esc(f.subject) : '') + '</b>' +
+        '<span>' + (f.created_at ? esc(new Date(f.created_at).toLocaleString('en-GB')) : '') + '</span></div>' +
+        '<div class="fh"><span>👤 ' + esc(f.name || 'زائر') + (reply ? ' • ' + esc(reply) : '') + '</span></div>' +
+        '<p>' + esc(f.message || '') + '</p>' +
+        '<div class="fa">' + mail + wa + '<button class="btn-no" data-fb-del="' + i + '">🗑️ حذف</button></div></div>';
+    }).join('') : '<div class="empty">لا توجد آراء أو رسائل بعد.</div>';
+    return;
+  }
+  const list = ADM[admTab];
+  list.forEach((p, i) => { p.idx = i; });
+  L2.innerHTML = list.length ? list.map(p => admPropHTML(p, admTab)).join('')
+    : '<div class="empty">' + (admTab === 'promo' ? '🎉 لا توجد طلبات تمويل بانتظار الموافقة.' : 'لا توجد إعلانات ممولة حالياً.') + '</div>';
+}
+document.querySelectorAll('[data-adm]').forEach(b => { b.onclick = () => { admTab = b.dataset.adm; renderAdmin(); }; });
+$('admReload').onclick = loadAdmin;
+$('admList').addEventListener('click', async e => {
+  const del = e.target.closest('[data-fb-del]');
+  if (del){
+    const f = ADM.fb[+del.dataset.fbDel]; if (!f || !confirm('حذف هذه الرسالة نهائياً؟')) return;
+    try {
+      const h = await apiHeaders();
+      const r = await fetch(SB_URL + '/rest/v1/' + FEEDBACK_TABLE + '?id=eq.' + encodeURIComponent(f.id), {method: 'DELETE', headers: h});
+      if (!r.ok) throw new Error('(' + r.status + ')');
+      toast('🗑️ تم الحذف'); loadAdmin();
+    } catch(err){ toast('تعذّر الحذف ' + err.message); }
+    return;
+  }
+  const b = e.target.closest('[data-adm-a]'); if (!b) return;
+  const p = (admTab === 'promo' ? ADM.promo : ADM.active)[+b.dataset.i]; if (!p) return;
+  const a = b.dataset.admA;
+  if (a === 'rcpt'){ openLB([p.receipt], 0, null); return; }
+  if (a === 'gal'){ openLB(p.imgs, 0, p); return; }
+  const days = (TIERS[p.tier] || TIERS['7d']).days;
+  let body = null, msg = '';
+  if (a === 'ok' || a === 'ext'){
+    const base = Math.max(Date.now(), (p.featFlag && p.featUntil) ? p.featUntil : 0);
+    const until = new Date(base + days * DAY_MS);
+    body = {is_featured: true, featured_until: until.toISOString(), promo_status: 'approved'};
+    if (p.exp !== null && p.exp < until.getTime()) body.expires_at = until.toISOString();   // يبقى الإعلان ظاهراً طوال فترة التمويل
+    msg = '✅ تم تفعيل التمويل حتى ' + until.toLocaleDateString('en-GB');
+  } else if (a === 'no'){
+    if (!confirm('رفض طلب التمويل لهذا الإعلان؟')) return;
+    body = {promo_status: 'rejected'}; msg = 'تم رفض الطلب';
+  } else if (a === 'stop'){
+    if (!confirm('إيقاف التمويل لهذا الإعلان؟')) return;
+    body = {is_featured: false, featured_until: null, promo_status: null}; msg = 'تم إيقاف التمويل';
+  }
+  if (!body) return;
+  b.disabled = true;
+  try { await patchProp(p.id, body); toast(msg, 4500); await loadAdmin(); loadProps(); }
+  catch(err){ toast(err.message || 'تعذّرت العملية', 6000); b.disabled = false; }
+});
+
+/* ===================== القائمة الجانبية: الدليل • الآراء • التواصل ===================== */
+function openDrawer(tab){
+  if (tab) setDrTab(tab);
+  $('drawer').classList.add('open'); $('drawerBg').classList.add('open');
+  $('drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
+  if (session && !$('c_reply').value) $('c_reply').value = session.email;
+}
+function closeDrawer(){
+  $('drawer').classList.remove('open'); $('drawerBg').classList.remove('open');
+  $('drawer').setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock');
+}
+function setDrTab(t){
+  document.querySelectorAll('[data-dr]').forEach(b => b.classList.toggle('on', b.dataset.dr === t));
+  document.querySelectorAll('[data-drp]').forEach(s2 => { s2.hidden = s2.dataset.drp !== t; });
+}
+$('fab').onclick = () => openDrawer();
+$('drClose').onclick = closeDrawer;
+$('drawerBg').onclick = closeDrawer;
+document.querySelectorAll('[data-dr]').forEach(b => { b.onclick = () => setDrTab(b.dataset.dr); });
+$('adminMailLink').textContent = ADMIN_EMAIL; $('adminMailLink').href = 'mailto:' + ADMIN_EMAIL;
+
+async function sendFeedback(row){
+  const h = await apiHeaders({'Content-Type': 'application/json', Prefer: 'return=minimal'});
+  row.user_email = session ? session.email : null;
+  const r = await fetch(SB_URL + '/rest/v1/' + FEEDBACK_TABLE, {method: 'POST', headers: h, body: JSON.stringify(row)});
+  if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch(e){} throw new Error('تعذّر الإرسال (' + r.status + ') ' + m); }
+}
+$('ideaForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('iErr'); err.hidden = true;
+  const msg = $('i_msg').value.trim();
+  if (msg.length < 5){ err.textContent = 'اكتب رأيك أو اقتراحك (5 أحرف على الأقل)'; err.hidden = false; return; }
+  const b = $('iSend'); b.disabled = true; b.textContent = 'جاري الإرسال...';
+  try {
+    await sendFeedback({kind: 'suggestion', name: $('i_name').value.trim() || null, category: $('i_cat').value, message: msg});
+    $('ideaForm').reset(); toast('💡 شكراً لك! وصل اقتراحك لإدارة ' + SITE_NAME, 4500); closeDrawer();
+  } catch(e2){ err.textContent = e2.message; err.hidden = false; }
+  finally { b.disabled = false; b.textContent = '💡 إرسال الاقتراح'; }
+});
+function contactVals(){
+  return {name: $('c_name').value.trim(), reply: $('c_reply').value.trim(), subj: $('c_subj').value.trim(), msg: $('c_msg').value.trim()};
+}
+$('ctForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('cErr'); err.hidden = true;
+  const v = contactVals();
+  const errs = [];
+  if (!v.name) errs.push('• اكتب اسمك');
+  if (!v.reply) errs.push('• اكتب بريدك أو رقم هاتفك للرد');
+  if (v.msg.length < 5) errs.push('• اكتب نص الرسالة');
+  if (errs.length){ err.textContent = errs.join('\n'); err.hidden = false; return; }
+  const b = $('cSend'); b.disabled = true; b.textContent = 'جاري الإرسال...';
+  try {
+    await sendFeedback({kind: 'contact', name: v.name, contact: v.reply, subject: v.subj || null, message: v.msg});
+    $('c_subj').value = ''; $('c_msg').value = '';
+    toast('✉️ تم إرسال رسالتك إلى الإدارة، سنرد عليك قريباً', 5000); closeDrawer();
+  } catch(e2){ err.textContent = e2.message + '\nيمكنك استخدام زر «فتح تطبيق البريد» بدلاً من ذلك.'; err.hidden = false; }
+  finally { b.disabled = false; b.textContent = '📤 إرسال الرسالة للإدارة'; }
+});
+$('cMail').onclick = () => {
+  const v = contactVals();
+  const body = (v.msg || '') + '\n\n—\n' + (v.name ? 'الاسم: ' + v.name + '\n' : '') + (v.reply ? 'للرد: ' + v.reply + '\n' : '') + 'من منصة ' + SITE_NAME;
+  location.href = 'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent(v.subj || ('رسالة من منصة ' + SITE_NAME)) + '&body=' + encodeURIComponent(body);
+};
 
 /* ===================== البدء ===================== */
 loadSession();
