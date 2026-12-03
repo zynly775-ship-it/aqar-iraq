@@ -638,6 +638,20 @@ input[type=url]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151
 @media(max-width:768px){.admtools{width:100%;display:grid;grid-template-columns:1fr}.admtools .btn{min-height:48px}.admdays select{flex:1}.dvbtn{font-size:16px;padding:14px}}
 @media(max-width:900px){input[type=url]{font-size:16px}}
 @media(pointer:coarse){input[type=url]{min-height:44px}}
+
+/* نافذة التعديل: الصور والخريطة */
+.esec{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.esec h4{color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.esec h4 small{color:var(--muted);font-weight:600;font-size:12.5px}
+#e_pgrid{margin-top:8px}
+#e_pgrid .pv .x{width:30px;height:30px;line-height:30px;font-size:14px;background:rgba(192,57,43,.9)}
+#e_pgrid .pv .st{width:30px;height:30px;line-height:30px}
+#e_pgrid .pv.isnew{box-shadow:0 0 0 2.5px var(--green)}
+.pv .cv.nw{background:var(--green);color:#fff}
+.edrop{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;margin-top:10px}
+#emap{height:280px;border-radius:12px;border:1.5px solid var(--line);z-index:1;margin-top:6px}
+@media(max-width:640px){#emap{height:240px}}
+@media(pointer:coarse){#e_pgrid .pv .x,#e_pgrid .pv .st{width:36px;height:36px;line-height:36px}}
 </style>
 </head>
 <body>
@@ -927,7 +941,7 @@ input[type=url]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151
   <div class="mbox wide" role="dialog" aria-modal="true" aria-label="تعديل الإعلان">
     <button class="mclose" id="emClose" type="button" aria-label="إغلاق">✕</button>
     <h3>✏️ تعديل الإعلان</h3>
-    <p>عدّل البيانات الأساسية. الصور وموقع الدبوس على الخريطة لا تتغير من هنا.</p>
+    <p>عدّل بيانات الإعلان وصوره وموقعه على الخريطة، ثم اضغط «حفظ التعديلات».</p>
     <form id="editForm" novalidate>
       <div class="fr" style="margin-top:12px">
         <div class="fld"><label>نوع العقار *</label><select id="e_type"></select></div>
@@ -956,6 +970,23 @@ input[type=url]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151
         <div class="fld"><label>رقم الهاتف الأول *</label><input type="tel" id="e_phone1" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
         <div class="fld"><label>رقم الهاتف الثاني</label><input type="tel" id="e_phone2" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
       </div>
+      <section class="esec">
+        <h4>📷 صور العقار <small id="e_imgCount"></small></h4>
+        <p class="hint">اضغط 🗑️ لحذف صورة، و★ لجعلها صورة الغلاف. الصور الجديدة تُضغط تلقائياً وتُرفع عند الحفظ.</p>
+        <div class="pgrid" id="e_pgrid"></div>
+        <label class="drop edrop" for="e_files"><span style="font-size:22px">➕📷</span> <b>إضافة صور جديدة</b></label>
+        <input type="file" id="e_files" accept="image/*" multiple hidden>
+        <div class="status" id="e_procStatus" hidden></div>
+      </section>
+      <section class="esec">
+        <h4>📍 موقع العقار على الخريطة</h4>
+        <p class="hint">انقر على الخريطة لوضع الدبوس أو نقله، أو اسحب الدبوس لتعديله.</p>
+        <div id="emap"></div>
+        <div class="maprow">
+          <span id="e_coords">لم يتم تحديد موقع</span>
+          <button type="button" class="btn btn-ghost" id="e_clearPin">🗑️ مسح الموقع</button>
+        </div>
+      </section>
       <div class="admdays" id="e_daysWrap" hidden style="margin-top:12px"><label for="e_days">⏳ مدة ظهور الإعلان في المنصة</label><select id="e_days"><option value="" selected>— بدون تغيير —</option><option value="15">15 يوماً</option><option value="30">30 يوماً (الافتراضي)</option><option value="45">45 يوماً</option><option value="60">60 يوماً</option></select><small id="e_daysNow"></small></div>
       <label class="offchk" id="e_officialWrap" hidden style="margin-top:12px"><input type="checkbox" id="e_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان</label>
       <div class="err" id="editErr" hidden></div>
@@ -2583,8 +2614,77 @@ function syncOffice(prefix){
 }
 $('f_adv').addEventListener('change', () => syncOffice('f'));
 $('e_adv').addEventListener('change', () => syncOffice('e'));
+/* ===== صور وموقع نافذة التعديل ===== */
+let eImgs = [], eProcessing = false, emap = null, emarker = null;   // eImgs: {url, blob?}
+function renderEditImgs(){
+  const g = $('e_pgrid');
+  g.innerHTML = eImgs.length ? eImgs.map((it, i) =>
+    '<div class="pv' + (it.blob ? ' isnew' : '') + '"><img src="' + esc(it.url) + '" alt="" loading="lazy">' +
+    '<button type="button" class="x" data-erm="' + i + '" aria-label="حذف الصورة" title="حذف الصورة">🗑️</button>' +
+    (i ? '<button type="button" class="st" data-ecv="' + i + '" aria-label="جعلها الغلاف" title="جعلها الغلاف">★</button>' : '') +
+    (i === 0 ? '<div class="cv">الغلاف</div>' : (it.blob ? '<div class="cv nw">جديدة</div>' : '')) + '</div>').join('')
+    : '<div class="hint" style="grid-column:1/-1;text-align:center;padding:14px;background:#f6f8fb;border-radius:10px">لا توجد صور — أضف صوراً للعقار</div>';
+  const nNew = eImgs.filter(x => x.blob).length;
+  $('e_imgCount').textContent = '(' + eImgs.length + ' / ' + MAX_IMAGES + (nNew ? ' — ' + nNew + ' جديدة' : '') + ')';
+}
+$('e_pgrid').addEventListener('click', e => {
+  const rm = e.target.closest('[data-erm]'), cv = e.target.closest('[data-ecv]');
+  if (rm){ const [it] = eImgs.splice(+rm.dataset.erm, 1); if (it && it.blob) URL.revokeObjectURL(it.url); renderEditImgs(); }
+  else if (cv){ const [it] = eImgs.splice(+cv.dataset.ecv, 1); eImgs.unshift(it); renderEditImgs(); }
+});
+$('e_files').addEventListener('change', async e => {
+  const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  e.target.value = '';
+  if (!files.length || eProcessing) return;
+  const room = MAX_IMAGES - eImgs.length;
+  if (room <= 0){ toast('وصلت للحد الأقصى من الصور (' + MAX_IMAGES + ')'); return; }
+  const take = files.slice(0, room);
+  if (files.length > room) toast('تم أخذ أول ' + room + ' صورة فقط');
+  eProcessing = true; $('editSave').disabled = true;
+  const st = $('e_procStatus'); st.hidden = false;
+  let failed = 0;
+  for (let i = 0; i < take.length; i++){
+    st.textContent = '⏳ جاري تجهيز الصور ' + (i + 1) + ' / ' + take.length + ' ...';
+    try { const blob = await compress(take[i]); eImgs.push({blob, url: URL.createObjectURL(blob)}); renderEditImgs(); }
+    catch(err){ failed++; }
+  }
+  st.textContent = '✅ تمت إضافة ' + (take.length - failed) + ' صورة — ستُرفع عند الحفظ' + (failed ? ' (تعذّر قراءة ' + failed + ')' : '');
+  eProcessing = false; $('editSave').disabled = false;
+});
+function updateECoords(){
+  $('e_coords').textContent = emarker ? '📍 ' + emarker.getLatLng().lat.toFixed(6) + ' ، ' + emarker.getLatLng().lng.toFixed(6) : 'لم يتم تحديد موقع — انقر على الخريطة';
+  $('e_clearPin').disabled = !emarker;
+}
+function setEMarker(ll){
+  if (!emap) return;
+  if (emarker) emarker.setLatLng(ll);
+  else { emarker = L.marker(ll, {draggable: true}).addTo(emap); emarker.on('dragend', updateECoords); }
+  updateECoords();
+}
+function initEditMap(p){
+  const el = $('emap');
+  if (typeof L === 'undefined'){ el.innerHTML = '<div style="padding:30px;text-align:center;color:#c0392b">تعذّر تحميل الخريطة</div>'; return; }
+  if (!emap){
+    emap = L.map(el, {scrollWheelZoom: false}).setView([33.2, 43.7], 6);
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Tiles © Esri'});
+    osm.addTo(emap);
+    L.control.layers({'خريطة':osm, 'قمر صناعي':sat}).addTo(emap);
+    emap.on('click', e => setEMarker(e.latlng));
+  }
+  if (emarker){ emap.removeLayer(emarker); emarker = null; }
+  emap.invalidateSize();
+  if (p.lat !== null && p.lng !== null){ setEMarker([p.lat, p.lng]); emap.setView([p.lat, p.lng], 15); }
+  else if (p.gov && GOV[p.gov]) emap.setView(GOV[p.gov].c, 10);
+  else emap.setView([33.2, 43.7], 6);
+  updateECoords();
+}
+$('e_clearPin').onclick = () => { if (emarker && emap){ emap.removeLayer(emarker); emarker = null; } updateECoords(); };
+
 function openEdit(p){
   editing = p;
+  eImgs.forEach(it => { if (it.blob) URL.revokeObjectURL(it.url); });
+  eImgs = p.imgs.map(u => ({url: u})); renderEditImgs(); $('e_procStatus').hidden = true;
   $('e_type').value = p.type; $('e_offer').value = p.offer; $('e_deed').value = p.deed;
   $('e_area').value = p.area !== null ? trimNum(p.area) : '';
   $('e_price').value = p.price !== null ? fmtFull(p.price) : '';
@@ -2600,8 +2700,13 @@ function openEdit(p){
   $('e_video').value = p.video; $('e_days').value = '';
   $('e_daysNow').textContent = p.exp !== null ? (isActive(p) ? 'ينتهي حالياً في ' : 'انتهى في ') + new Date(p.exp).toLocaleDateString('en-GB') + ' — اختر مدة لإعادة الحساب من اليوم.' : '';
   $('editErr').hidden = true; $('editModal').hidden = false;
+  $('editModal').querySelector('.mbox').scrollTop = 0;
+  setTimeout(() => initEditMap(p), 60);
 }
-function closeEdit(){ $('editModal').hidden = true; editing = null; }
+function closeEdit(){
+  $('editModal').hidden = true; editing = null;
+  eImgs.forEach(it => { if (it.blob) URL.revokeObjectURL(it.url); }); eImgs = [];
+}
 $('emClose').onclick = closeEdit;
 $('editModal').addEventListener('click', e => { if (e.target === $('editModal')) closeEdit(); });
 $('editForm').addEventListener('submit', async ev => {
@@ -2615,6 +2720,7 @@ $('editForm').addEventListener('submit', async ev => {
   const evideo = cleanVideoUrl($('e_video').value);
   const errs = [];
   if (evideo === null) errs.push('• رابط الفيديو غير صحيح');
+  if (eProcessing) errs.push('• انتظر انتهاء تجهيز الصور');
   if (!isAdmin()){
   if (!eadv) errs.push('• اختر صفة المُعلن');
   if (ADV_NEEDS_NAME(eadv) && !eoffice) errs.push('• اكتب اسم المكتب / الشركة');
@@ -2644,6 +2750,19 @@ $('editForm').addEventListener('submit', async ev => {
       phone1: p1 ? localPhone(p1) : ($('e_phone1').value.trim() || null), phone2: p2 ? localPhone(p2) : null,
       advertiser_type: eadv || null, office_name: eoffice || null, landmark: elandmark || null, video_url: evideo || null
     };
+    // الصور: رفع الجديدة ثم حفظ الترتيب النهائي
+    const newOnes = eImgs.filter(x => x.blob);
+    let upl = [];
+    if (newOnes.length){
+      btn.textContent = 'جاري رفع الصور 0 / ' + newOnes.length;
+      upl = await uploadAll(newOnes.map(x => x.blob), (d, n) => { btn.textContent = 'جاري رفع الصور ' + d + ' / ' + n; });
+      btn.textContent = 'جاري الحفظ...';
+    }
+    let k = 0;
+    body.images = eImgs.map(x => x.blob ? upl[k++] : x.url).filter(Boolean);
+    // الموقع
+    const ll = emarker ? emarker.getLatLng() : null;
+    body.lat = ll ? +ll.lat.toFixed(7) : null; body.lng = ll ? +ll.lng.toFixed(7) : null;
     const edays = isAdmin() ? +$('e_days').value : 0;
     if (ADMIN_DAYS.indexOf(edays) >= 0) body.expires_at = new Date(Date.now() + edays * DAY_MS).toISOString();
     try { await patchProp(editing.id, body); }
