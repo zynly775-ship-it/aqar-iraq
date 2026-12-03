@@ -784,7 +784,7 @@ nav .ts{display:none}
       </div>
       <div class="fr">
         <div class="fld"><label>المساحة (م²) <span class="req">*</span></label><input type="text" id="f_area" data-num="dec" inputmode="decimal" placeholder="مثال: 200"></div>
-        <div class="fld"><label>السعر (دينار عراقي) <span class="req">*</span></label><input type="text" id="f_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
+        <div class="fld"><label>السعر (اختياري) (دينار عراقي) </label><input type="text" id="f_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
         <div class="fld"><label>السعر بالمليون <span style="font-weight:400">(تلقائي)</span></label><input type="text" id="f_price_hint" disabled placeholder="—"></div>
       </div>
     </section>
@@ -1397,7 +1397,7 @@ $('addForm').addEventListener('submit', async ev => {
   if (!dist) errs.push('• اختر القضاء');
   if (!hood) errs.push('• اكتب اسم المنطقة أو الحي');
   if (!area || area <= 0) errs.push('• أدخل المساحة بشكل صحيح');
-  if (!price || price <= 0) errs.push('• أدخل السعر بشكل صحيح');
+  
   if (!deed) errs.push('• اختر نوع الطابو / السند');
   if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
   if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
