@@ -614,6 +614,30 @@ nav .ts{display:none}
   nav button{font-size:12px}
   #grid .card.cc{grid-template-columns:38% 1fr}
 }
+
+/* ===================== الفيديو ومدة الظهور والتنظيف ===================== */
+input[type=url]{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+input[type=url]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,43,.18)}
+.vchip{background:#fdecea;color:#b0281c;border-radius:999px;padding:0 8px;font-weight:800;font-size:11.5px}
+.dvideo{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.dvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dvlink{display:inline-block;margin-top:8px;font-size:13px;color:var(--blue);font-weight:700}
+.dvbtn{display:flex;align-items:center;gap:14px;justify-content:center;text-decoration:none;background:linear-gradient(135deg,#0f2a43,#1d4f75);color:#fff;border-radius:14px;padding:16px 18px;font-size:18px;font-weight:900;box-shadow:0 6px 20px rgba(15,42,67,.3);transition:.15s}
+.dvbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,42,67,.35)}
+.dvbtn small{display:block;font-size:13px;font-weight:600;opacity:.85}
+.dvplay{width:52px;height:52px;border-radius:50%;background:var(--goldgrad);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;box-shadow:0 0 0 6px rgba(227,178,74,.25)}
+.admdays{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#fff;border:1.5px dashed var(--navy);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.admdays label{font-weight:800;color:var(--navy);font-size:14.5px}
+.admdays select{width:auto;min-width:170px}
+.admdays small{color:var(--muted);font-size:12.5px;flex-basis:100%}
+.admtools{display:flex;gap:8px;flex-wrap:wrap}
+.btn-clean{background:#c0392b;color:#fff}
+.btn-clean:hover{background:#a93226}
+.btn-clean .n{background:#fff;color:#c0392b;border-radius:999px;padding:0 8px;margin-inline-start:4px;font-size:12.5px}
+.btn-clean .n:empty{display:none}
+@media(max-width:768px){.admtools{width:100%;display:grid;grid-template-columns:1fr}.admtools .btn{min-height:48px}.admdays select{flex:1}.dvbtn{font-size:16px;padding:14px}}
+@media(max-width:900px){input[type=url]{font-size:16px}}
+@media(pointer:coarse){input[type=url]{min-height:44px}}
 </style>
 </head>
 <body>
@@ -749,7 +773,10 @@ nav .ts{display:none}
       <h1>👑 طلبات التمويل والإدارة</h1>
       <p>راجع وصولات الدفع وفعّل التمويل بضغطة واحدة، وتابع الآراء والرسائل الواردة.</p>
     </div>
-    <button class="btn btn-navy" id="admReload" type="button">🔄 تحديث</button>
+    <div class="admtools">
+      <button class="btn btn-navy" id="admReload" type="button">🔄 تحديث</button>
+      <button class="btn btn-clean" id="admClean" type="button">🧹 حذف جميع الإعلانات المنتهية نهائياً <span class="n" id="nExpired"></span></button>
+    </div>
   </section>
   <div class="adm-tabs">
     <button type="button" data-adm="promo" class="on">💳 طلبات التمويل <span class="n" id="nPromo">0</span></button>
@@ -764,6 +791,7 @@ nav .ts{display:none}
   <form id="addForm" novalidate autocomplete="off">
     <div class="hp"><label>لا تملأ هذا الحقل</label><input type="text" id="f_hp" tabindex="-1" autocomplete="off"></div>
     <div class="postnote" id="postNote"></div>
+    <div class="admdays" id="f_daysWrap" hidden><label for="f_days">⏳ مدة ظهور الإعلان في المنصة</label><select id="f_days"><option value="15">15 يوماً</option><option value="30" selected>30 يوماً (الافتراضي)</option><option value="45">45 يوماً</option><option value="60">60 يوماً</option></select><small>يختفي الإعلان من التصفح تلقائياً بعد انتهاء المدة.</small></div>
     <label class="offchk" id="f_officialWrap" hidden><input type="checkbox" id="f_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان <small>(اتركه فارغاً ليظهر الإعلان كأي إعلان عادي)</small></label>
 
     <section class="formcard">
@@ -784,7 +812,7 @@ nav .ts{display:none}
       </div>
       <div class="fr">
         <div class="fld"><label>المساحة (م²) <span class="req">*</span></label><input type="text" id="f_area" data-num="dec" inputmode="decimal" placeholder="مثال: 200"></div>
-        <div class="fld"><label>السعر (اختياري) (دينار عراقي) </label><input type="text" id="f_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
+        <div class="fld"><label>السعر (دينار عراقي) <span class="req">*</span></label><input type="text" id="f_price" data-num="money" inputmode="numeric" placeholder="مثال: 150,000,000"></div>
         <div class="fld"><label>السعر بالمليون <span style="font-weight:400">(تلقائي)</span></label><input type="text" id="f_price_hint" disabled placeholder="—"></div>
       </div>
     </section>
@@ -813,6 +841,7 @@ nav .ts{display:none}
         <div class="fld"><label>عدد الطوابق</label><input type="text" id="f_floors" data-num="dec" inputmode="numeric"></div>
         <div class="fld"><label>عدد الغرف</label><input type="text" id="f_rooms" data-num="dec" inputmode="numeric"></div>
       </div>
+      <div class="fld" style="margin-top:12px"><label>🎥 رابط فيديو للعقار (YouTube / Facebook / TikTok) <span style="font-weight:400">— اختياري</span></label><input type="url" id="f_video" maxlength="500" dir="ltr" style="text-align:right" inputmode="url" placeholder="https://youtu.be/..."></div>
       <div class="fld" style="margin-top:12px"><label>ملاحظات</label><textarea id="f_notes" maxlength="1500" placeholder="أي معلومات تهم المشتري: قرب الخدمات، حالة البناء، نوع الشارع..."></textarea></div>
     </section>
 
@@ -921,11 +950,13 @@ nav .ts{display:none}
         <div class="fld"><label>الطوابق</label><input type="text" id="e_floors" data-num="dec" inputmode="numeric"></div>
         <div class="fld"><label>الغرف</label><input type="text" id="e_rooms" data-num="dec" inputmode="numeric"></div>
       </div>
+      <div class="fld" style="margin-top:12px"><label>🎥 رابط فيديو للعقار (YouTube / Facebook / TikTok)</label><input type="url" id="e_video" maxlength="500" dir="ltr" style="text-align:right" inputmode="url" placeholder="https://youtu.be/..."></div>
       <div class="fld" style="margin-top:12px"><label>ملاحظات</label><textarea id="e_notes" maxlength="1500"></textarea></div>
       <div class="fr two" style="margin-top:12px">
         <div class="fld"><label>رقم الهاتف الأول *</label><input type="tel" id="e_phone1" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
         <div class="fld"><label>رقم الهاتف الثاني</label><input type="tel" id="e_phone2" data-num="tel" inputmode="tel" dir="ltr" style="text-align:right"></div>
       </div>
+      <div class="admdays" id="e_daysWrap" hidden style="margin-top:12px"><label for="e_days">⏳ مدة ظهور الإعلان في المنصة</label><select id="e_days"><option value="" selected>— بدون تغيير —</option><option value="15">15 يوماً</option><option value="30">30 يوماً (الافتراضي)</option><option value="45">45 يوماً</option><option value="60">60 يوماً</option></select><small id="e_daysNow"></small></div>
       <label class="offchk" id="e_officialWrap" hidden style="margin-top:12px"><input type="checkbox" id="e_official"> 🛡️ إظهار شارة «من إدارة المنصة» على هذا الإعلان</label>
       <div class="err" id="editErr" hidden></div>
       <button class="btn btn-gold" id="editSave" type="submit" style="width:100%;margin-top:14px;padding:12px">حفظ التعديلات</button>
@@ -1062,12 +1093,12 @@ const DAY_MS = 86400000;
 /* ===================== التمويل (زين كاش / ماستركارد) ===================== */
 // ← ضع هنا أرقام الدفع الحقيقية الخاصة بك
 const PAY_ZAINCASH   = '07XX XXX XXXX';          // رقم محفظة زين كاش
-const PAY_MASTERCARD = '5213 7204 0952 5560';    // رقم بطاقة ماستركارد
-const PAY_NAME       = 'ZAIN ALABIDEEN A.';                       // اسم صاحب الحساب (اختياري)
+const PAY_MASTERCARD = 'XXXX XXXX XXXX XXXX';    // رقم بطاقة ماستركارد
+const PAY_NAME       = '';                       // اسم صاحب الحساب (اختياري)
 const TIERS = {
-  '7d':  {days: 7,  price: 5000,  label: 'باقة 7 أيام'},
+  '7d':  {days: 7,  price: 5000,  label: 'باقة أسبوع'},
   '15d': {days: 15, price: 10000, label: 'باقة 15 يوماً', pop: true},
-  '35d': {days: 35, price: 20000, label: 'باقة 35 يوم'}
+  '30d': {days: 30, price: 20000, label: 'باقة شهر'}
 };
 const FEEDBACK_TABLE = 'feedback';
 const SITE_NAME = 'عقارك يمنه';
@@ -1195,7 +1226,7 @@ function showView(v){
   });
   if (v === 'add'){ initMap(); setTimeout(()=>map && map.invalidateSize(), 80); }
   if (v === 'my') loadMine();
-  if (v === 'admin') loadAdmin();
+  if (v === 'admin'){ loadAdmin(); countExpired(); }
   window.scrollTo({top:0});
 }
 $('tab-browse').onclick = () => showView('browse');
@@ -1360,8 +1391,40 @@ async function uploadAll(blobs, onProgress){
   return urls;
 }
 /* أعمدة جديدة: تُحفظ أيضاً داخل dimensions لتعمل المنصة حتى قبل إضافتها في قاعدة البيانات */
-const NEW_COLS = ['advertiser_type','office_name','landmark'];
-function putAdvDims(dims, adv, office, landmark){ if (adv) dims.adv = adv; if (office) dims.office = office; if (landmark) dims.landmark = landmark; }
+const NEW_COLS = ['advertiser_type','office_name','landmark','video_url'];
+const NEW_COLS_RE = /advertiser_type|office_name|landmark|video_url/;
+function putAdvDims(dims, adv, office, landmark, video){ if (adv) dims.adv = adv; if (office) dims.office = office; if (landmark) dims.landmark = landmark; if (video) dims.video = video; }
+const ADMIN_DAYS = [15, 30, 45, 60];
+/* الفيديو: تحقق من الرابط واستخراج معرّف يوتيوب */
+function cleanVideoUrl(v){
+  v = String(v || '').trim(); if (!v) return '';
+  if (/\s/.test(v)) return null;
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  try {
+    const u = new URL(v);
+    return /^https?:$/.test(u.protocol) && /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(u.hostname) ? u.href : null;
+  } catch(e){ return null; }
+}
+function youtubeId(url){
+  try {
+    const u = new URL(url), h = u.hostname.replace(/^www\.|^m\./, '');
+    let id = '';
+    if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+    else if (/(^|\.)youtube(-nocookie)?\.com$/.test(h)){
+      if (u.pathname === '/watch') id = u.searchParams.get('v') || '';
+      else { const m = u.pathname.match(/^\/(shorts|embed|live|v)\/([^/?#]+)/); if (m) id = m[2]; }
+    }
+    return /^[\w-]{6,20}$/.test(id) ? id : '';
+  } catch(e){ return ''; }
+}
+function videoSource(url){
+  const h = (() => { try { return new URL(url).hostname.replace(/^www\.|^m\./, ''); } catch(e){ return ''; } })();
+  if (/facebook\.com$|fb\.watch$/.test(h)) return {name: 'فيسبوك', icon: '📘'};
+  if (/tiktok\.com$/.test(h)) return {name: 'تيك توك', icon: '🎵'};
+  if (/instagram\.com$/.test(h)) return {name: 'إنستغرام', icon: '📸'};
+  if (/youtube|youtu\.be/.test(h)) return {name: 'يوتيوب', icon: '▶️'};
+  return {name: '', icon: '🎥'};
+}
 async function isMissingColErr(r){
   if (r.status !== 400 && r.status !== 404) return false;
   try { const j = await r.clone().json(); return (j.code === 'PGRST204' || j.code === '42703') && NEW_COLS.some(c => String(j.message || '').indexOf(c) >= 0); }
@@ -1381,6 +1444,7 @@ $('addForm').addEventListener('submit', async ev => {
   const p2raw = $('f_phone2').value.trim(); const p2 = p2raw ? normPhone(p2raw) : null;
   const notesV = $('f_notes').value.trim();
   const adv = $('f_adv').value, office = ADV_NEEDS_NAME(adv) ? $('f_office').value.trim() : '', landmark = $('f_landmark').value.trim();
+  const video = cleanVideoUrl($('f_video').value);
   const admin = isAdmin();   // 👑 المدير: حرية كاملة بدون حقول إجبارية
 
   const errs = [];
@@ -1397,11 +1461,12 @@ $('addForm').addEventListener('submit', async ev => {
   if (!dist) errs.push('• اختر القضاء');
   if (!hood) errs.push('• اكتب اسم المنطقة أو الحي');
   if (!area || area <= 0) errs.push('• أدخل المساحة بشكل صحيح');
-  
+  if (!price || price <= 0) errs.push('• أدخل السعر بشكل صحيح');
   if (!deed) errs.push('• اختر نوع الطابو / السند');
   if (!p1) errs.push('• رقم الهاتف الأول غير صحيح (مثال: 07701234567)');
   if (p2raw && !p2) errs.push('• رقم الهاتف الثاني غير صحيح');
   }
+  if (video === null) errs.push('• رابط الفيديو غير صحيح (مثال: https://youtu.be/...)');
   if (processing) errs.push('• انتظر انتهاء تجهيز الصور');
   if (errs.length){ showErr('يرجى تصحيح التالي:\n' + errs.join('\n')); return; }
 
@@ -1410,7 +1475,8 @@ $('addForm').addEventListener('submit', async ev => {
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
   if (admin && $('f_official').checked) dims.official = true;   // الشارة تظهر فقط إذا اختارها المدير
-  putAdvDims(dims, adv, office, landmark);
+  putAdvDims(dims, adv, office, landmark, video);
+  const days = admin ? (ADMIN_DAYS.indexOf(+$('f_days').value) >= 0 ? +$('f_days').value : DAYS_USER) : (session ? DAYS_USER : DAYS_GUEST);
 
   const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'جاري النشر...';
   const bar = $('bar'), barI = $('barI'), st = $('upStatus');
@@ -1438,9 +1504,9 @@ $('addForm').addEventListener('submit', async ev => {
       phone1: phoneVal(p1, p1raw), phone2: phoneVal(p2, p2raw),
       lat: ll ? +ll.lat.toFixed(7) : null, lng: ll ? +ll.lng.toFixed(7) : null,
       images: urls,
-      advertiser_type: adv || null, office_name: office || null, landmark: landmark || null,
+      advertiser_type: adv || null, office_name: office || null, landmark: landmark || null, video_url: video || null,
       user_email: session ? session.email : null,
-      expires_at: new Date(Date.now() + (session ? DAYS_USER : DAYS_GUEST) * DAY_MS).toISOString()
+      expires_at: new Date(Date.now() + days * DAY_MS).toISOString()
     };
     let r = await fetch(SB_URL + '/rest/v1/' + TABLE, {
       method:'POST',
@@ -1466,7 +1532,7 @@ $('addForm').addEventListener('submit', async ev => {
       let m = ''; try { const j = await r.json(); m = j.message || j.hint || ''; } catch(e){}
       throw new Error('تعذّر حفظ العقار (' + r.status + ') ' + m);
     }
-    toast('✅ تم نشر العقار بنجاح — يبقى ظاهراً ' + (session ? DAYS_USER : DAYS_GUEST) + ' يوماً', 4500);
+    toast('✅ تم نشر العقار بنجاح — يبقى ظاهراً ' + days + ' يوماً', 4500);
     resetForm();
     showView('browse');
     loadProps();
@@ -1482,6 +1548,7 @@ function resetForm(){
   $('f_price_hint').value = '';
   fillSelect($('f_dist'), [], 'اختر المحافظة أولاً'); $('f_dist').disabled = true;
   syncOffice('f');
+  $('f_days').value = '30';
   picked.forEach(p => URL.revokeObjectURL(p.url)); picked = []; renderPicked();
   $('procStatus').hidden = true;
   if (marker && map){ map.removeLayer(marker); marker = null; } updateCoords();
@@ -1518,6 +1585,7 @@ function toProp(r, idx){
     exp: (r.expires_at && !isNaN(Date.parse(r.expires_at))) ? Date.parse(r.expires_at) : null,
     email: r.user_email || '',
     official: dm.official === true,
+    video: r.video_url || dm.video || '',
     adv: r.advertiser_type || dm.adv || '', office: (r.office_name || dm.office || '').trim(), landmark: r.landmark || dm.landmark || '',
     featUntil: (r.featured_until && !isNaN(Date.parse(r.featured_until))) ? Date.parse(r.featured_until) : null,
     featFlag: r.is_featured === true,
@@ -1719,7 +1787,7 @@ function cardHTML(p, inSlider){
     '<div class="cc-body">' +
       '<div class="cc-price">' + price + '</div>' +
       '<div class="cc-t">' + esc(titleOf(p)) + '</div>' +
-      '<div class="cc-meta">' + (loc ? '<span>📍 ' + loc + '</span>' : '') + (p.area !== null ? '<span>📐 ' + esc(trimNum(p.area)) + ' م²</span>' : '') + '</div>' +
+      '<div class="cc-meta">' + (loc ? '<span>📍 ' + loc + '</span>' : '') + (p.area !== null ? '<span>📐 ' + esc(trimNum(p.area)) + ' م²</span>' : '') + (p.video ? '<span class="vchip">🎥 فيديو</span>' : '') + '</div>' +
       (p.adv ? '<div class="cc-adv">' + advBadge(p) + '</div>' : '') +
     '</div>' +
     '<div class="cc-bar"><span class="cc-more">عرض التفاصيل ‹</span><span class="cc-tools">' + tools + '</span></div>' +
@@ -1864,6 +1932,16 @@ window.addEventListener('popstate', () => {
 $('dBack').onclick = closeDetail;
 $('dShare').onclick = () => { if (detailProp) shareProp(detailProp); };
 
+function videoHTML(p){
+  if (!p.video) return '';
+  const url = cleanVideoUrl(p.video); if (!url) return '';
+  const yt = youtubeId(url), src = videoSource(url);
+  const body = yt
+    ? '<div class="dvideo"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(yt) + '?rel=0&modestbranding=1&playsinline=1" title="فيديو جولة في العقار" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+      '<a class="dvlink" href="' + esc(url) + '" target="_blank" rel="noopener">فتح الفيديو في يوتيوب ↗</a>'
+    : '<a class="dvbtn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span class="dvplay">▶️</span><span>مشاهدة فيديو العقار<small>' + (src.name ? src.icon + ' على ' + src.name : 'يفتح في نافذة جديدة') + '</small></span></a>';
+  return '<section class="dcard dvsec"><h2>🎥 فيديو جولة في العقار</h2>' + body + '</section>';
+}
 function specRow(label, val){ return val === null || val === undefined || val === '' ? '' : '<tr><th>' + label + '</th><td>' + val + '</td></tr>'; }
 function renderDetail(p){
   detailProp = p;
@@ -1923,6 +2001,7 @@ function renderDetail(p){
         '</section>' +
         '<div class="dside-mobile">' + contact + '</div>' +
         (specs ? '<section class="dcard"><h2>📋 المواصفات الكاملة</h2><table class="dspecs">' + specs + '</table></section>' : '') +
+        videoHTML(p) +
         (p.notes ? '<section class="dcard"><h2>📝 الملاحظات</h2><p class="dnotes">' + esc(p.notes) + '</p></section>' : '') +
         (hasLoc ? '<section class="dcard"><h2>🗺️ موقع العقار</h2><div id="dmap"></div>' +
           '<a class="btn btn-navy dgm" target="_blank" rel="noopener" href="' + gmaps + '">📍 فتح الموقع في خرائط Google</a></section>' : '') +
@@ -2267,6 +2346,7 @@ function updateAuthUI(){
   }
   $('addForm').classList.toggle('adminfree', isAdmin());
   $('f_officialWrap').hidden = !isAdmin(); $('e_officialWrap').hidden = !isAdmin();
+  $('f_daysWrap').hidden = !isAdmin(); $('e_daysWrap').hidden = !isAdmin();
   if (!isAdmin()) $('f_official').checked = false;
   const pn = $('postNote');
   if (isAdmin()){
@@ -2517,6 +2597,8 @@ function openEdit(p){
   $('e_phone1').value = p.p1; $('e_phone2').value = p.p2;
   $('e_official').checked = !!p.official;
   $('e_adv').value = p.adv; $('e_office').value = p.office; $('e_landmark').value = p.landmark; syncOffice('e');
+  $('e_video').value = p.video; $('e_days').value = '';
+  $('e_daysNow').textContent = p.exp !== null ? (isActive(p) ? 'ينتهي حالياً في ' : 'انتهى في ') + new Date(p.exp).toLocaleDateString('en-GB') + ' — اختر مدة لإعادة الحساب من اليوم.' : '';
   $('editErr').hidden = true; $('editModal').hidden = false;
 }
 function closeEdit(){ $('editModal').hidden = true; editing = null; }
@@ -2530,7 +2612,9 @@ $('editForm').addEventListener('submit', async ev => {
   const area = parseNum($('e_area').value), price = parseNum($('e_price').value);
   const p1 = normPhone($('e_phone1').value), p2raw = $('e_phone2').value.trim(), p2 = p2raw ? normPhone(p2raw) : null;
   const eadv = $('e_adv').value, eoffice = ADV_NEEDS_NAME(eadv) ? $('e_office').value.trim() : '', elandmark = $('e_landmark').value.trim();
+  const evideo = cleanVideoUrl($('e_video').value);
   const errs = [];
+  if (evideo === null) errs.push('• رابط الفيديو غير صحيح');
   if (!isAdmin()){
   if (!eadv) errs.push('• اختر صفة المُعلن');
   if (ADV_NEEDS_NAME(eadv) && !eoffice) errs.push('• اكتب اسم المكتب / الشركة');
@@ -2549,7 +2633,7 @@ $('editForm').addEventListener('submit', async ev => {
   const dims = {};
   if (front) dims.front = front; if (depth) dims.depth = depth; if (floors) dims.floors = Math.round(floors);
   if (isAdmin() ? $('e_official').checked : editing.official) dims.official = true;
-  putAdvDims(dims, eadv, eoffice, elandmark);
+  putAdvDims(dims, eadv, eoffice, elandmark, evideo);
   const btn = $('editSave'); btn.disabled = true; btn.textContent = 'جاري الحفظ...';
   try {
     const body = {
@@ -2558,11 +2642,13 @@ $('editForm').addEventListener('submit', async ev => {
       rooms: rooms ? Math.round(rooms) : null,
       notes: $('e_notes').value.trim() || null,
       phone1: p1 ? localPhone(p1) : ($('e_phone1').value.trim() || null), phone2: p2 ? localPhone(p2) : null,
-      advertiser_type: eadv || null, office_name: eoffice || null, landmark: elandmark || null
+      advertiser_type: eadv || null, office_name: eoffice || null, landmark: elandmark || null, video_url: evideo || null
     };
+    const edays = isAdmin() ? +$('e_days').value : 0;
+    if (ADMIN_DAYS.indexOf(edays) >= 0) body.expires_at = new Date(Date.now() + edays * DAY_MS).toISOString();
     try { await patchProp(editing.id, body); }
     catch(e1){
-      if (!/advertiser_type|office_name|landmark/.test(e1.message || '')) throw e1;
+      if (!NEW_COLS_RE.test(e1.message || '')) throw e1;
       NEW_COLS.forEach(k => delete body[k]);   // الأعمدة غير موجودة بعد: محفوظة داخل dimensions
       await patchProp(editing.id, body);
     }
@@ -2710,7 +2796,54 @@ function renderAdmin(){
     : '<div class="empty">' + (admTab === 'promo' ? '🎉 لا توجد طلبات تمويل بانتظار الموافقة.' : 'لا توجد إعلانات ممولة حالياً.') + '</div>';
 }
 document.querySelectorAll('[data-adm]').forEach(b => { b.onclick = () => { admTab = b.dataset.adm; renderAdmin(); }; });
-$('admReload').onclick = loadAdmin;
+$('admReload').onclick = () => { loadAdmin(); countExpired(); };
+/* 🧹 تنظيف الإعلانات المنتهية */
+async function fetchExpired(){
+  return restGet(TABLE + '?select=id,images,promo_receipt&expires_at=lt.' + encodeURIComponent(new Date().toISOString()) + '&limit=5000');
+}
+async function countExpired(){
+  try { const rows = await fetchExpired(); $('nExpired').textContent = rows.length; $('nExpired').hidden = false; }
+  catch(e){ $('nExpired').hidden = true; }
+}
+function storagePath(url){
+  const mark = '/storage/v1/object/public/' + BUCKET + '/';
+  const i = String(url || '').indexOf(mark);
+  return i >= 0 ? decodeURIComponent(String(url).slice(i + mark.length).split('?')[0]) : null;
+}
+$('admClean').onclick = async () => {
+  if (!isAdmin()) return;
+  const btn = $('admClean'), old = btn.innerHTML;
+  btn.disabled = true; btn.textContent = '⏳ جاري البحث عن الإعلانات المنتهية...';
+  try {
+    const rows = await fetchExpired();
+    if (!rows.length){ toast('✨ لا توجد إعلانات منتهية — المنصة نظيفة'); return; }
+    const paths = [];
+    rows.forEach(r => { parseImgs(r.images).concat(r.promo_receipt ? [r.promo_receipt] : []).forEach(u => { const pth = storagePath(u); if (pth) paths.push(pth); }); });
+    if (!confirm('🧹 حذف نهائي!\n\nسيتم حذف ' + rows.length + ' إعلاناً منتهياً من قاعدة البيانات، مع ' + paths.length + ' صورة من المخزن.\n\nلا يمكن التراجع عن هذه العملية. هل أنت متأكد؟')) return;
+    const h = await apiHeaders({'Content-Type': 'application/json'});
+    // 1) حذف الصور من المخزن على دفعات
+    let imgFail = 0;
+    for (let i = 0; i < paths.length; i += 100){
+      btn.textContent = '🗑️ حذف الصور ' + Math.min(i + 100, paths.length) + ' / ' + paths.length + '...';
+      const r = await fetch(SB_URL + '/storage/v1/object/' + BUCKET, {method: 'DELETE', headers: h, body: JSON.stringify({prefixes: paths.slice(i, i + 100)})});
+      if (!r.ok) imgFail += Math.min(100, paths.length - i);
+    }
+    // 2) حذف الإعلانات من قاعدة البيانات على دفعات
+    let del = 0;
+    const ids = rows.map(r => r.id).filter(x => x !== null && x !== undefined);
+    for (let i = 0; i < ids.length; i += 100){
+      btn.textContent = '🗑️ حذف الإعلانات ' + Math.min(i + 100, ids.length) + ' / ' + ids.length + '...';
+      const list = ids.slice(i, i + 100).map(x => '"' + String(x).replace(/"/g, '') + '"').join(',');
+      const r = await fetch(SB_URL + '/rest/v1/' + TABLE + '?id=in.(' + encodeURIComponent(list) + ')', {method: 'DELETE', headers: Object.assign({}, h, {Prefer: 'return=representation'})});
+      if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch(e){} throw new Error('تعذّر حذف الإعلانات (' + r.status + ') ' + m); }
+      try { del += (await r.json()).length; } catch(e){}
+    }
+    toast('🧹 تم حذف ' + del + ' إعلاناً منتهياً' + (imgFail ? ' — تعذّر حذف ' + imgFail + ' صورة من المخزن (تحقق من صلاحية الحذف في Storage)' : ' مع صورها'), 7000);
+    if (del < ids.length) toast('⚠️ حُذف ' + del + ' من أصل ' + ids.length + ' — تحقق من سياسة حذف المدير في Supabase', 7000);
+    loadAdmin(); loadProps();
+  } catch(e){ toast(e.message || 'تعذّر التنظيف', 7000); }
+  finally { btn.disabled = false; btn.innerHTML = old; countExpired(); }
+};
 $('admList').addEventListener('click', async e => {
   const del = e.target.closest('[data-fb-del]');
   if (del){
